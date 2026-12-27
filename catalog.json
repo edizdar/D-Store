@@ -1,8 +1,30 @@
 {
   "schemaVersion": 1,
   "owner": "edizdar",
-  "generatedAt": "2026-12-27T01:20:31Z",
+  "generatedAt": "2026-12-27T01:22:54Z",
   "apps": [
+    {
+      "repoName": "D-Store",
+      "displayName": "D Store",
+      "description": "Modern standalone Android & Android TV APK store for Erol Dizdar's GitHub releases (TR/EN)",
+      "versionTag": "v1.0.7",
+      "publishedAt": "2026-12-27T01:22:35Z",
+      "releaseNotes": "## Türkçe (TR)\n**D Store v1.0.7** yayınlandı.\n- Açılışta \\catalog.json?t=<timestamp>\\ kullanılarak CDN önbelleği atlanır (**hızlı açılış, saatlik sınır yok**).\n- **Yenile** butonuna basıldığında önce canlı GitHub REST API taranır (yeni sürümler anında görünür); limit (HTTP 403) veya ağ hatası durumunda sessizce güncel \\catalog.json\\'a düşülür.\n- \\update-catalog.yml\\ zamanlaması 15 dakikada bire indirildi.\n\n## English (EN)\n**D Store v1.0.7** is now available.\n- Startup fetches \\catalog.json?t=<timestamp>\\ to bypass CDN staleness (**fast load, no rate limit**).\n- Manual **Refresh** queries the live GitHub REST API first so brand-new releases appear immediately, falling back silently to \\catalog.json\\ on HTTP 403 or network errors.\n- Lowered \\update-catalog.yml\\ schedule interval to 15 minutes.\n\n**Developer:** Erol Dizdar — https://www.eroldizdar.tr | **License:** MIT",
+      "htmlUrl": "https://github.com/edizdar/D-Store/releases/tag/v1.0.7",
+      "defaultBranch": "main",
+      "apkAssets": [
+        {
+          "name": "DStore-v1.0.7.apk",
+          "url": "https://github.com/edizdar/D-Store/releases/download/v1.0.7/DStore-v1.0.7.apk",
+          "size": 12052075
+        }
+      ],
+      "primaryApk": {
+        "name": "DStore-v1.0.7.apk",
+        "url": "https://github.com/edizdar/D-Store/releases/download/v1.0.7/DStore-v1.0.7.apk",
+        "size": 12052075
+      }
+    },
     {
       "repoName": "Dizdar-Launcher",
       "displayName": "Dizdar Launcher",
@@ -50,28 +72,6 @@
         "name": "SS-IPTV-Hybrid-v1.3.8-debug.apk",
         "url": "https://github.com/edizdar/SS-IPTV/releases/download/v1.3.8/SS-IPTV-Hybrid-v1.3.8-debug.apk",
         "size": 49395464
-      }
-    },
-    {
-      "repoName": "D-Store",
-      "displayName": "D Store",
-      "description": "Modern standalone Android & Android TV APK store for Erol Dizdar's GitHub releases (TR/EN)",
-      "versionTag": "v1.0.6",
-      "publishedAt": "2026-12-27T00:20:02Z",
-      "releaseNotes": "## Türkçe (TR)\n**D Store v1.0.6** yayınlandı — GitHub API saatlik istek sınırı kalıcı olarak çözüldü!\n- Uygulama listesi artık \\\raw.githubusercontent.com/edizdar/D-Store/main/catalog.json\\ üzerinden tek CDN isteğiyle yüklenir (**saatlik 60 istek sınırı yok**, açılış < 0.5 sn).\n- GitHub Actions (\\update-catalog.yml\\) her 30 dakikada bir \\catalog.json\\ dosyasını otomatik günceller.\n- Güncelleme kontrolü (self-update) doğrudan katalogdan okunur (ekstra API isteği yapılmaz).\n- CDN'e ulaşılamazsa yedek olarak GitHub REST API devreye girer.\n\n## English (EN)\n**D Store v1.0.6** is now available — GitHub API hourly rate limits permanently eliminated!\n- The catalog now loads from \\\raw.githubusercontent.com/edizdar/D-Store/main/catalog.json\\ in a single CDN request (**no 60 req/hour limit**, instant load).\n- GitHub Actions (\\update-catalog.yml\\) refreshes \\catalog.json\\ automatically every 30 minutes.\n- Self-update checks read directly from the catalog (zero extra API calls).\n- Falls back to the GitHub REST API only if the CDN catalog is unreachable.\n\n**Developer:** Erol Dizdar — https://www.eroldizdar.tr | **License:** MIT",
-      "htmlUrl": "https://github.com/edizdar/D-Store/releases/tag/v1.0.6",
-      "defaultBranch": "main",
-      "apkAssets": [
-        {
-          "name": "DStore-v1.0.6.apk",
-          "url": "https://github.com/edizdar/D-Store/releases/download/v1.0.6/DStore-v1.0.6.apk",
-          "size": 12052075
-        }
-      ],
-      "primaryApk": {
-        "name": "DStore-v1.0.6.apk",
-        "url": "https://github.com/edizdar/D-Store/releases/download/v1.0.6/DStore-v1.0.6.apk",
-        "size": 12052075
       }
     },
     {
