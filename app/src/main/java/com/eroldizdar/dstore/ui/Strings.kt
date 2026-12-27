@@ -146,4 +146,29 @@ object AppStrings {
     )
 
     fun forLanguage(isEnglish: Boolean): StoreStrings = if (isEnglish) en else tr
+
+    private val localizedDescriptionsEn = mapOf(
+        "dizdardosya" to "Ultra-lightweight, zero-extra-dependency, D-pad-first dual-pane file manager for Android TV, Google TV & Android Box.",
+        "dizdar-launcher" to "Ultra-lightweight, ad-free, fast and modern D-pad launcher for Android TV, Google TV and Android Box.",
+        "ss-iptv" to "Updated and improved Android TV build of the original SS IPTV (https://ss-iptv.com) application.",
+        "dizdartvbrowser" to "Ultra-lightweight D-pad-first Android TV web browser with built-in Private DNS (DoT) and M3U/HLS stream player.",
+        "dizdar-dns" to "Ad-free Private DNS (DNS-over-TLS) manager and speed tester for Android TV, Google TV & Android devices.",
+        "d-store" to "Modern standalone Android & Android TV APK store for Erol Dizdar's GitHub releases."
+    )
+
+    private val localizedDescriptionsTr = mapOf(
+        "dizdardosya" to "Android TV, Google TV ve Android Box için ultra hafif, sıfır ekstra kütüphaneli, D-pad odaklı çift panelli dosya yöneticisi.",
+        "dizdar-launcher" to "Android TV, Google TV ve Android Box için ultra hafif, reklamsız, hızlı ve modern başlatıcı.",
+        "ss-iptv" to "SS IPTV (https://ss-iptv.com) orijinal Android TV uygulamasının güncellenmiş ve iyileştirilmiş sürümü.",
+        "dizdartvbrowser" to "Dahili Özel DNS (DoT) ve M3U/HLS yayın oynatıcılı, D-pad odaklı ultra hafif Android TV web tarayıcısı.",
+        "dizdar-dns" to "Android TV, Google TV ve Android cihazlar için reklamsız Özel DNS (DNS-over-TLS) yöneticisi ve hız testi.",
+        "d-store" to "Erol Dizdar'ın GitHub yayınları için modern, bağımsız Android ve Android TV APK mağazası."
+    )
+
+    fun resolveAppDescription(repoName: String, rawDescription: String, isEnglish: Boolean): String {
+        val key = repoName.lowercase()
+        val curated = if (isEnglish) localizedDescriptionsEn[key] else localizedDescriptionsTr[key]
+        if (!curated.isNullOrBlank()) return curated
+        return com.eroldizdar.dstore.data.GitHubStoreClient.localizeBilingualDescription(rawDescription, isEnglish)
+    }
 }

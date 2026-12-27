@@ -81,11 +81,16 @@ class StoreViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun toggleLanguage() {
-        val nextIsEnglish = !_uiState.value.isEnglish
-        StorePrefs.setLanguage(appContext, if (nextIsEnglish) "en" else "tr")
+        setLanguage(isEnglish = !_uiState.value.isEnglish)
+    }
+
+    fun setLanguage(isEnglish: Boolean) {
+        if (_uiState.value.isEnglish == isEnglish) return
+        StorePrefs.setLanguage(appContext, if (isEnglish) "en" else "tr")
         _uiState.update {
             it.copy(
-                isEnglish = nextIsEnglish,
+                isEnglish = isEnglish,
+                errorMessage = null,
                 statusMessage = null,
                 updateStatusMessage = null
             )

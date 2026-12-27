@@ -89,4 +89,27 @@ class GitHubStoreClientTest {
         assertEquals("20.12.2026", GitHubStoreClient.formatIsoDate("2026-12-20T10:15:00Z"))
         assertEquals("", GitHubStoreClient.formatIsoDate("bad"))
     }
+
+    @Test
+    fun localizeBilingualDescription_splitsByLanguage() {
+        val slash = "Windows ve Android için hızlı Fotoğraf Görüntüleyici / Fast Photo Viewer for Windows and Android"
+        assertEquals("Windows ve Android için hızlı Fotoğraf Görüntüleyici", GitHubStoreClient.localizeBilingualDescription(slash, false))
+        assertEquals("Fast Photo Viewer for Windows and Android", GitHubStoreClient.localizeBilingualDescription(slash, true))
+
+        val pipe = "Sosyal medyada sahte hesap tespit aracı | Cross-platform impersonation detector"
+        assertEquals("Sosyal medyada sahte hesap tespit aracı", GitHubStoreClient.localizeBilingualDescription(pipe, false))
+        assertEquals("Cross-platform impersonation detector", GitHubStoreClient.localizeBilingualDescription(pipe, true))
+    }
+
+    @Test
+    fun localizeReleaseNotes_extractsMatchingSection() {
+        val notes = """
+            ## Türkçe (TR)
+            Yeni özellikler eklendi.
+            ## English (EN)
+            New features added.
+        """.trimIndent()
+        assertEquals("Yeni özellikler eklendi.", GitHubStoreClient.localizeReleaseNotes(notes, false))
+        assertEquals("New features added.", GitHubStoreClient.localizeReleaseNotes(notes, true))
+    }
 }

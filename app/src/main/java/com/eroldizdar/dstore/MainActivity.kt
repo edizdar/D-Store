@@ -22,7 +22,7 @@ class MainActivity : ComponentActivity() {
                 val state by viewModel.uiState.collectAsState()
                 StoreScreen(
                     state = state,
-                    onToggleLanguage = viewModel::toggleLanguage,
+                    onSelectLanguage = viewModel::setLanguage,
                     onSearchQueryChange = viewModel::setSearchQuery,
                     onRefresh = viewModel::refreshCatalog,
                     onAppPrimaryAction = viewModel::onAppPrimaryAction,

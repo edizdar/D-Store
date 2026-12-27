@@ -277,4 +277,59 @@ object GitHubStoreClient {
             ""
         }
     }
+
+    internal fun localizeBilingualDescription(raw: String, isEnglish: Boolean): String {
+        val text = raw.trim()
+        if (text.isEmpty()) return ""
+        val separators = listOf(" | ", " / ")
+        for (sep in separators) {
+            if (text.contains(sep)) {
+                val parts = text.split(sep, limit = 2).map { it.trim() }
+                if (parts.size == 2 && parts[0].isNotBlank() && parts[1].isNotBlank()) {
+                    val firstIsTr = looksTurkish(parts[0])
+                    val secondIsTr = looksTurkish(parts[1])
+                    if (firstIsTr != secondIsTr) {
+                        return if (isEnglish) {
+                            if (firstIsTr) parts[1] else parts[0]
+                        } else {
+                            if (firstIsTr) parts[0] else parts[1]
+                        }
+                    }
+                }
+            }
+        }
+        return text
+    }
+
+    internal fun localizeReleaseNotes(raw: String, isEnglish: Boolean): String {
+        val text = raw.trim()
+        if (text.isEmpty()) return ""
+        val trRegex = Regex("""(?im)^##\s*(türkçe|turkce|\btr\b).*$""")
+        val enRegex = Regex("""(?im)^##\s*(english|\ben\b).*$""")
+        val trMatch = trRegex.find(text)
+        val enMatch = enRegex.find(text)
+        if (trMatch != null && enMatch != null) {
+            return if (isEnglish) {
+                if (enMatch.range.first < trMatch.range.first) {
+                    text.substring(enMatch.range.last + 1, trMatch.range.first).trim()
+                } else {
+                    text.substring(enMatch.range.last + 1).trim()
+                }
+            } else {
+                if (trMatch.range.first < enMatch.range.first) {
+                    text.substring(trMatch.range.last + 1, enMatch.range.first).trim()
+                } else {
+                    text.substring(trMatch.range.last + 1).trim()
+                }
+            }.ifBlank { text }
+        }
+        return text
+    }
+
+    private fun looksTurkish(text: String): Boolean {
+        val lower = text.lowercase(Locale.forLanguageTag("tr"))
+        if (lower.any { it in "çğıöşü" }) return true
+        val trWords = Regex("""\b(ve|ile|icin|için|uygulama|uygulamasi|uygulamasinin|araci|baslatici|tarayici|dosya|yoneticisi|hizli|acik|kaynak|guncellenmis|iyilestirilmis|reklamsiz)\b""")
+        return trWords.containsMatchIn(lower)
+    }
 }

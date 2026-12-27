@@ -91,7 +91,7 @@ import kotlin.math.abs
 @Composable
 fun StoreScreen(
     state: StoreUiState,
-    onToggleLanguage: () -> Unit,
+    onSelectLanguage: (Boolean) -> Unit,
     onSearchQueryChange: (String) -> Unit,
     onRefresh: () -> Unit,
     onAppPrimaryAction: (StoreApp) -> Unit,
@@ -193,7 +193,7 @@ fun StoreScreen(
                     isCompact = isCompact,
                     appCount = state.filteredApps.size,
                     onRefresh = onRefresh,
-                    onToggleLanguage = onToggleLanguage,
+                    onSelectLanguage = onSelectLanguage,
                     onOpenAbout = onOpenAbout
                 )
 
@@ -376,6 +376,7 @@ fun StoreScreen(
                                 StoreAppCard(
                                     app = app,
                                     strings = strings,
+                                    isEnglish = state.isEnglish,
                                     isDownloading = isDownloadingThis,
                                     onPrimaryClick = { onAppPrimaryAction(app) },
                                     onDetailClick = { onAppDetail(app) }
@@ -411,6 +412,7 @@ fun StoreScreen(
         AppDetailDialog(
             app = detailApp,
             strings = strings,
+            isEnglish = state.isEnglish,
             onDismiss = onDismissDetail,
             onOpenGitHub = { openExternalUrl(detailApp.htmlUrl) },
             onInstallAsset = { asset ->
@@ -479,7 +481,7 @@ private fun TopHeaderBar(
     isCompact: Boolean,
     appCount: Int,
     onRefresh: () -> Unit,
-    onToggleLanguage: () -> Unit,
+    onSelectLanguage: (Boolean) -> Unit,
     onOpenAbout: () -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -546,7 +548,7 @@ private fun TopHeaderBar(
                     isLoading = isLoading,
                     hasUpdate = hasUpdate,
                     onRefresh = onRefresh,
-                    onToggleLanguage = onToggleLanguage,
+                    onSelectLanguage = onSelectLanguage,
                     onOpenAbout = onOpenAbout
                 )
             }
@@ -559,7 +561,7 @@ private fun TopHeaderBar(
                 isLoading = isLoading,
                 hasUpdate = hasUpdate,
                 onRefresh = onRefresh,
-                onToggleLanguage = onToggleLanguage,
+                onSelectLanguage = onSelectLanguage,
                 onOpenAbout = onOpenAbout
             )
         }
@@ -573,7 +575,7 @@ private fun HeaderActionButtons(
     isLoading: Boolean,
     hasUpdate: Boolean,
     onRefresh: () -> Unit,
-    onToggleLanguage: () -> Unit,
+    onSelectLanguage: (Boolean) -> Unit,
     onOpenAbout: () -> Unit
 ) {
     Row(
@@ -585,10 +587,9 @@ private fun HeaderActionButtons(
             onClick = onRefresh,
             highlight = false
         )
-        FocusablePillButton(
-            text = if (isEnglish) "EN" else "TR",
-            onClick = onToggleLanguage,
-            highlight = false
+        LanguageSegmentedToggle(
+            isEnglish = isEnglish,
+            onSelectLanguage = onSelectLanguage
         )
         Box {
             FocusablePillButton(
@@ -610,9 +611,52 @@ private fun HeaderActionButtons(
 }
 
 @Composable
+private fun LanguageSegmentedToggle(
+    isEnglish: Boolean,
+    onSelectLanguage: (Boolean) -> Unit
+) {
+    Surface(
+        shape = RoundedCornerShape(10.dp),
+        color = Color(0xCC1E163B),
+        border = BorderStroke(1.dp, OutlineSubtle)
+    ) {
+        Row(
+            modifier = Modifier.padding(3.dp),
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            listOf(false to "TR", true to "EN").forEach { (englishOption, label) ->
+                val selected = isEnglish == englishOption
+                var focused by remember { mutableStateOf(false) }
+                Surface(
+                    onClick = { onSelectLanguage(englishOption) },
+                    shape = RoundedCornerShape(7.dp),
+                    color = when {
+                        selected -> AccentCyan
+                        focused -> CardFocused
+                        else -> Color.Transparent
+                    },
+                    border = if (focused && !selected) BorderStroke(1.dp, AccentCyan) else null,
+                    modifier = Modifier.onFocusChanged { focused = it.isFocused }
+                ) {
+                    Text(
+                        text = label,
+                        color = if (selected) ObsidianBg else TextMuted,
+                        fontSize = 11.5.sp,
+                        fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.SemiBold,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun StoreAppCard(
     app: StoreApp,
     strings: StoreStrings,
+    isEnglish: Boolean,
     isDownloading: Boolean,
     onPrimaryClick: () -> Unit,
     onDetailClick: () -> Unit
@@ -696,7 +740,8 @@ private fun StoreAppCard(
             }
 
             Text(
-                text = app.description.ifBlank { strings.noDescription },
+                text = AppStrings.resolveAppDescription(app.repoName, app.description, isEnglish)
+                    .ifBlank { strings.noDescription },
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted,
                 minLines = 2,
@@ -964,6 +1009,7 @@ private fun NoticeBanner(
 private fun AppDetailDialog(
     app: StoreApp,
     strings: StoreStrings,
+    isEnglish: Boolean,
     onDismiss: () -> Unit,
     onOpenGitHub: () -> Unit,
     onInstallAsset: (ApkAsset) -> Unit
@@ -999,7 +1045,8 @@ private fun AppDetailDialog(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
-                    text = app.description.ifBlank { strings.noDescription },
+                    text = AppStrings.resolveAppDescription(app.repoName, app.description, isEnglish)
+                        .ifBlank { strings.noDescription },
                     style = MaterialTheme.typography.bodySmall,
                     color = TextPrimary
                 )
@@ -1015,7 +1062,8 @@ private fun AppDetailDialog(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
-                        text = app.releaseNotes.ifBlank { strings.noReleaseNotes },
+                        text = GitHubStoreClient.localizeReleaseNotes(app.releaseNotes, isEnglish)
+                            .ifBlank { strings.noReleaseNotes },
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted,
                         modifier = Modifier.padding(12.dp)
