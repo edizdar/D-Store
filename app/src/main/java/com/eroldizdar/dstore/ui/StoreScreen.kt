@@ -42,6 +42,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -52,14 +53,18 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eroldizdar.dstore.R
 import com.eroldizdar.dstore.data.ApkAsset
+import com.eroldizdar.dstore.data.AppIconLoader
 import com.eroldizdar.dstore.data.DownloadProgress
 import com.eroldizdar.dstore.data.GitHubStoreClient
 import com.eroldizdar.dstore.data.StoreApp
@@ -203,7 +208,7 @@ fun StoreScreen(
                         onValueChange = onSearchQueryChange,
                         placeholder = {
                             Text(
-                                text = "⌕  ${strings.searchPlaceholder}",
+                                text = strings.searchPlaceholder,
                                 color = TextMuted,
                                 style = MaterialTheme.typography.bodyMedium
                             )
@@ -618,7 +623,6 @@ private fun StoreAppCard(
         animationSpec = tween(durationMillis = 150),
         label = "cardScale"
     )
-    val gradient = BadgeGradients[abs(app.repoName.hashCode()) % BadgeGradients.size]
     val sizeLabel = if (app.primaryApk.sizeBytes > 0L) GitHubStoreClient.formatBytes(app.primaryApk.sizeBytes) else ""
     val dateLabel = GitHubStoreClient.formatIsoDate(app.publishedAt)
 
@@ -646,27 +650,10 @@ private fun StoreAppCard(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                val initials = app.displayName
-                    .split(" ")
-                    .filter { it.isNotBlank() }
-                    .take(2)
-                    .joinToString("") { it.take(1).uppercase() }
-                    .ifBlank { "A" }
-
-                Box(
-                    modifier = Modifier
-                        .size(48.dp)
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(Brush.linearGradient(gradient)),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = initials,
-                        color = TextPrimary,
-                        fontWeight = FontWeight.ExtraBold,
-                        fontSize = 17.sp
-                    )
-                }
+                AppIconBadge(
+                    app = app,
+                    size = 48.dp
+                )
 
                 Spacer(modifier = Modifier.width(12.dp))
 
@@ -738,6 +725,79 @@ private fun StoreAppCard(
                     onClick = onDetailClick
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun AppIconBadge(
+    app: StoreApp,
+    size: Dp
+) {
+    val context = LocalContext.current
+    val isSelf = app.repoName.equals("D-Store", ignoreCase = true)
+    val iconBitmap by produceState<android.graphics.Bitmap?>(
+        initialValue = null,
+        key1 = app.repoName,
+        key2 = app.defaultBranch
+    ) {
+        if (!isSelf) {
+            value = AppIconLoader.loadIcon(
+                context = context,
+                repoName = app.repoName,
+                defaultBranch = app.defaultBranch
+            )
+        }
+    }
+
+    val shape = RoundedCornerShape(14.dp)
+    if (isSelf) {
+        Image(
+            painter = painterResource(id = R.drawable.ic_dstore_logo),
+            contentDescription = "${app.displayName} logo",
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .size(size)
+                .clip(shape)
+        )
+    } else if (iconBitmap != null) {
+        Surface(
+            shape = shape,
+            color = Color(0xFF120C24),
+            border = BorderStroke(1.dp, OutlineSubtle),
+            modifier = Modifier.size(size)
+        ) {
+            Image(
+                bitmap = iconBitmap!!.asImageBitmap(),
+                contentDescription = "${app.displayName} logo",
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(3.dp)
+                    .clip(RoundedCornerShape(11.dp))
+            )
+        }
+    } else {
+        val gradient = BadgeGradients[abs(app.repoName.hashCode()) % BadgeGradients.size]
+        val initials = app.displayName
+            .split(" ")
+            .filter { it.isNotBlank() }
+            .take(2)
+            .joinToString("") { it.take(1).uppercase() }
+            .ifBlank { "A" }
+        Box(
+            modifier = Modifier
+                .size(size)
+                .clip(shape)
+                .background(Brush.linearGradient(gradient)),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = initials,
+                color = TextPrimary,
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 17.sp
+            )
         }
     }
 }
@@ -909,27 +969,16 @@ private fun AppDetailDialog(
     onInstallAsset: (ApkAsset) -> Unit
 ) {
     val dateLabel = GitHubStoreClient.formatIsoDate(app.publishedAt)
-    val gradient = BadgeGradients[abs(app.repoName.hashCode()) % BadgeGradients.size]
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = CardDark,
         shape = RoundedCornerShape(20.dp),
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    modifier = Modifier
-                        .size(40.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(Brush.linearGradient(gradient)),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = app.displayName.take(1).uppercase().ifBlank { "A" },
-                        color = TextPrimary,
-                        fontWeight = FontWeight.ExtraBold,
-                        fontSize = 18.sp
-                    )
-                }
+                AppIconBadge(
+                    app = app,
+                    size = 44.dp
+                )
                 Spacer(modifier = Modifier.width(12.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(app.displayName, color = TextPrimary, fontWeight = FontWeight.Bold)

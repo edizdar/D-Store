@@ -15,7 +15,8 @@ data class StoreApp(
     val releaseNotes: String,
     val htmlUrl: String,
     val apkAssets: List<ApkAsset>,
-    val primaryApk: ApkAsset
+    val primaryApk: ApkAsset,
+    val defaultBranch: String = "main"
 )
 
 data class AppUpdateInfo(

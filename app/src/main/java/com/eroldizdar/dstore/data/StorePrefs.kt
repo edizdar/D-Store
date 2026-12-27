@@ -54,6 +54,7 @@ object StorePrefs {
                         put("htmlUrl", app.htmlUrl)
                         put("apkAssets", assetsArray)
                         put("primaryApk", primaryObj)
+                        put("defaultBranch", app.defaultBranch)
                     }
                 )
             }
@@ -110,7 +111,8 @@ object StorePrefs {
                         releaseNotes = obj.optString("releaseNotes", ""),
                         htmlUrl = obj.optString("htmlUrl", ""),
                         apkAssets = assets,
-                        primaryApk = primary
+                        primaryApk = primary,
+                        defaultBranch = obj.optString("defaultBranch", "main").ifBlank { "main" }
                     )
                 )
             }

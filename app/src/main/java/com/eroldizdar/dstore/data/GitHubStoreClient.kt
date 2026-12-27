@@ -12,12 +12,14 @@ import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.Locale
+import java.util.concurrent.atomic.AtomicBoolean
 
 internal data class RepoCandidate(
     val repoName: String,
     val displayName: String,
     val description: String,
-    val htmlUrl: String
+    val htmlUrl: String,
+    val defaultBranch: String = "main"
 )
 
 object GitHubStoreClient {
@@ -42,16 +44,23 @@ object GitHubStoreClient {
             val candidates = parseReposJson(body)
 
             val semaphore = Semaphore(MAX_PARALLEL_REQUESTS)
+            val rateLimited = AtomicBoolean(false)
             val apps = coroutineScope {
                 candidates.map { candidate ->
                     async(Dispatchers.IO) {
                         semaphore.withPermit {
-                            fetchLatestReleaseForCandidate(owner, candidate)
+                            if (rateLimited.get()) return@withPermit null
+                            fetchLatestReleaseForCandidate(owner, candidate, rateLimited)
                         }
                     }
                 }.awaitAll().filterNotNull()
             }.sortedWith(compareByDescending<StoreApp> { it.publishedAt }.thenBy { it.displayName.lowercase(Locale.ROOT) })
 
+            if (rateLimited.get()) {
+                return@withContext Result.failure(
+                    IllegalStateException(httpErrorMessage(HttpURLConnection.HTTP_FORBIDDEN, isEnglish))
+                )
+            }
             Result.success(apps)
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
@@ -63,12 +72,21 @@ object GitHubStoreClient {
         }
     }
 
-    private fun fetchLatestReleaseForCandidate(owner: String, candidate: RepoCandidate): StoreApp? {
+    private fun fetchLatestReleaseForCandidate(
+        owner: String,
+        candidate: RepoCandidate,
+        rateLimited: AtomicBoolean
+    ): StoreApp? {
         var relConn: HttpURLConnection? = null
         return try {
             val relUrl = "https://api.github.com/repos/$owner/${candidate.repoName}/releases/latest"
             relConn = openGetConnection(relUrl, connectTimeoutMs = 6000, readTimeoutMs = 8000)
-            if (relConn.responseCode != HttpURLConnection.HTTP_OK) return null
+            val code = relConn.responseCode
+            if (code == HttpURLConnection.HTTP_FORBIDDEN) {
+                rateLimited.set(true)
+                return null
+            }
+            if (code != HttpURLConnection.HTTP_OK) return null
             val relBody = relConn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
             parseReleaseJson(relBody, candidate)
         } catch (_: Exception) {
@@ -165,8 +183,11 @@ object GitHubStoreClient {
             val rawDesc = obj.optString("description", "")
             val description = if (rawDesc == "null") "" else rawDesc.trim()
             val htmlUrl = obj.optString("html_url", "https://github.com/$DEFAULT_OWNER/$repoName")
+            val defaultBranch = obj.optString("default_branch", "main").let {
+                if (it.isBlank() || it == "null") "main" else it
+            }
             val displayName = repoName.replace("-", " ").replace("_", " ").trim()
-            candidates.add(RepoCandidate(repoName, displayName, description, htmlUrl))
+            candidates.add(RepoCandidate(repoName, displayName, description, htmlUrl, defaultBranch))
         }
         return candidates
     }
@@ -190,7 +211,8 @@ object GitHubStoreClient {
             releaseNotes = notes,
             htmlUrl = releaseUrl,
             apkAssets = apkAssets,
-            primaryApk = primaryApk
+            primaryApk = primaryApk,
+            defaultBranch = candidate.defaultBranch
         )
     }
 

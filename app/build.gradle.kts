@@ -11,8 +11,8 @@ android {
         applicationId = "com.eroldizdar.dstore"
         minSdk = 24
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.0.2"
+        versionCode = 5
+        versionName = "1.0.4"
     }
 
     buildTypes {
@@ -84,6 +84,7 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
+    implementation("com.caverock:androidsvg-aar:1.4")
 
     debugImplementation(libs.androidx.compose.ui.tooling)
 

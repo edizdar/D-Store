@@ -2,7 +2,7 @@
   <img src="docs/logo.svg" alt="D Store Logo" width="104" height="104" />
 </p>
 
-<h1 align="center">D Store — v1.0.2</h1>
+<h1 align="center">D Store — v1.0.4</h1>
 
 <p align="center">
   <strong>Türkçe / English</strong><br/>
@@ -24,6 +24,7 @@
 
 ### Öne Çıkan Özellikler
 - **Otomatik GitHub APK Mağazası:** `github.com/edizdar` üzerindeki açık kaynak repoların en son release `.apk` varlıklarını paralel olarak tarar (fork ve arşiv repolar hariç).
+- **Gerçek Uygulama Logoları / Simgeleri:** Her uygulamanın GitHub reposundaki PNG/SVG simge ve logosunu (`raw.githubusercontent.com`) otomatik indirir, önbellekte saklar ve SVG/PNG olarak net biçimde gösterir.
 - **Modern Obsidian-Cam Arayüzü:** Aurora arka plan, her uygulama için özgün gradyan rozetler, sürüm/boyut/tarih etiketleri ve Android TV kumanda (D-pad) odak animasyonu.
 - **Anlık Arama ve Çevrimdışı Önbellek:** Uygulama adı, açıklama veya repo adına göre anında filtreleme yapar; internet olmadığında son başarılı listeyi önbellekten gösterir.
 - **Akıllı İndirme ve Kurulum:** Yüzdeli ilerleme çubuğu (`%` / MB), iptal desteği, çoklu APK seçici (`APK Seç (N)`), Android 8+ bilinmeyen kaynaklar izin yönlendirmesi ve `FileProvider` ile güvenli kurulum.
@@ -33,7 +34,7 @@
 - **Otomatik Güncelleme Kontrolü:** Açılışta sessiz ve **Hakkında** ekranından manuel GitHub sürüm kontrolü (`edizdar/D-Store`).
 
 ### Adım Adım Kullanım
-1. [Releases](https://github.com/edizdar/D-Store/releases/latest) sayfasından `DStore-v1.0.2.apk` dosyasını indirip Android cihazınıza kurun.
+1. [Releases](https://github.com/edizdar/D-Store/releases/latest) sayfasından `DStore-v1.0.4.apk` dosyasını indirip Android cihazınıza kurun.
 2. Uygulamayı açtığınızda `github.com/edizdar` üzerindeki APK yayınlı tüm uygulamalar otomatik listelenir.
 3. Üstteki arama çubuğuyla filtreleme yapabilir, **TR / EN** düğmesiyle dili değiştirebilirsiniz.
 4. Bir uygulamanın **İndir ve Kur** düğmesine dokunun (birden fazla APK varsa **APK Seç** penceresi açılır).
@@ -47,7 +48,7 @@ Detaylı kullanım rehberi için [GitHub Wiki (TR)](https://github.com/edizdar/D
 ```powershell
 .\gradlew.bat testDebugUnitTest lintDebug assembleDebug
 ```
-Çıktı APK: `app\build\outputs\apk\debug\DStore-v1.0.2.apk`
+Çıktı APK: `app\build\outputs\apk\debug\DStore-v1.0.4.apk`
 
 ### Geliştirici ve Lisans
 - Geliştirici: **Erol Dizdar** — [https://www.eroldizdar.tr](https://www.eroldizdar.tr)
@@ -59,6 +60,7 @@ Detaylı kullanım rehberi için [GitHub Wiki (TR)](https://github.com/edizdar/D
 
 ### Key Features
 - **Automatic GitHub APK Store:** Scans public repositories under `github.com/edizdar` in parallel to list latest release `.apk` assets (excluding forks and archived repositories).
+- **Real App Icons & Logos:** Automatically fetches each app's PNG/SVG logo from its GitHub repository (`raw.githubusercontent.com`), caches it on disk, and renders it crisply.
 - **Modern Obsidian-Glass UI:** Ambient aurora backdrop, unique gradient monogram badges, version/size/date chips, and smooth Android TV D-pad focus animation.
 - **Instant Search & Offline Cache:** Filters by app name, description, or repository name; displays the last cached catalog when offline.
 - **Smart Download & Install:** Progress bar (`%` / MB), cancellation, multi-APK picker (`Choose APK (N)`), Android 8+ unknown sources permission redirect, and safe installation via `FileProvider`.
@@ -68,7 +70,7 @@ Detaylı kullanım rehberi için [GitHub Wiki (TR)](https://github.com/edizdar/D
 - **Self-Update Check:** Silent startup check and manual check from the **About** dialog (`edizdar/D-Store`).
 
 ### Step-by-Step Usage
-1. Download `DStore-v1.0.2.apk` from [Releases](https://github.com/edizdar/D-Store/releases/latest) and install it on your Android device.
+1. Download `DStore-v1.0.4.apk` from [Releases](https://github.com/edizdar/D-Store/releases/latest) and install it on your Android device.
 2. Launch D Store — all public APK releases from `github.com/edizdar` are scanned and listed automatically.
 3. Filter with the search bar or switch language using the **TR / EN** button.
 4. Click **Download & Install** (or **Choose APK** when multiple APKs exist for a release).
@@ -82,7 +84,7 @@ See the full guide on the [GitHub Wiki (EN)](https://github.com/edizdar/D-Store/
 ```powershell
 .\gradlew.bat testDebugUnitTest lintDebug assembleDebug
 ```
-Output APK: `app\build\outputs\apk\debug\DStore-v1.0.2.apk`
+Output APK: `app\build\outputs\apk\debug\DStore-v1.0.4.apk`
 
 ### Developer & License
 - Developer: **Erol Dizdar** — [https://www.eroldizdar.tr](https://www.eroldizdar.tr)
