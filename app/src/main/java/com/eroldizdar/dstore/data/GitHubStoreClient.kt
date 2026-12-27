@@ -25,6 +25,7 @@ internal data class RepoCandidate(
 object GitHubStoreClient {
     const val DEFAULT_OWNER = "edizdar"
     const val SELF_UPDATE_REPO = "edizdar/D-Store"
+    const val CATALOG_URL = "https://raw.githubusercontent.com/edizdar/D-Store/main/catalog.json"
     private const val USER_AGENT = "DStore-Android"
     private const val MAX_PARALLEL_REQUESTS = 6
 
@@ -32,6 +33,16 @@ object GitHubStoreClient {
         owner: String = DEFAULT_OWNER,
         isEnglish: Boolean
     ): Result<List<StoreApp>> = withContext(Dispatchers.IO) {
+        // 1. Primary: Static CDN catalog.json (zero GitHub REST API rate limit, instant load)
+        if (owner.equals(DEFAULT_OWNER, ignoreCase = true)) {
+            fetchCatalogFromCdn()?.let { apps ->
+                if (apps.isNotEmpty()) {
+                    return@withContext Result.success(apps)
+                }
+            }
+        }
+
+        // 2. Fallback: Direct GitHub REST API scan (only if catalog.json is unreachable)
         var listConn: HttpURLConnection? = null
         try {
             val reposUrl = "https://api.github.com/users/$owner/repos?per_page=100&sort=updated"
@@ -70,6 +81,98 @@ object GitHubStoreClient {
         } finally {
             listConn?.disconnect()
         }
+    }
+
+    private fun fetchCatalogFromCdn(): List<StoreApp>? {
+        var conn: HttpURLConnection? = null
+        return try {
+            conn = (URL(CATALOG_URL).openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                connectTimeout = 6000
+                readTimeout = 8000
+                instanceFollowRedirects = true
+                useCaches = false
+                setRequestProperty("User-Agent", USER_AGENT)
+                setRequestProperty("Cache-Control", "no-cache")
+            }
+            if (conn.responseCode != HttpURLConnection.HTTP_OK) return null
+            val body = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+            parseCatalogJson(body)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
+        } finally {
+            conn?.disconnect()
+        }
+    }
+
+    internal fun parseCatalogJson(body: String): List<StoreApp> {
+        val clean = body.removePrefix("\uFEFF").trim()
+        val root = JSONObject(clean)
+        val array = root.optJSONArray("apps") ?: return emptyList()
+        val result = mutableListOf<StoreApp>()
+        for (i in 0 until array.length()) {
+            val obj = array.optJSONObject(i) ?: continue
+            val repoName = obj.optString("repoName", "").trim()
+            if (repoName.isBlank()) continue
+            val assetsArray = obj.optJSONArray("apkAssets")
+            val apkAssets = mutableListOf<ApkAsset>()
+            if (assetsArray != null) {
+                for (j in 0 until assetsArray.length()) {
+                    val a = assetsArray.optJSONObject(j) ?: continue
+                    val name = a.optString("name", "").trim()
+                    val url = a.optString("url", "").trim()
+                    val size = a.optLong("size", 0L).coerceAtLeast(0L)
+                    if (name.endsWith(".apk", ignoreCase = true) && url.startsWith("https://")) {
+                        apkAssets.add(ApkAsset(name = name, downloadUrl = url, sizeBytes = size))
+                    }
+                }
+            }
+            val primaryObj = obj.optJSONObject("primaryApk")
+            val primaryApk = if (primaryObj != null) {
+                val pName = primaryObj.optString("name", "").trim()
+                val pUrl = primaryObj.optString("url", "").trim()
+                val pSize = primaryObj.optLong("size", 0L).coerceAtLeast(0L)
+                if (pName.endsWith(".apk", ignoreCase = true) && pUrl.startsWith("https://")) {
+                    ApkAsset(name = pName, downloadUrl = pUrl, sizeBytes = pSize)
+                } else {
+                    selectPrimaryApk(apkAssets)
+                }
+            } else {
+                selectPrimaryApk(apkAssets)
+            } ?: continue
+            if (apkAssets.isEmpty()) apkAssets.add(primaryApk)
+
+            result.add(
+                StoreApp(
+                    repoName = repoName,
+                    displayName = obj.optString("displayName", repoName).trim(),
+                    description = obj.optString("description", "").let { if (it == "null") "" else it.trim() },
+                    versionTag = obj.optString("versionTag", "latest").let { if (it.isBlank() || it == "null") "latest" else it.trim() },
+                    publishedAt = obj.optString("publishedAt", "").let { if (it == "null") "" else it.trim() },
+                    releaseNotes = obj.optString("releaseNotes", "").let { if (it == "null") "" else it.trim() },
+                    htmlUrl = obj.optString("htmlUrl", "https://github.com/$DEFAULT_OWNER/$repoName").trim(),
+                    apkAssets = apkAssets,
+                    primaryApk = primaryApk,
+                    defaultBranch = obj.optString("defaultBranch", "main").let { if (it.isBlank() || it == "null") "main" else it.trim() }
+                )
+            )
+        }
+        return result.sortedWith(compareByDescending<StoreApp> { it.publishedAt }.thenBy { it.displayName.lowercase(Locale.ROOT) })
+    }
+
+    internal fun buildUpdateInfoFromCatalog(apps: List<StoreApp>, currentVersion: String): AppUpdateInfo? {
+        val selfApp = apps.firstOrNull { it.repoName.equals("D-Store", ignoreCase = true) } ?: return null
+        val remoteVersion = extractSemver(selfApp.versionTag).ifBlank { return null }
+        val isNewer = compareVersions(remoteVersion, currentVersion) > 0
+        return AppUpdateInfo(
+            versionName = remoteVersion,
+            releaseNotes = selfApp.releaseNotes,
+            apkAsset = selfApp.primaryApk,
+            htmlUrl = selfApp.htmlUrl,
+            isUpdateAvailable = isNewer
+        )
     }
 
     private fun fetchLatestReleaseForCandidate(

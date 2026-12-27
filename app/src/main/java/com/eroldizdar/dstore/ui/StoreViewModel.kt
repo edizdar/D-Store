@@ -77,7 +77,6 @@ class StoreViewModel(application: Application) : AndroidViewModel(application) {
         )
 
         refreshCatalog()
-        checkForUpdates(silent = true)
     }
 
     fun toggleLanguage() {
@@ -119,13 +118,15 @@ class StoreViewModel(application: Application) : AndroidViewModel(application) {
                 onSuccess = { apps ->
                     val now = System.currentTimeMillis()
                     StorePrefs.saveCachedApps(appContext, apps, now)
+                    val selfUpdate = GitHubStoreClient.buildUpdateInfoFromCatalog(apps, _uiState.value.appVersion)
                     _uiState.update {
                         it.copy(
                             apps = apps,
                             isLoading = false,
                             errorMessage = null,
                             isShowingCache = false,
-                            cacheTimestampMs = now
+                            cacheTimestampMs = now,
+                            updateInfo = selfUpdate ?: it.updateInfo
                         )
                     }
                 },

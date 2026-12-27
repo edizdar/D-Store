@@ -1,0 +1,125 @@
+name: Update D Store Catalog
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/update-catalog.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate catalog.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import datetime
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+          OWNER = "edizdar"
+          TOKEN = os.environ.get("GITHUB_TOKEN", "")
+          HEADERS = {
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "DStore-Catalog-Bot",
+          }
+          if TOKEN:
+              HEADERS["Authorization"] = f"Bearer {TOKEN}"
+
+          def fetch_json(url):
+              req = urllib.request.Request(url, headers=HEADERS)
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  return json.loads(resp.read().decode("utf-8"))
+
+          repos = fetch_json(f"https://api.github.com/users/{OWNER}/repos?per_page=100&sort=updated")
+          apps = []
+          for repo in repos:
+              if repo.get("fork") or repo.get("archived"):
+                  continue
+              name = repo.get("name") or ""
+              if not name:
+                  continue
+              try:
+                  rel = fetch_json(f"https://api.github.com/repos/{OWNER}/{name}/releases/latest")
+              except urllib.error.HTTPError as exc:
+                  if exc.code == 404:
+                      continue
+                  raise
+              apk_assets = []
+              for asset in rel.get("assets") or []:
+                  a_name = asset.get("name") or ""
+                  a_url = asset.get("browser_download_url") or ""
+                  if a_name.lower().endswith(".apk") and a_url.startswith("https://"):
+                      apk_assets.append({
+                          "name": a_name,
+                          "url": a_url,
+                          "size": int(asset.get("size") or 0),
+                      })
+              if not apk_assets:
+                  continue
+              non_debug = [a for a in apk_assets if "debug" not in a["name"].lower()]
+              primary = non_debug[0] if non_debug else apk_assets[0]
+              apps.append({
+                  "repoName": name,
+                  "displayName": name.replace("-", " ").replace("_", " ").strip(),
+                  "description": (repo.get("description") or "").strip(),
+                  "versionTag": (rel.get("tag_name") or "latest").strip(),
+                  "publishedAt": (rel.get("published_at") or "").strip(),
+                  "releaseNotes": (rel.get("body") or "").strip(),
+                  "htmlUrl": (rel.get("html_url") or repo.get("html_url") or "").strip(),
+                  "defaultBranch": (repo.get("default_branch") or "main").strip(),
+                  "apkAssets": apk_assets,
+                  "primaryApk": primary,
+              })
+
+          apps.sort(key=lambda x: x["displayName"].lower())
+          apps.sort(key=lambda x: x["publishedAt"], reverse=True)
+
+          # Only rewrite generatedAt if apps list actually changed to avoid noisy commits
+          old_apps = None
+          if os.path.exists("catalog.json"):
+              try:
+                  with open("catalog.json", "r", encoding="utf-8") as f:
+                      old_apps = json.load(f).get("apps")
+              except Exception:
+                  old_apps = None
+
+          if old_apps != apps:
+              payload = {
+                  "schemaVersion": 1,
+                  "owner": OWNER,
+                  "generatedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                  "apps": apps,
+              }
+              with open("catalog.json", "w", encoding="utf-8") as f:
+                  json.dump(payload, f, ensure_ascii=False, indent=2)
+                  f.write("\n")
+              print(f"Updated catalog.json with {len(apps)} apps.")
+          else:
+              print("No catalog changes detected.")
+          PY
+
+      - name: Commit and push catalog.json if changed
+        run: |
+          if git diff --quiet catalog.json; then
+            echo "catalog.json is up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog.json
+          git commit -m "chore: update catalog.json"
+          git push

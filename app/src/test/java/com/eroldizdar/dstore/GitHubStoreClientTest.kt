@@ -112,4 +112,35 @@ class GitHubStoreClientTest {
         assertEquals("Yeni özellikler eklendi.", GitHubStoreClient.localizeReleaseNotes(notes, false))
         assertEquals("New features added.", GitHubStoreClient.localizeReleaseNotes(notes, true))
     }
+
+    @Test
+    fun parseCatalogJson_and_buildUpdateInfoFromCatalog() {
+        val json = """
+            {
+              "schemaVersion": 1,
+              "owner": "edizdar",
+              "apps": [
+                {
+                  "repoName": "D-Store",
+                  "displayName": "D Store",
+                  "description": "APK Store",
+                  "versionTag": "v1.2.0",
+                  "publishedAt": "2026-12-27T00:00:00Z",
+                  "releaseNotes": "Updates",
+                  "htmlUrl": "https://github.com/edizdar/D-Store/releases/tag/v1.2.0",
+                  "defaultBranch": "main",
+                  "apkAssets": [{"name":"DStore-v1.2.0.apk","url":"https://github.com/edizdar/D-Store/releases/download/v1.2.0/DStore-v1.2.0.apk","size":123456}],
+                  "primaryApk": {"name":"DStore-v1.2.0.apk","url":"https://github.com/edizdar/D-Store/releases/download/v1.2.0/DStore-v1.2.0.apk","size":123456}
+                }
+              ]
+            }
+        """.trimIndent()
+        val apps = GitHubStoreClient.parseCatalogJson(json)
+        assertEquals(1, apps.size)
+        assertEquals("D-Store", apps[0].repoName)
+        val update = GitHubStoreClient.buildUpdateInfoFromCatalog(apps, "1.0.6")
+        assertNotNull(update)
+        assertTrue(update!!.isUpdateAvailable)
+        assertEquals("1.2.0", update.versionName)
+    }
 }
