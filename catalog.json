@@ -1,247 +1,247 @@
-﻿{
-    "schemaVersion":  1,
-    "owner":  "edizdar",
-    "generatedAt":  "2026-12-27T00:18:12Z",
-    "apps":  [
-                 {
-                     "repoName":  "D-Store",
-                     "displayName":  "D Store",
-                     "description":  "Modern standalone Android \u0026 Android TV APK store for Erol Dizdar\u0027s GitHub releases (TR/EN)",
-                     "versionTag":  "v1.0.5",
-                     "publishedAt":  "2026-12-27T00:15:26Z",
-                     "releaseNotes":  "## Türkçe (TR)\n**D Store v1.0.5** yayınlandı.\n- Üst çubukta iki dilli desteği açıkça gösteren **[ TR | EN ]** parçalı dil seçici eklendi.\n- Çift dilli GitHub repo açıklamaları (\\/\\ veya \\|\\ ile ayrılmış) ve \\## Türkçe\\ / \\## English\\ sürüm notları seçili dile göre otomatik ayrıştırılır.\n- Tek dilli mevcut repolar için eksiksiz TR/EN açıklamalar eklendi.\n- Dil değiştirildiğinde önceki dile ait geçici hata/durum mesajları temizlenir.\n\n## English (EN)\n**D Store v1.0.5** is now available.\n- Added an explicit **[ TR | EN ]** segmented language toggle in the top header bar.\n- Automatically extracts the matching language from bilingual GitHub repo descriptions (\\/\\ or \\|\\ separated) and \\## Türkçe\\ / \\## English\\ release notes.\n- Added clean TR/EN descriptions for existing single-language repositories so EN mode stays fully in English.\n- Clears stale error/status messages when switching languages.\n\n**Developer:** Erol Dizdar — https://www.eroldizdar.tr | **License:** MIT",
-                     "htmlUrl":  "https://github.com/edizdar/D-Store/releases/tag/v1.0.5",
-                     "defaultBranch":  "main",
-                     "apkAssets":  [
-                                       {
-                                           "name":  "DStore-v1.0.5.apk",
-                                           "url":  "https://github.com/edizdar/D-Store/releases/download/v1.0.5/DStore-v1.0.5.apk",
-                                           "size":  12052075
-                                       }
-                                   ],
-                     "primaryApk":  {
-                                        "name":  "DStore-v1.0.5.apk",
-                                        "url":  "https://github.com/edizdar/D-Store/releases/download/v1.0.5/DStore-v1.0.5.apk",
-                                        "size":  12052075
-                                    }
-                 },
-                 {
-                     "repoName":  "DizdarDosya",
-                     "displayName":  "DizdarDosya",
-                     "description":  "Android TV, Google TV \u0026 Android Box için ultra hafif, sıfır ekstra kütüphaneli, D-pad odaklı çift dilli (TR/EN) dosya yöneticisi / Ultra-lightweight D-pad-first bilingual file manager",
-                     "versionTag":  "v1.1.0",
-                     "publishedAt":  "2026-12-26T23:07:48Z",
-                     "releaseNotes":  "## Türkçe — Dizdar Dosya v1.1.0\n\nBu sürümle **Dizdar Dosya** telefonlar, katlanabilir ekranlar, tabletler ve Android TV dahil tüm ekran boyutlarına tam uyumlu hale getirildi ve önemli dosya yönetimi özellikleri eklendi.\n\n### Yenilikler\n- **Tam Ekran Boyutu Uyumu (Telefon / Tablet / TV):** `enableEdgeToEdge` + `safeDrawingPadding()` ile çentik, durum/gezinme çubuğu ve klavye çakışmaları giderildi. `GridCells.Adaptive` ızgara, telefonda kompakt başlık + `☰` açılır menü (drawer), geniş ekranda sabit sol menü.\n- **Analiz, Bluetooth ve Geri Dönüşüm Mobil Düzeni:** Dar ekranlarda tek kaydırmalı düzen ve sıkışmayan aksiyon butonları.\n- **Dosya Arama \u0026 Alt Klasör Arama:** Canlı filtreleme ve özyinelemeli alt klasör arama (`searchFiles`).\n- **Tıklanabilir Breadcrumb:** Üst klasörlere tek dokunuşla geçiş.\n- **Sıralama Yönü (`↑`/`↓`) ve Gizli Dosyalar:** Kalıcı gizli dosya göster/gizle ayarı.\n- **ZIP Oluşturma:** Tekli veya çoklu seçimi `.zip` olarak arşivleme (`zipFiles`).\n- **Özellikler Diyaloğu:** Boyut, klasör içi dosya/klasör sayısı, tarih, izinler ve yol kopyalama.\n- **Favoriler:** Klasörleri Ana Sayfa ve menüye sabitleme.\n- **Dahili Metin Görüntüleyici:** `.txt`, `.log`, `.json`, `.xml`, `.md`, `.csv`, `.m3u`, `.m3u8` vb. dosyalar için 512 KB monospace önizleme ve tümünü kopyalama.\n- **Dokunmatik Resim Görüntüleyici:** Pinch-to-zoom (`1x–4x`), çift dokunma, kaydırarak geçiş ve TV D-pad desteği.\n- **Dokunmatik Uzun Basma \u0026 Izgara `⋮` Butonu:** Bağlam menüsüne kolay erişim.\n- **Kalıcı Silme ve Çöpü Boşaltma Onayı:** Kazara silmeye karşı onay diyalogları.\n- **Web/FTP URL Kopyalama:** Tek dokunuşla adres kopyalama.\n\n---\n\n## English — Dizdar Dosya v1.1.0\n\nThis release makes **Dizdar Dosya** fully compatible with phones, foldables, tablets, and Android TV, and adds essential file manager features.\n\n### What\u0027s New\n- **All-Screen-Size Responsive UI (Phone / Tablet / TV):** `enableEdgeToEdge` + `safeDrawingPadding()` prevents overlaps with notches, system bars, and soft keyboards. `GridCells.Adaptive` grids, compact mobile header + `☰` navigation drawer on smaller screens, and persistent sidebar on wide screens.\n- **Mobile-Friendly Analysis, Bluetooth \u0026 Recycle Bin:** Single-scroll layouts and stacked action buttons on narrow screens.\n- **Search \u0026 Subfolder Search:** Live filtering and recursive subfolder search (`searchFiles`).\n- **Clickable Breadcrumbs:** Jump to any parent folder in one tap.\n- **Sort Direction (`↑`/`↓`) \u0026 Hidden Files:** Persistent toggle for showing/hiding dotfiles.\n- **ZIP Creation:** Compress single or multi-selected items into `.zip` archives (`zipFiles`).\n- **Properties Dialog:** View size, item counts, modified date, permissions, and copy full path.\n- **Favorites:** Pin folders to the dashboard and navigation menu.\n- **Built-in Text Viewer:** Safe 512 KB monospace preview with Copy All for `.txt`, `.log`, `.json`, `.xml`, `.md`, `.csv`, `.m3u`, `.m3u8`, etc.\n- **Touch Image Viewer:** Pinch-to-zoom (`1x–4x`), double-tap zoom, swipe navigation, and TV D-pad support.\n- **Long-Press \u0026 Grid `⋮` Menu:** Easy touch access to file actions.\n- **Delete \u0026 Empty Trash Confirmations:** Prevent accidental permanent deletion.\n- **Web/FTP URL Copy:** One-tap copy button inside server badges.\n\n**APK:** `DizdarDosya-v1.1.0.apk`  \n**Wiki:** https://github.com/edizdar/DizdarDosya/wiki\n",
-                     "htmlUrl":  "https://github.com/edizdar/DizdarDosya/releases/tag/v1.1.0",
-                     "defaultBranch":  "main",
-                     "apkAssets":  [
-                                       {
-                                           "name":  "DizdarDosya-v1.1.0.apk",
-                                           "url":  "https://github.com/edizdar/DizdarDosya/releases/download/v1.1.0/DizdarDosya-v1.1.0.apk",
-                                           "size":  11344323
-                                       }
-                                   ],
-                     "primaryApk":  {
-                                        "name":  "DizdarDosya-v1.1.0.apk",
-                                        "url":  "https://github.com/edizdar/DizdarDosya/releases/download/v1.1.0/DizdarDosya-v1.1.0.apk",
-                                        "size":  11344323
-                                    }
-                 },
-                 {
-                     "repoName":  "Dizdar-Launcher",
-                     "displayName":  "Dizdar Launcher",
-                     "description":  "Android TV, Google TV ve Android Box için ultra hafif, reklamsız, hızlı ve modern başlatıcı (Launcher) + TV Tarayıcı \u0026 Dosya Yöneticisi / Ad-free Android TV Launcher",
-                     "versionTag":  "v2.5.7",
-                     "publishedAt":  "2026-12-26T22:48:01Z",
-                     "releaseNotes":  "## Türkçe (TR) — Yenilikler (`v2.5.7` / `versionCode 54`)\n\nDizdar Dosya Yöneticisi (TV File Manager) kumanda (D-pad) odak ve gezinme düzeltmeleri:\n\n- **Odak Kaybı ve Resim Önizleme `Back` Düzeltmesi (`v2.5.5`):**\n  - Kök `Column` üzerindeki `focusProperties { canFocus = !anyOverlayOpen }` kaldırıldı (önizleme/diyalog kapandıktan sonra kumanda odağının tamamen kaybolması giderildi).\n  - Resim önizleme tam ekran `Dialog` içine alındı; `Back` tuşu artık ana ekrana değil, resmi açtığınız klasöre/kategoriye döner ve odak doğrudan aynı dosyaya geri verilir (`lastInteractedFilePath` + `restoreFocusNonce`).\n  - Sol yan menü tekrar `LazyColumn` olarak düzenlendi; geniş TV ekranlarında üst araç çubuğundaki `horizontalScroll` kaldırıldı.\n- **Sol Menü Aktif Kategori Odağı \u0026 Temiz Grid Görünümü (`v2.5.6`):**\n  - `Ana Sayfa` üzerindeki sabit aktiflik vurgusu kaldırıldı; `İndirilenler` ve `Dahili Depolama` aktiflik çakışması giderildi.\n  - İçerikten `SOL` ile sol menüye geçildiğinde odak doğrudan **o an açık olan kategoriye** gider (`focusGroup` + `focusProperties { onEnter }`).\n  - Grid görünümündeki kartların altında yer alan `\"Seçenekler ⋮\"` düğmesi kaldırıldı (`OK` uzun basma ve `MENU` tuşu ile açılır; Liste görünümündeki `⋮` korundu).\n- **Uzun Basma Menüsü Kendiliğinden Tetiklenme Düzeltmesi (`v2.5.7`):**\n  - `FileContextMenuDialog` ve `FileConfirmDialog` üzerine `hasSeenFreshConfirmDown` `onPreviewKeyEvent` koruması eklendi. Uzun basmayla menü açıldığında tutma tekrarı (`repeatCount \u003e 0`) ve bırakma (`ACTION_UP`) olayı yutulur; işlem yalnızca tuşu bırakıp yeniden bastığınızda çalışır.\n\n---\n\n## English (EN) — What\u0027s New (`v2.5.7` / `versionCode 54`)\n\nDizdar File Manager TV remote (D-pad) focus and navigation fixes:\n\n- **Focus Loss \u0026 Image Preview `Back` Fix (`v2.5.5`):**\n  - Removed `focusProperties { canFocus = !anyOverlayOpen }` from the root `Column`, fixing dead/lost D-pad focus after closing overlays.\n  - Wrapped Image Preview in a full-screen `Dialog`; pressing `Back` returns directly to the originating folder/category and restores focus to the same item (`lastInteractedFilePath` + `restoreFocusNonce`).\n  - Restored `LazyColumn` for the left sidebar and disabled `horizontalScroll` on the wide TV browser toolbar.\n- **Sidebar Active Category Focus \u0026 Clean Grid (`v2.5.6`):**\n  - Removed hardcoded highlight on `Home` and resolved `Downloads` vs. `Internal Storage` active-state collision.\n  - Pressing `LEFT` into the sidebar now focuses the **currently active category** (`focusGroup` + `focusProperties { onEnter }`).\n  - Removed the extra `\"Options ⋮\"` button underneath Grid View cards (context menu remains via long-press `OK` / `MENU`; List View keeps its sibling `⋮`).\n- **Context Menu Auto-Trigger Fix (`v2.5.7`):**\n  - Added `hasSeenFreshConfirmDown` `onPreviewKeyEvent` guard to `FileContextMenuDialog` and `FileConfirmDialog`, ignoring held `repeatCount \u003e 0` and orphan `ACTION_UP` events so actions only run on a fresh press after releasing.\n\n---\n\n**Geliştirici / Developer:** Erol Dizdar ([eroldizdar.tr](https://www.eroldizdar.tr)) • **Lisans / License:** MIT\n",
-                     "htmlUrl":  "https://github.com/edizdar/Dizdar-Launcher/releases/tag/v2.5.7",
-                     "defaultBranch":  "main",
-                     "apkAssets":  [
-                                       {
-                                           "name":  "DizdarLauncher-v2.5.7.apk",
-                                           "url":  "https://github.com/edizdar/Dizdar-Launcher/releases/download/v2.5.7/DizdarLauncher-v2.5.7.apk",
-                                           "size":  18706189
-                                       }
-                                   ],
-                     "primaryApk":  {
-                                        "name":  "DizdarLauncher-v2.5.7.apk",
-                                        "url":  "https://github.com/edizdar/Dizdar-Launcher/releases/download/v2.5.7/DizdarLauncher-v2.5.7.apk",
-                                        "size":  18706189
-                                    }
-                 },
-                 {
-                     "repoName":  "MediaViewer",
-                     "displayName":  "MediaViewer",
-                     "description":  "Windows ve Android için hızlı, sade, açık kaynak Fotoğraf ve Video Görüntüleyici / Fast, lightweight, cross-platform Photo \u0026 Video Viewer for Windows \u0026 Android",
-                     "versionTag":  "v1.6.2",
-                     "publishedAt":  "2026-12-26T22:14:06Z",
-                     "releaseNotes":  "### Türkçe (TR)\n- **Android Dahili Dosya Gezgini \u0026 Alternatif Dosya Yöneticisi Seçici (FileBrowserDialog):**\n  - Sağ üstteki **Dosya Aç** simgesi artık harici uygulamaya ihtiyaç duymadan doğrudan uygulama içinde dahili/SD/USB depolamayı açar (**Medya / Tümü** filtresi, üst klasöre çıkış, doğrudan dosya/M3U açma).\n  - **Diğer Uygulama** butonu ile **Dizdar Dosya Yöneticisi** dahil ACTION_OPEN_DOCUMENT / ACTION_GET_CONTENT destekleyen yüklü tüm dosya yöneticilerini seçebilirsiniz (\u003cqueries\u003e ve ActivityNotFoundException koruması eklendi).\n- **Boş Siyah Galeri Görselleri Düzeltildi:**\n  - MediaRepository: Tüm MediaStore sorgularına SIZE \u003e 0, IS_PENDING = 0 (API 29+), IS_TRASHED = 0 (API 30+), .trashed/.thumbnails/.cache/Android/data filtresi, silinmiş/boş dosya kontrolü ve MediaStore.Files için AssetFileDescriptor okunabilirlik doğrulaması eklendi.\n  - GalleryScreen: Coil önizlemelerine size(360) boyutlandırma ve animasyonlarda crossfade kapatma eklendi; okunamayan/bozuk görsellerde boş siyah kutu yerine BrokenImage ikonu, uzantı rozeti ve dosya adı gösteriliyor.\n- **Doğrulama:** Android \testDebugUnitTest assembleDebug (**0 hata, 0 Kotlin uyarısı**), 189/189 TR/EN strings.xml eşitliği.\n\n### English (EN)\n- **Android In-App File Browser \u0026 External File Manager Chooser (FileBrowserDialog):**\n  - The top-right **Open File** button now opens a built-in browser for internal/SD/USB storage without requiring an external app (**Media / All** filter, parent navigation, direct file/M3U opening).\n  - **Other App** lists all installed file managers supporting ACTION_OPEN_DOCUMENT / ACTION_GET_CONTENT (with Android 11+ \u003cqueries\u003e visibility and ActivityNotFoundException safety).\n- **Fixed Blank Black Gallery Thumbnails:**\n  - MediaRepository: Added SIZE \u003e 0, IS_PENDING = 0 (API 29+), IS_TRASHED = 0 (API 30+), .trashed/.thumbnails/.cache/Android/data exclusion, stale-file checks, and AssetFileDescriptor readability validation for MediaStore.Files rows.\n  - GalleryScreen: Added Coil size(360) thumbnails, disabled crossfade for animated formats, and replaced blank black failure tiles with a BrokenImage icon, extension badge, and filename.\n- **Verification:** Android \testDebugUnitTest assembleDebug (**0 errors, 0 Kotlin warnings**), 189/189 TR/EN strings.xml parity.",
-                     "htmlUrl":  "https://github.com/edizdar/MediaViewer/releases/tag/v1.6.2",
-                     "defaultBranch":  "main",
-                     "apkAssets":  [
-                                       {
-                                           "name":  "MediaViewer.apk",
-                                           "url":  "https://github.com/edizdar/MediaViewer/releases/download/v1.6.2/MediaViewer.apk",
-                                           "size":  25732104
-                                       }
-                                   ],
-                     "primaryApk":  {
-                                        "name":  "MediaViewer.apk",
-                                        "url":  "https://github.com/edizdar/MediaViewer/releases/download/v1.6.2/MediaViewer.apk",
-                                        "size":  25732104
-                                    }
-                 },
-                 {
-                     "repoName":  "sahte-hesap-avcisi",
-                     "displayName":  "sahte hesap avcisi",
-                     "description":  "Sosyal medyada taklit/sahte hesap tespit aracı (Windows, Linux, Android) | Cross-platform impersonation \u0026 typosquatting account hunter",
-                     "versionTag":  "v1.0.2",
-                     "publishedAt":  "2026-12-26T16:24:55Z",
-                     "releaseNotes":  "## 🇹🇷 Türkçe — Sahte Hesap Avcısı v1.0.2\n- Kişisel verilerden tamamen arındırılmış ilk herkese açık sürüm.\n- İlk açılışta `config.example.yaml` otomatik olarak yerel `config.yaml` dosyasına kopyalanır (`.gitignore` ile korunur).\n- **Yeni:** Masaüstü arayüzünde ayrı **🛡️ Kendi Hesaplarım (Hariç Tut)** sekmesi; Android uygulamasında boş varsayılanlar ve hariç tutulacak tam URL listesi.\n- Windows, Linux ve Android (`SahteHesapAvcisi-v1.0.2.apk`, Android 8.0 / API 26+) tam destek.\n\n## 🇬🇧 English — Impersonation Account Hunter v1.0.2\n- First public release scrubbed of all personal/family data.\n- On first launch, `config.example.yaml` is copied to a gitignored local `config.yaml`.\n- **New:** Dedicated **🛡️ My Accounts (Exclude)** tab on Desktop GUI and clean empty defaults + exact URL exclusion list on Android.\n- Full Windows, Linux, and Android (`SahteHesapAvcisi-v1.0.2.apk`, Android 8.0 / API 26+) support.",
-                     "htmlUrl":  "https://github.com/edizdar/sahte-hesap-avcisi/releases/tag/v1.0.2",
-                     "defaultBranch":  "main",
-                     "apkAssets":  [
-                                       {
-                                           "name":  "SahteHesapAvcisi-v1.0.2.apk",
-                                           "url":  "https://github.com/edizdar/sahte-hesap-avcisi/releases/download/v1.0.2/SahteHesapAvcisi-v1.0.2.apk",
-                                           "size":  7104465
-                                       }
-                                   ],
-                     "primaryApk":  {
-                                        "name":  "SahteHesapAvcisi-v1.0.2.apk",
-                                        "url":  "https://github.com/edizdar/sahte-hesap-avcisi/releases/download/v1.0.2/SahteHesapAvcisi-v1.0.2.apk",
-                                        "size":  7104465
-                                    }
-                 },
-                 {
-                     "repoName":  "SS-IPTV",
-                     "displayName":  "SS IPTV",
-                     "description":  "SS IPTV (https://ss-iptv.com) orijinal Android TV uygulamasinin guncellenmis, iyilestirilmis ve ek ozellikli modern surumu (Hybrid \u0026 Lite — Android 5-16+)",
-                     "versionTag":  "v1.3.0",
-                     "publishedAt":  "2026-12-15T21:22:58Z",
-                     "releaseNotes":  "## Türkçe (TR) — v1.3.0 Sürüm Notları\n\nBu uygulama, **[SS IPTV](https://ss-iptv.com)** (`https://ss-iptv.com`) için hazırlanmış orijinal Android TV uygulamasının (`SS_IPTV_v1.0.apk`) arayüzü, eşleştirme kodu ve köprü protokolü korunarak **güncellenmiş, iyileştirilmiş ve ek özelliklerle geliştirilmiş** halidir. `v1.3.0` sürümü, uygulama içi güncelleme kurulumunu, **ED Uygulamaları** mağazasını ve Yardım (`?`) ekranı düzeltmesini getirir:\n\n### Yenilikler ve Düzeltmeler\n- **Ayarlar Altında Uygulama İçi Güncelleme (`UpdateDialog`):**\n  - SS IPTV **Ayarlar (`⚙`)** sol menüsünün en altında (`Bilgi` altında) ve **Oynatıcı \u0026 Bilgi** menüsünde ayrı **Güncelleme (Sürüm Kontrolü)** bölümü eklendi.\n  - Yeni sürüm bulunduğunda tarayıcı açmadan `%` ilerleme ile APK dosyasını uygulama içinden indirir ve `FileProvider` üzerinden Android kurulum ekranını başlatır.\n- **ED Uygulamaları Mağazası (`EdAppsDialog`):**\n  - SS IPTV **Ayarlar (`⚙`)** sol menüsünde **Güncelleme** altında ve **Oynatıcı \u0026 Bilgi** menüsünde **ED Uygulamaları (Mağaza)** eklendi.\n  - `github.com/edizdar` altındaki tüm `.apk` sürümlerini otomatik tarar; sürüm, boyut ve açıklama ile listeleyip tek tıkla indirip kurmanızı sağlar.\n- **Yardım (`?`) Ekranı Düzeltmesi:**\n  - Yardım ekranındaki sol başlıkların (`Nasıl Başlamalı?`, `Sıkça Sorulan Sorular`, `Ana Ekran`, `Oynatma Listeleri`, `Görüntüleme Yöneticisi`, `Ayarlar`, `İletişim`), sayfa oklarının ve kaydırma oklarının tümünün kendi özgün `tv.js` içeriğiyle sorunsuz çalışması sağlandı (`support@ss-iptv.com` yalnızca yaprak metin düğümünden güncellendi).\n  - Zarf (`✉` — `Son Haberler`) yaması yalnızca haber ekranıyla sınırlandırıldı.\n\n### İndirilecek Dosyalar\n- **`SS-IPTV-Hybrid-v1.3.0-debug.apk`** (`tr.dizdar.ssiptv`): Media3 ExoPlayer 1.5.1 + LibVLC 3.6.0 (`arm64-v8a` \u0026 `armeabi-v7a`) — tüm modern ve eski kodekler için.\n- **`SS-IPTV-Lite-v1.3.0-debug.apk`** (`tr.dizdar.ssiptv.lite`): Yalnızca Media3 ExoPlayer 1.5.1 — hafif sürüm.\n\n---\n\n## English (EN) — v1.3.0 Release Notes\n\nThis is an **updated, improved, and feature-enhanced** Android \u0026 Android TV build of the original **[SS IPTV](https://ss-iptv.com)** (`https://ss-iptv.com`) app (`SS_IPTV_v1.0.apk`), preserving its official interface, pairing code, and bridge protocol. `v1.3.0` adds in-app APK updating, the **ED Apps** GitHub store in Settings, and restores native Help (`?`) navigation:\n\n### What\u0027s New \u0026 Fixed\n- **In-App Updater in Settings (`UpdateDialog`):**\n  - Added a dedicated **Update (Check \u0026 Install)** section below `Information` in SS IPTV\u0027s **Settings (`⚙`)** sidebar and in **Player \u0026 Info**.\n  - Downloads `.apk` releases directly inside the app with live `%` progress and launches the Android installer via `FileProvider`.\n- **ED Apps GitHub Store (`EdAppsDialog`):**\n  - Added **ED Apps (GitHub Store)** right below **Update** in Settings (`⚙`) and in **Player \u0026 Info**.\n  - Automatically fetches all `.apk` releases from `github.com/edizdar` and lets you download and install them in one click.\n- **Help (`?`) Screen Restored:**\n  - Removed destructive DOM patching so all native `tv.js` Help topics, pagination arrows, and scroll controls work cleanly, updating only the `support@ss-iptv.com` leaf text node.\n  - Scoped the News (`Latest News`) patch strictly to the Envelope (`✉`) screen.\n\n### Downloads\n- **`SS-IPTV-Hybrid-v1.3.0-debug.apk`** (`tr.dizdar.ssiptv`): Media3 ExoPlayer 1.5.1 + LibVLC 3.6.0 (`arm64-v8a` \u0026 `armeabi-v7a`) — full legacy + modern codec support.\n- **`SS-IPTV-Lite-v1.3.0-debug.apk`** (`tr.dizdar.ssiptv.lite`): Media3 ExoPlayer 1.5.1 only — lightweight build.\n\n---\n**Geliştirici / Developer:** Erol Dizdar (https://www.eroldizdar.tr) • **Lisans / License:** MIT\n",
-                     "htmlUrl":  "https://github.com/edizdar/SS-IPTV/releases/tag/v1.3.0",
-                     "defaultBranch":  "main",
-                     "apkAssets":  [
-                                       {
-                                           "name":  "SS-IPTV-Hybrid-v1.3.0-debug.apk",
-                                           "url":  "https://github.com/edizdar/SS-IPTV/releases/download/v1.3.0/SS-IPTV-Hybrid-v1.3.0-debug.apk",
-                                           "size":  49350739
-                                       },
-                                       {
-                                           "name":  "SS-IPTV-Lite-v1.3.0-debug.apk",
-                                           "url":  "https://github.com/edizdar/SS-IPTV/releases/download/v1.3.0/SS-IPTV-Lite-v1.3.0-debug.apk",
-                                           "size":  7441426
-                                       }
-                                   ],
-                     "primaryApk":  {
-                                        "name":  "SS-IPTV-Hybrid-v1.3.0-debug.apk",
-                                        "url":  "https://github.com/edizdar/SS-IPTV/releases/download/v1.3.0/SS-IPTV-Hybrid-v1.3.0-debug.apk",
-                                        "size":  49350739
-                                    }
-                 },
-                 {
-                     "repoName":  "DizdarTvBrowser",
-                     "displayName":  "DizdarTvBrowser",
-                     "description":  "Ultra-lightweight D-pad-first Android TV Web Browser with built-in Private DNS (DoT), M3U8/MP4/IPTV stream sniffer, and Media3 ExoPlayer.",
-                     "versionTag":  "v1.1.0",
-                     "publishedAt":  "2026-12-07T00:38:46Z",
-                     "releaseNotes":  "## Dizdar TV Browser v1.1.0\n\n### Türkçe\nYeni hibrit tam ekran video oynatıcı kontrolleri ve iyileştirmeler!\n\n- **Hibrit Tam Ekran Video Kontrolleri:**\n  - Normal web sayfasında video üzerinde **çift `OK`** ile anında tam ekrana geçiş.\n  - Tam ekranda **Sağ / Sol** tuşlarıyla `+10 / -10 sn` ileri/geri sarma (iframe içi videolar dahil).\n  - Tek **`OK`** ile oynat / duraklat, **çift `OK`** ile tam ekrandan çıkış.\n  - **Yukarı / Aşağı** tuşlarıyla 4 saniye sonra otomatik gizlenen sanal fare imleci ve çift dilli (`TR` / `EN`) HUD bilgi çubuğu.\n- **Standart \u0026 Kalite İyileştirmeleri:** Tam ekran HUD metinleri `TR` / `EN` çift dil sistemine bağlandı; sanal imleç boyutları 720p/1080p/4K ekranlarda tutarlı görünüm için `dp` ölçekli hale getirildi; Lint uyarıları sıfırlandı.\n- **Geliştirici:** Erol Dizdar (https://www.eroldizdar.tr) • **Lisans:** MIT\n\n---\n\n### English\nNew hybrid fullscreen video player controls and quality improvements!\n\n- **Hybrid Fullscreen Video Controls:**\n  - **Double `OK`** on any webpage video to enter fullscreen instantly.\n  - Use **Left / Right** D-pad keys in fullscreen to seek `-10s / +10s` (including videos inside iframes).\n  - Single **`OK`** to play/pause, **double `OK`** to exit fullscreen.\n  - Press **Up / Down** to summon an auto-hiding (4s) virtual mouse cursor with a bilingual (`TR` / `EN`) HUD overlay.\n- **Standards \u0026 Quality Polish:** Localized all fullscreen HUD prompts to `TR` / `EN`, scaled the fullscreen cursor with `dp` units for crisp rendering across 720p/1080p/4K displays, and resolved all Lint warnings.\n- **Developer:** Erol Dizdar (https://www.eroldizdar.tr) • **License:** MIT\n",
-                     "htmlUrl":  "https://github.com/edizdar/DizdarTvBrowser/releases/tag/v1.1.0",
-                     "defaultBranch":  "main",
-                     "apkAssets":  [
-                                       {
-                                           "name":  "DizdarTvBrowser-v1.1.0.apk",
-                                           "url":  "https://github.com/edizdar/DizdarTvBrowser/releases/download/v1.1.0/DizdarTvBrowser-v1.1.0.apk",
-                                           "size":  14710343
-                                       }
-                                   ],
-                     "primaryApk":  {
-                                        "name":  "DizdarTvBrowser-v1.1.0.apk",
-                                        "url":  "https://github.com/edizdar/DizdarTvBrowser/releases/download/v1.1.0/DizdarTvBrowser-v1.1.0.apk",
-                                        "size":  14710343
-                                    }
-                 },
-                 {
-                     "repoName":  "Dizdar-DNS",
-                     "displayName":  "Dizdar DNS",
-                     "description":  "Android TV, Google TV ve Android 9+ cihazlar için kumanda (D-pad) odaklı, ultra hafif Özel DNS (DNS-over-TLS) yöneticisi / Private DNS manager for Android TV",
-                     "versionTag":  "v1.0.0",
-                     "publishedAt":  "2026-12-06T18:17:25Z",
-                     "releaseNotes":  "## 🇹🇷 Dizdar DNS v1.0.0 — İlk Sürüm\n\nAndroid TV, Google TV, Android Box ve Android (9+) cihazlar için kumanda (D-pad) odaklı, ultra hafif **Özel DNS (DNS-over-TLS)** yöneticisi.\n\n### Öne Çıkan Özellikler\n- **Tek Tıkla Özel DNS (DoT):** Cloudflare (`one.one.one.one`), AdGuard DNS (`dns.adguard-dns.com`), Google Public DNS (`dns.google`), Quad9 (`dns.quad9.net`), Cloudflare Security ve Mullvad AdBlock DNS.\n- **Özel DoT Sunucusu:** NextDNS veya kendi özel DNS-over-TLS sunucu adresinizi tanımlama.\n- **Anlık TCP 853 Hız Testi:** Tüm sunucuların gerçek DNS-over-TLS gecikme süresini (`ms`) ölçme.\n- **Canlı Ağ Doğrulaması:** Android `ConnectivityManager` üzerinden aktif bağlantıda Özel DNS doğrulama durumu.\n- **Duyarlı Arayüz \u0026 Çift Dil (TR / EN):** TV (16:9 2 sütun) ve mobil/tablet uyumlu tasarım, dahili TR/EN dil değiştirici.\n- **Güncelleme Bildirimi:** GitHub Releases üzerinden otomatik ve manuel yeni sürüm kontrolü.\n\n### Kurulum (Tek Seferlik ADB İzni — Root Gerekmez)\n`DizdarDns-v1.0.0.apk` dosyasını kurduktan sonra tek seferlik şu komutu çalıştırın:\n```bash\nadb shell pm grant com.eroldizdar.dizdardns android.permission.WRITE_SECURE_SETTINGS\n```\n\n---\n\n## 🇬🇧 Dizdar DNS v1.0.0 — Initial Release\n\nUltra-lightweight, D-pad-first **Private DNS (DNS-over-TLS)** manager for Android TV, Google TV, Android Box, and Android (9+) devices.\n\n### Highlights\n- **One-Click Private DNS (DoT):** Cloudflare (`one.one.one.one`), AdGuard DNS (`dns.adguard-dns.com`), Google Public DNS (`dns.google`), Quad9 (`dns.quad9.net`), Cloudflare Security, and Mullvad AdBlock DNS.\n- **Custom DoT Hostname:** Support for NextDNS or any custom DNS-over-TLS endpoint.\n- **Live TCP Port 853 Speed Test:** Measures real DNS-over-TLS connection latency (`ms`).\n- **Live Network Verification:** Verifies Private DNS status directly on the active network via Android `ConnectivityManager`.\n- **Responsive UI \u0026 Bilingual (TR / EN):** TV 16:9 2-column D-pad layout and compact portrait layout with TR/EN switcher.\n- **Update Checker:** Non-blocking startup and manual update check via GitHub Releases.\n\n### Installation (One-Time ADB Permission — No Root Required)\nAfter installing `DizdarDns-v1.0.0.apk`, run once via ADB:\n```bash\nadb shell pm grant com.eroldizdar.dizdardns android.permission.WRITE_SECURE_SETTINGS\n```\n\n**Developer:** Erol Dizdar (https://www.eroldizdar.tr) | **License:** MIT\n",
-                     "htmlUrl":  "https://github.com/edizdar/Dizdar-DNS/releases/tag/v1.0.0",
-                     "defaultBranch":  "main",
-                     "apkAssets":  [
-                                       {
-                                           "name":  "DizdarDns-v1.0.0.apk",
-                                           "url":  "https://github.com/edizdar/Dizdar-DNS/releases/download/v1.0.0/DizdarDns-v1.0.0.apk",
-                                           "size":  28108964
-                                       }
-                                   ],
-                     "primaryApk":  {
-                                        "name":  "DizdarDns-v1.0.0.apk",
-                                        "url":  "https://github.com/edizdar/Dizdar-DNS/releases/download/v1.0.0/DizdarDns-v1.0.0.apk",
-                                        "size":  28108964
-                                    }
-                 },
-                 {
-                     "repoName":  "KeepNotes",
-                     "displayName":  "KeepNotes",
-                     "description":  "Google Drive senkronizasyonlu güvenli not alma uygulaması — Notlarınız Google Drive\u0027da güvende, her cihazdan erişin / Secure Google Drive Notes App",
-                     "versionTag":  "2.2",
-                     "publishedAt":  "2026-03-15T11:22:20Z",
-                     "releaseNotes":  "Notlarınız Google Drive\u0027da güvende. Her cihazdan erişin, hiçbir şeyi kaybetmeyin.\r\n\r\nDetaylar [https://www.eroldizdar.tr/p/keepnotes.html](https://www.eroldizdar.tr/p/keepnotes.html)\r\n\r\n📱 KeepNotes ile Neler Yapabilirsiniz?\r\nNotlarınızı İstediğiniz Gibi Yazın ve Biçimlendirin:\r\n\r\nGünlük notlarınızı, ders veya iş kayıtlarınızı başlık ekleyerek yazabilirsiniz.\r\nÖnemli kısımları kalın, italik yapabilir, altını çizebilir veya farklı renklerle vurgulayabilirsiniz.\r\nAlışveriş ve Yapılacaklar Listesi Oluşturun (Checklist):\r\n\r\nNotlarınızı tek bir dokunuşla onay kutulu bir listeye dönüştürebilirsiniz.\r\nTamamladığınız maddelerin yanındaki kutucuğu işaretlediğinizde, maddenin üzeri otomatik olarak çizilir ve listenin altında soluklaşır.\r\nSes Kaydedip Nota Ekleyin (Sesli Notlar):\r\n\r\nYazmak istemediğiniz anlarda mikrofona basarak sesinizi kaydedip nota ekleyebilirsiniz.\r\nEklediğiniz sesleri notun içindeki oynatıcıyla dinleyebilir, ilerleme çubuğunu sürükleyerek ileri-geri sarabilirsiniz.\r\nNotlarınızı Google Drive ile Güvenle Yedekleyin:\r\n\r\nTüm notlarınız ve ses kayıtlarınız, kişisel Google Drive hesabınıza otomatik olarak yedeklenir.\r\nTelefonunuz kaybolsa, bozulsa veya yeni bir telefona geçseniz dahi Google hesabınızla giriş yaptığınız an tüm notlarınız ve sesleriniz geri gelir.\r\nNotlarınızı Renklendirin ve Sabitleyin:\r\n\r\nNot kartlarınıza 12 farklı renkten birini vererek görsel olarak gruplandırabilirsiniz.\r\nÇok önemli notları listenin en üstünde sabit kalacak (iğnelenecek) şekilde ayarlayabilirsiniz.\r\nEtiketler (Kategoriler) ile Düzenleyin:\r\n\r\nNotlarınıza \"İş\", \"Kişisel\", \"Okul\" veya \"Alışveriş\" gibi etiketler ekleyebilirsiniz.\r\nYan menüden bir etikete tıklayarak sadece o kategoriye ait notları hızlıca görebilirsiniz.\r\nÖzel Notlarınızı Şifreleyin ve Kilitleyin:\r\n\r\nBaşkalarının görmesini istemediğiniz özel notları PIN kodu belirleyerek kilitleyebilirsiniz. Kilitli notlar şifresiz açılmaz.\r\nUygulamanın genel açılışına da giriş şifresi (uygulama kilidi) koyabilirsiniz.\r\nFarklı Formatlarda Kaydedin ve Paylaşın:\r\n\r\nYazdığınız notları tek bir tuşla arkadaşlarınızla paylaşabilirsiniz.\r\nDilerseniz notlarınızı telefonunuza PDF, Word (DOCX), HTML veya düz metin (TXT) belgesi olarak indirip saklayabilirsiniz.",
-                     "htmlUrl":  "https://github.com/edizdar/KeepNotes/releases/tag/2.2",
-                     "defaultBranch":  "main",
-                     "apkAssets":  [
-                                       {
-                                           "name":  "KeepNotes-v2.0.apk",
-                                           "url":  "https://github.com/edizdar/KeepNotes/releases/download/2.2/KeepNotes-v2.0.apk",
-                                           "size":  10055325
-                                       },
-                                       {
-                                           "name":  "KeepNotes-v2.2.apk",
-                                           "url":  "https://github.com/edizdar/KeepNotes/releases/download/2.2/KeepNotes-v2.2.apk",
-                                           "size":  8786318
-                                       }
-                                   ],
-                     "primaryApk":  {
-                                        "name":  "KeepNotes-v2.0.apk",
-                                        "url":  "https://github.com/edizdar/KeepNotes/releases/download/2.2/KeepNotes-v2.0.apk",
-                                        "size":  10055325
-                                    }
-                 },
-                 {
-                     "repoName":  "sismo-radar",
-                     "displayName":  "sismo radar",
-                     "description":  "Anlık deprem bildirimi, sesli uyarı ve filtreleme özellikli canlı masaüstü deprem takip programı / Real-time desktop earthquake monitoring \u0026 alert app (AFAD, Kandilli, USGS, EMSC)",
-                     "versionTag":  "android",
-                     "publishedAt":  "2026-03-10T02:53:19Z",
-                     "releaseNotes":  "## 🇹🇷 Türkçe\r\n\r\nSismo Radar\u0027ın Android sürümü.\r\n\r\nSismo Radar, Türkiye ve dünya genelindeki depremleri gerçek zamanlı olarak takip etmeyi kolaylaştırmak amacıyla geliştirilmiş hafif ve kullanımı kolay bir uygulamadır. Uygulama deprem verilerini çeşitli sismoloji kaynaklarından alarak kullanıcıya hızlı ve pratik bir şekilde sunmayı amaçlar.\r\n\r\n### Özellikler\r\n\r\n• Anlık deprem takibi  \r\n• Bildirim sistemi  \r\n• Minimum büyüklük filtresi  \r\n• Türkiye ve dünya deprem verilerini izleme  \r\n• YouTube üzerinden yayınlanan canlı deprem haritasına hızlı erişim  \r\n\r\nAndroid cihazınıza kurmak için aşağıdaki APK dosyasını indirebilirsiniz.\r\n\r\nNot: Kurulum için cihazınızda \"Bilinmeyen kaynaklardan yükleme\" iznini aktif etmeniz gerekebilir.\r\n\r\n---\r\n\r\n## 🇬🇧 English\r\n\r\nAndroid version of Sismo Radar.\r\n\r\nSismo Radar is a lightweight application designed to help users monitor earthquakes in real time. The application provides quick access to earthquake data collected from seismic monitoring services.\r\n\r\n### Features\r\n\r\n• Real-time earthquake monitoring  \r\n• Notification alerts  \r\n• Minimum magnitude filtering  \r\n• Tracking earthquakes in Turkey and worldwide  \r\n• Quick access to a live earthquake monitoring stream on YouTube  \r\n\r\nDownload the APK file below to install the application on your Android device.\r\n\r\nNote: You may need to enable installation from unknown sources on your device.\r\n\r\n[https://www.youtube.com/watch?v=d-Wn5UReeJ4](https://www.youtube.com/watch?v=d-Wn5UReeJ4)",
-                     "htmlUrl":  "https://github.com/edizdar/sismo-radar/releases/tag/android",
-                     "defaultBranch":  "main",
-                     "apkAssets":  [
-                                       {
-                                           "name":  "sismoradar.apk",
-                                           "url":  "https://github.com/edizdar/sismo-radar/releases/download/android/sismoradar.apk",
-                                           "size":  4079885
-                                       },
-                                       {
-                                           "name":  "sismoradar_V1.5.apk",
-                                           "url":  "https://github.com/edizdar/sismo-radar/releases/download/android/sismoradar_V1.5.apk",
-                                           "size":  4610827
-                                       },
-                                       {
-                                           "name":  "sismoradar_V2.0.apk",
-                                           "url":  "https://github.com/edizdar/sismo-radar/releases/download/android/sismoradar_V2.0.apk",
-                                           "size":  4734882
-                                       }
-                                   ],
-                     "primaryApk":  {
-                                        "name":  "sismoradar.apk",
-                                        "url":  "https://github.com/edizdar/sismo-radar/releases/download/android/sismoradar.apk",
-                                        "size":  4079885
-                                    }
-                 }
-             ]
+{
+  "schemaVersion": 1,
+  "owner": "edizdar",
+  "generatedAt": "2026-12-27T00:19:59Z",
+  "apps": [
+    {
+      "repoName": "D-Store",
+      "displayName": "D Store",
+      "description": "Modern standalone Android & Android TV APK store for Erol Dizdar's GitHub releases (TR/EN)",
+      "versionTag": "v1.0.5",
+      "publishedAt": "2026-12-27T00:15:26Z",
+      "releaseNotes": "## Türkçe (TR)\n**D Store v1.0.5** yayınlandı.\n- Üst çubukta iki dilli desteği açıkça gösteren **[ TR | EN ]** parçalı dil seçici eklendi.\n- Çift dilli GitHub repo açıklamaları (\\/\\ veya \\|\\ ile ayrılmış) ve \\## Türkçe\\ / \\## English\\ sürüm notları seçili dile göre otomatik ayrıştırılır.\n- Tek dilli mevcut repolar için eksiksiz TR/EN açıklamalar eklendi.\n- Dil değiştirildiğinde önceki dile ait geçici hata/durum mesajları temizlenir.\n\n## English (EN)\n**D Store v1.0.5** is now available.\n- Added an explicit **[ TR | EN ]** segmented language toggle in the top header bar.\n- Automatically extracts the matching language from bilingual GitHub repo descriptions (\\/\\ or \\|\\ separated) and \\## Türkçe\\ / \\## English\\ release notes.\n- Added clean TR/EN descriptions for existing single-language repositories so EN mode stays fully in English.\n- Clears stale error/status messages when switching languages.\n\n**Developer:** Erol Dizdar — https://www.eroldizdar.tr | **License:** MIT",
+      "htmlUrl": "https://github.com/edizdar/D-Store/releases/tag/v1.0.5",
+      "defaultBranch": "main",
+      "apkAssets": [
+        {
+          "name": "DStore-v1.0.5.apk",
+          "url": "https://github.com/edizdar/D-Store/releases/download/v1.0.5/DStore-v1.0.5.apk",
+          "size": 12052075
+        }
+      ],
+      "primaryApk": {
+        "name": "DStore-v1.0.5.apk",
+        "url": "https://github.com/edizdar/D-Store/releases/download/v1.0.5/DStore-v1.0.5.apk",
+        "size": 12052075
+      }
+    },
+    {
+      "repoName": "DizdarDosya",
+      "displayName": "DizdarDosya",
+      "description": "Android TV, Google TV & Android Box için ultra hafif, sıfır ekstra kütüphaneli, D-pad odaklı çift dilli (TR/EN) dosya yöneticisi / Ultra-lightweight D-pad-first bilingual file manager",
+      "versionTag": "v1.1.0",
+      "publishedAt": "2026-12-26T23:07:48Z",
+      "releaseNotes": "## Türkçe — Dizdar Dosya v1.1.0\n\nBu sürümle **Dizdar Dosya** telefonlar, katlanabilir ekranlar, tabletler ve Android TV dahil tüm ekran boyutlarına tam uyumlu hale getirildi ve önemli dosya yönetimi özellikleri eklendi.\n\n### Yenilikler\n- **Tam Ekran Boyutu Uyumu (Telefon / Tablet / TV):** `enableEdgeToEdge` + `safeDrawingPadding()` ile çentik, durum/gezinme çubuğu ve klavye çakışmaları giderildi. `GridCells.Adaptive` ızgara, telefonda kompakt başlık + `☰` açılır menü (drawer), geniş ekranda sabit sol menü.\n- **Analiz, Bluetooth ve Geri Dönüşüm Mobil Düzeni:** Dar ekranlarda tek kaydırmalı düzen ve sıkışmayan aksiyon butonları.\n- **Dosya Arama & Alt Klasör Arama:** Canlı filtreleme ve özyinelemeli alt klasör arama (`searchFiles`).\n- **Tıklanabilir Breadcrumb:** Üst klasörlere tek dokunuşla geçiş.\n- **Sıralama Yönü (`↑`/`↓`) ve Gizli Dosyalar:** Kalıcı gizli dosya göster/gizle ayarı.\n- **ZIP Oluşturma:** Tekli veya çoklu seçimi `.zip` olarak arşivleme (`zipFiles`).\n- **Özellikler Diyaloğu:** Boyut, klasör içi dosya/klasör sayısı, tarih, izinler ve yol kopyalama.\n- **Favoriler:** Klasörleri Ana Sayfa ve menüye sabitleme.\n- **Dahili Metin Görüntüleyici:** `.txt`, `.log`, `.json`, `.xml`, `.md`, `.csv`, `.m3u`, `.m3u8` vb. dosyalar için 512 KB monospace önizleme ve tümünü kopyalama.\n- **Dokunmatik Resim Görüntüleyici:** Pinch-to-zoom (`1x–4x`), çift dokunma, kaydırarak geçiş ve TV D-pad desteği.\n- **Dokunmatik Uzun Basma & Izgara `⋮` Butonu:** Bağlam menüsüne kolay erişim.\n- **Kalıcı Silme ve Çöpü Boşaltma Onayı:** Kazara silmeye karşı onay diyalogları.\n- **Web/FTP URL Kopyalama:** Tek dokunuşla adres kopyalama.\n\n---\n\n## English — Dizdar Dosya v1.1.0\n\nThis release makes **Dizdar Dosya** fully compatible with phones, foldables, tablets, and Android TV, and adds essential file manager features.\n\n### What's New\n- **All-Screen-Size Responsive UI (Phone / Tablet / TV):** `enableEdgeToEdge` + `safeDrawingPadding()` prevents overlaps with notches, system bars, and soft keyboards. `GridCells.Adaptive` grids, compact mobile header + `☰` navigation drawer on smaller screens, and persistent sidebar on wide screens.\n- **Mobile-Friendly Analysis, Bluetooth & Recycle Bin:** Single-scroll layouts and stacked action buttons on narrow screens.\n- **Search & Subfolder Search:** Live filtering and recursive subfolder search (`searchFiles`).\n- **Clickable Breadcrumbs:** Jump to any parent folder in one tap.\n- **Sort Direction (`↑`/`↓`) & Hidden Files:** Persistent toggle for showing/hiding dotfiles.\n- **ZIP Creation:** Compress single or multi-selected items into `.zip` archives (`zipFiles`).\n- **Properties Dialog:** View size, item counts, modified date, permissions, and copy full path.\n- **Favorites:** Pin folders to the dashboard and navigation menu.\n- **Built-in Text Viewer:** Safe 512 KB monospace preview with Copy All for `.txt`, `.log`, `.json`, `.xml`, `.md`, `.csv`, `.m3u`, `.m3u8`, etc.\n- **Touch Image Viewer:** Pinch-to-zoom (`1x–4x`), double-tap zoom, swipe navigation, and TV D-pad support.\n- **Long-Press & Grid `⋮` Menu:** Easy touch access to file actions.\n- **Delete & Empty Trash Confirmations:** Prevent accidental permanent deletion.\n- **Web/FTP URL Copy:** One-tap copy button inside server badges.\n\n**APK:** `DizdarDosya-v1.1.0.apk`  \n**Wiki:** https://github.com/edizdar/DizdarDosya/wiki",
+      "htmlUrl": "https://github.com/edizdar/DizdarDosya/releases/tag/v1.1.0",
+      "defaultBranch": "main",
+      "apkAssets": [
+        {
+          "name": "DizdarDosya-v1.1.0.apk",
+          "url": "https://github.com/edizdar/DizdarDosya/releases/download/v1.1.0/DizdarDosya-v1.1.0.apk",
+          "size": 11344323
+        }
+      ],
+      "primaryApk": {
+        "name": "DizdarDosya-v1.1.0.apk",
+        "url": "https://github.com/edizdar/DizdarDosya/releases/download/v1.1.0/DizdarDosya-v1.1.0.apk",
+        "size": 11344323
+      }
+    },
+    {
+      "repoName": "Dizdar-Launcher",
+      "displayName": "Dizdar Launcher",
+      "description": "Android TV, Google TV ve Android Box için ultra hafif, reklamsız, hızlı ve modern başlatıcı (Launcher) + TV Tarayıcı & Dosya Yöneticisi / Ad-free Android TV Launcher",
+      "versionTag": "v2.5.7",
+      "publishedAt": "2026-12-26T22:48:01Z",
+      "releaseNotes": "## Türkçe (TR) — Yenilikler (`v2.5.7` / `versionCode 54`)\n\nDizdar Dosya Yöneticisi (TV File Manager) kumanda (D-pad) odak ve gezinme düzeltmeleri:\n\n- **Odak Kaybı ve Resim Önizleme `Back` Düzeltmesi (`v2.5.5`):**\n  - Kök `Column` üzerindeki `focusProperties { canFocus = !anyOverlayOpen }` kaldırıldı (önizleme/diyalog kapandıktan sonra kumanda odağının tamamen kaybolması giderildi).\n  - Resim önizleme tam ekran `Dialog` içine alındı; `Back` tuşu artık ana ekrana değil, resmi açtığınız klasöre/kategoriye döner ve odak doğrudan aynı dosyaya geri verilir (`lastInteractedFilePath` + `restoreFocusNonce`).\n  - Sol yan menü tekrar `LazyColumn` olarak düzenlendi; geniş TV ekranlarında üst araç çubuğundaki `horizontalScroll` kaldırıldı.\n- **Sol Menü Aktif Kategori Odağı & Temiz Grid Görünümü (`v2.5.6`):**\n  - `Ana Sayfa` üzerindeki sabit aktiflik vurgusu kaldırıldı; `İndirilenler` ve `Dahili Depolama` aktiflik çakışması giderildi.\n  - İçerikten `SOL` ile sol menüye geçildiğinde odak doğrudan **o an açık olan kategoriye** gider (`focusGroup` + `focusProperties { onEnter }`).\n  - Grid görünümündeki kartların altında yer alan `\"Seçenekler ⋮\"` düğmesi kaldırıldı (`OK` uzun basma ve `MENU` tuşu ile açılır; Liste görünümündeki `⋮` korundu).\n- **Uzun Basma Menüsü Kendiliğinden Tetiklenme Düzeltmesi (`v2.5.7`):**\n  - `FileContextMenuDialog` ve `FileConfirmDialog` üzerine `hasSeenFreshConfirmDown` `onPreviewKeyEvent` koruması eklendi. Uzun basmayla menü açıldığında tutma tekrarı (`repeatCount > 0`) ve bırakma (`ACTION_UP`) olayı yutulur; işlem yalnızca tuşu bırakıp yeniden bastığınızda çalışır.\n\n---\n\n## English (EN) — What's New (`v2.5.7` / `versionCode 54`)\n\nDizdar File Manager TV remote (D-pad) focus and navigation fixes:\n\n- **Focus Loss & Image Preview `Back` Fix (`v2.5.5`):**\n  - Removed `focusProperties { canFocus = !anyOverlayOpen }` from the root `Column`, fixing dead/lost D-pad focus after closing overlays.\n  - Wrapped Image Preview in a full-screen `Dialog`; pressing `Back` returns directly to the originating folder/category and restores focus to the same item (`lastInteractedFilePath` + `restoreFocusNonce`).\n  - Restored `LazyColumn` for the left sidebar and disabled `horizontalScroll` on the wide TV browser toolbar.\n- **Sidebar Active Category Focus & Clean Grid (`v2.5.6`):**\n  - Removed hardcoded highlight on `Home` and resolved `Downloads` vs. `Internal Storage` active-state collision.\n  - Pressing `LEFT` into the sidebar now focuses the **currently active category** (`focusGroup` + `focusProperties { onEnter }`).\n  - Removed the extra `\"Options ⋮\"` button underneath Grid View cards (context menu remains via long-press `OK` / `MENU`; List View keeps its sibling `⋮`).\n- **Context Menu Auto-Trigger Fix (`v2.5.7`):**\n  - Added `hasSeenFreshConfirmDown` `onPreviewKeyEvent` guard to `FileContextMenuDialog` and `FileConfirmDialog`, ignoring held `repeatCount > 0` and orphan `ACTION_UP` events so actions only run on a fresh press after releasing.\n\n---\n\n**Geliştirici / Developer:** Erol Dizdar ([eroldizdar.tr](https://www.eroldizdar.tr)) • **Lisans / License:** MIT",
+      "htmlUrl": "https://github.com/edizdar/Dizdar-Launcher/releases/tag/v2.5.7",
+      "defaultBranch": "main",
+      "apkAssets": [
+        {
+          "name": "DizdarLauncher-v2.5.7.apk",
+          "url": "https://github.com/edizdar/Dizdar-Launcher/releases/download/v2.5.7/DizdarLauncher-v2.5.7.apk",
+          "size": 18706189
+        }
+      ],
+      "primaryApk": {
+        "name": "DizdarLauncher-v2.5.7.apk",
+        "url": "https://github.com/edizdar/Dizdar-Launcher/releases/download/v2.5.7/DizdarLauncher-v2.5.7.apk",
+        "size": 18706189
+      }
+    },
+    {
+      "repoName": "MediaViewer",
+      "displayName": "MediaViewer",
+      "description": "Windows ve Android için hızlı, sade, açık kaynak Fotoğraf ve Video Görüntüleyici / Fast, lightweight, cross-platform Photo & Video Viewer for Windows & Android",
+      "versionTag": "v1.6.2",
+      "publishedAt": "2026-12-26T22:14:06Z",
+      "releaseNotes": "### Türkçe (TR)\n- **Android Dahili Dosya Gezgini & Alternatif Dosya Yöneticisi Seçici (FileBrowserDialog):**\n  - Sağ üstteki **Dosya Aç** simgesi artık harici uygulamaya ihtiyaç duymadan doğrudan uygulama içinde dahili/SD/USB depolamayı açar (**Medya / Tümü** filtresi, üst klasöre çıkış, doğrudan dosya/M3U açma).\n  - **Diğer Uygulama** butonu ile **Dizdar Dosya Yöneticisi** dahil ACTION_OPEN_DOCUMENT / ACTION_GET_CONTENT destekleyen yüklü tüm dosya yöneticilerini seçebilirsiniz (<queries> ve ActivityNotFoundException koruması eklendi).\n- **Boş Siyah Galeri Görselleri Düzeltildi:**\n  - MediaRepository: Tüm MediaStore sorgularına SIZE > 0, IS_PENDING = 0 (API 29+), IS_TRASHED = 0 (API 30+), .trashed/.thumbnails/.cache/Android/data filtresi, silinmiş/boş dosya kontrolü ve MediaStore.Files için AssetFileDescriptor okunabilirlik doğrulaması eklendi.\n  - GalleryScreen: Coil önizlemelerine size(360) boyutlandırma ve animasyonlarda crossfade kapatma eklendi; okunamayan/bozuk görsellerde boş siyah kutu yerine BrokenImage ikonu, uzantı rozeti ve dosya adı gösteriliyor.\n- **Doğrulama:** Android \testDebugUnitTest assembleDebug (**0 hata, 0 Kotlin uyarısı**), 189/189 TR/EN strings.xml eşitliği.\n\n### English (EN)\n- **Android In-App File Browser & External File Manager Chooser (FileBrowserDialog):**\n  - The top-right **Open File** button now opens a built-in browser for internal/SD/USB storage without requiring an external app (**Media / All** filter, parent navigation, direct file/M3U opening).\n  - **Other App** lists all installed file managers supporting ACTION_OPEN_DOCUMENT / ACTION_GET_CONTENT (with Android 11+ <queries> visibility and ActivityNotFoundException safety).\n- **Fixed Blank Black Gallery Thumbnails:**\n  - MediaRepository: Added SIZE > 0, IS_PENDING = 0 (API 29+), IS_TRASHED = 0 (API 30+), .trashed/.thumbnails/.cache/Android/data exclusion, stale-file checks, and AssetFileDescriptor readability validation for MediaStore.Files rows.\n  - GalleryScreen: Added Coil size(360) thumbnails, disabled crossfade for animated formats, and replaced blank black failure tiles with a BrokenImage icon, extension badge, and filename.\n- **Verification:** Android \testDebugUnitTest assembleDebug (**0 errors, 0 Kotlin warnings**), 189/189 TR/EN strings.xml parity.",
+      "htmlUrl": "https://github.com/edizdar/MediaViewer/releases/tag/v1.6.2",
+      "defaultBranch": "main",
+      "apkAssets": [
+        {
+          "name": "MediaViewer.apk",
+          "url": "https://github.com/edizdar/MediaViewer/releases/download/v1.6.2/MediaViewer.apk",
+          "size": 25732104
+        }
+      ],
+      "primaryApk": {
+        "name": "MediaViewer.apk",
+        "url": "https://github.com/edizdar/MediaViewer/releases/download/v1.6.2/MediaViewer.apk",
+        "size": 25732104
+      }
+    },
+    {
+      "repoName": "sahte-hesap-avcisi",
+      "displayName": "sahte hesap avcisi",
+      "description": "Sosyal medyada taklit/sahte hesap tespit aracı (Windows, Linux, Android) | Cross-platform impersonation & typosquatting account hunter",
+      "versionTag": "v1.0.2",
+      "publishedAt": "2026-12-26T16:24:55Z",
+      "releaseNotes": "## 🇹🇷 Türkçe — Sahte Hesap Avcısı v1.0.2\n- Kişisel verilerden tamamen arındırılmış ilk herkese açık sürüm.\n- İlk açılışta `config.example.yaml` otomatik olarak yerel `config.yaml` dosyasına kopyalanır (`.gitignore` ile korunur).\n- **Yeni:** Masaüstü arayüzünde ayrı **🛡️ Kendi Hesaplarım (Hariç Tut)** sekmesi; Android uygulamasında boş varsayılanlar ve hariç tutulacak tam URL listesi.\n- Windows, Linux ve Android (`SahteHesapAvcisi-v1.0.2.apk`, Android 8.0 / API 26+) tam destek.\n\n## 🇬🇧 English — Impersonation Account Hunter v1.0.2\n- First public release scrubbed of all personal/family data.\n- On first launch, `config.example.yaml` is copied to a gitignored local `config.yaml`.\n- **New:** Dedicated **🛡️ My Accounts (Exclude)** tab on Desktop GUI and clean empty defaults + exact URL exclusion list on Android.\n- Full Windows, Linux, and Android (`SahteHesapAvcisi-v1.0.2.apk`, Android 8.0 / API 26+) support.",
+      "htmlUrl": "https://github.com/edizdar/sahte-hesap-avcisi/releases/tag/v1.0.2",
+      "defaultBranch": "main",
+      "apkAssets": [
+        {
+          "name": "SahteHesapAvcisi-v1.0.2.apk",
+          "url": "https://github.com/edizdar/sahte-hesap-avcisi/releases/download/v1.0.2/SahteHesapAvcisi-v1.0.2.apk",
+          "size": 7104465
+        }
+      ],
+      "primaryApk": {
+        "name": "SahteHesapAvcisi-v1.0.2.apk",
+        "url": "https://github.com/edizdar/sahte-hesap-avcisi/releases/download/v1.0.2/SahteHesapAvcisi-v1.0.2.apk",
+        "size": 7104465
+      }
+    },
+    {
+      "repoName": "SS-IPTV",
+      "displayName": "SS IPTV",
+      "description": "SS IPTV (https://ss-iptv.com) orijinal Android TV uygulamasinin guncellenmis, iyilestirilmis ve ek ozellikli modern surumu (Hybrid & Lite — Android 5-16+)",
+      "versionTag": "v1.3.0",
+      "publishedAt": "2026-12-15T21:22:58Z",
+      "releaseNotes": "## Türkçe (TR) — v1.3.0 Sürüm Notları\n\nBu uygulama, **[SS IPTV](https://ss-iptv.com)** (`https://ss-iptv.com`) için hazırlanmış orijinal Android TV uygulamasının (`SS_IPTV_v1.0.apk`) arayüzü, eşleştirme kodu ve köprü protokolü korunarak **güncellenmiş, iyileştirilmiş ve ek özelliklerle geliştirilmiş** halidir. `v1.3.0` sürümü, uygulama içi güncelleme kurulumunu, **ED Uygulamaları** mağazasını ve Yardım (`?`) ekranı düzeltmesini getirir:\n\n### Yenilikler ve Düzeltmeler\n- **Ayarlar Altında Uygulama İçi Güncelleme (`UpdateDialog`):**\n  - SS IPTV **Ayarlar (`⚙`)** sol menüsünün en altında (`Bilgi` altında) ve **Oynatıcı & Bilgi** menüsünde ayrı **Güncelleme (Sürüm Kontrolü)** bölümü eklendi.\n  - Yeni sürüm bulunduğunda tarayıcı açmadan `%` ilerleme ile APK dosyasını uygulama içinden indirir ve `FileProvider` üzerinden Android kurulum ekranını başlatır.\n- **ED Uygulamaları Mağazası (`EdAppsDialog`):**\n  - SS IPTV **Ayarlar (`⚙`)** sol menüsünde **Güncelleme** altında ve **Oynatıcı & Bilgi** menüsünde **ED Uygulamaları (Mağaza)** eklendi.\n  - `github.com/edizdar` altındaki tüm `.apk` sürümlerini otomatik tarar; sürüm, boyut ve açıklama ile listeleyip tek tıkla indirip kurmanızı sağlar.\n- **Yardım (`?`) Ekranı Düzeltmesi:**\n  - Yardım ekranındaki sol başlıkların (`Nasıl Başlamalı?`, `Sıkça Sorulan Sorular`, `Ana Ekran`, `Oynatma Listeleri`, `Görüntüleme Yöneticisi`, `Ayarlar`, `İletişim`), sayfa oklarının ve kaydırma oklarının tümünün kendi özgün `tv.js` içeriğiyle sorunsuz çalışması sağlandı (`support@ss-iptv.com` yalnızca yaprak metin düğümünden güncellendi).\n  - Zarf (`✉` — `Son Haberler`) yaması yalnızca haber ekranıyla sınırlandırıldı.\n\n### İndirilecek Dosyalar\n- **`SS-IPTV-Hybrid-v1.3.0-debug.apk`** (`tr.dizdar.ssiptv`): Media3 ExoPlayer 1.5.1 + LibVLC 3.6.0 (`arm64-v8a` & `armeabi-v7a`) — tüm modern ve eski kodekler için.\n- **`SS-IPTV-Lite-v1.3.0-debug.apk`** (`tr.dizdar.ssiptv.lite`): Yalnızca Media3 ExoPlayer 1.5.1 — hafif sürüm.\n\n---\n\n## English (EN) — v1.3.0 Release Notes\n\nThis is an **updated, improved, and feature-enhanced** Android & Android TV build of the original **[SS IPTV](https://ss-iptv.com)** (`https://ss-iptv.com`) app (`SS_IPTV_v1.0.apk`), preserving its official interface, pairing code, and bridge protocol. `v1.3.0` adds in-app APK updating, the **ED Apps** GitHub store in Settings, and restores native Help (`?`) navigation:\n\n### What's New & Fixed\n- **In-App Updater in Settings (`UpdateDialog`):**\n  - Added a dedicated **Update (Check & Install)** section below `Information` in SS IPTV's **Settings (`⚙`)** sidebar and in **Player & Info**.\n  - Downloads `.apk` releases directly inside the app with live `%` progress and launches the Android installer via `FileProvider`.\n- **ED Apps GitHub Store (`EdAppsDialog`):**\n  - Added **ED Apps (GitHub Store)** right below **Update** in Settings (`⚙`) and in **Player & Info**.\n  - Automatically fetches all `.apk` releases from `github.com/edizdar` and lets you download and install them in one click.\n- **Help (`?`) Screen Restored:**\n  - Removed destructive DOM patching so all native `tv.js` Help topics, pagination arrows, and scroll controls work cleanly, updating only the `support@ss-iptv.com` leaf text node.\n  - Scoped the News (`Latest News`) patch strictly to the Envelope (`✉`) screen.\n\n### Downloads\n- **`SS-IPTV-Hybrid-v1.3.0-debug.apk`** (`tr.dizdar.ssiptv`): Media3 ExoPlayer 1.5.1 + LibVLC 3.6.0 (`arm64-v8a` & `armeabi-v7a`) — full legacy + modern codec support.\n- **`SS-IPTV-Lite-v1.3.0-debug.apk`** (`tr.dizdar.ssiptv.lite`): Media3 ExoPlayer 1.5.1 only — lightweight build.\n\n---\n**Geliştirici / Developer:** Erol Dizdar (https://www.eroldizdar.tr) • **Lisans / License:** MIT",
+      "htmlUrl": "https://github.com/edizdar/SS-IPTV/releases/tag/v1.3.0",
+      "defaultBranch": "main",
+      "apkAssets": [
+        {
+          "name": "SS-IPTV-Hybrid-v1.3.0-debug.apk",
+          "url": "https://github.com/edizdar/SS-IPTV/releases/download/v1.3.0/SS-IPTV-Hybrid-v1.3.0-debug.apk",
+          "size": 49350739
+        },
+        {
+          "name": "SS-IPTV-Lite-v1.3.0-debug.apk",
+          "url": "https://github.com/edizdar/SS-IPTV/releases/download/v1.3.0/SS-IPTV-Lite-v1.3.0-debug.apk",
+          "size": 7441426
+        }
+      ],
+      "primaryApk": {
+        "name": "SS-IPTV-Hybrid-v1.3.0-debug.apk",
+        "url": "https://github.com/edizdar/SS-IPTV/releases/download/v1.3.0/SS-IPTV-Hybrid-v1.3.0-debug.apk",
+        "size": 49350739
+      }
+    },
+    {
+      "repoName": "DizdarTvBrowser",
+      "displayName": "DizdarTvBrowser",
+      "description": "Ultra-lightweight D-pad-first Android TV Web Browser with built-in Private DNS (DoT), M3U8/MP4/IPTV stream sniffer, and Media3 ExoPlayer.",
+      "versionTag": "v1.1.0",
+      "publishedAt": "2026-12-07T00:38:46Z",
+      "releaseNotes": "## Dizdar TV Browser v1.1.0\n\n### Türkçe\nYeni hibrit tam ekran video oynatıcı kontrolleri ve iyileştirmeler!\n\n- **Hibrit Tam Ekran Video Kontrolleri:**\n  - Normal web sayfasında video üzerinde **çift `OK`** ile anında tam ekrana geçiş.\n  - Tam ekranda **Sağ / Sol** tuşlarıyla `+10 / -10 sn` ileri/geri sarma (iframe içi videolar dahil).\n  - Tek **`OK`** ile oynat / duraklat, **çift `OK`** ile tam ekrandan çıkış.\n  - **Yukarı / Aşağı** tuşlarıyla 4 saniye sonra otomatik gizlenen sanal fare imleci ve çift dilli (`TR` / `EN`) HUD bilgi çubuğu.\n- **Standart & Kalite İyileştirmeleri:** Tam ekran HUD metinleri `TR` / `EN` çift dil sistemine bağlandı; sanal imleç boyutları 720p/1080p/4K ekranlarda tutarlı görünüm için `dp` ölçekli hale getirildi; Lint uyarıları sıfırlandı.\n- **Geliştirici:** Erol Dizdar (https://www.eroldizdar.tr) • **Lisans:** MIT\n\n---\n\n### English\nNew hybrid fullscreen video player controls and quality improvements!\n\n- **Hybrid Fullscreen Video Controls:**\n  - **Double `OK`** on any webpage video to enter fullscreen instantly.\n  - Use **Left / Right** D-pad keys in fullscreen to seek `-10s / +10s` (including videos inside iframes).\n  - Single **`OK`** to play/pause, **double `OK`** to exit fullscreen.\n  - Press **Up / Down** to summon an auto-hiding (4s) virtual mouse cursor with a bilingual (`TR` / `EN`) HUD overlay.\n- **Standards & Quality Polish:** Localized all fullscreen HUD prompts to `TR` / `EN`, scaled the fullscreen cursor with `dp` units for crisp rendering across 720p/1080p/4K displays, and resolved all Lint warnings.\n- **Developer:** Erol Dizdar (https://www.eroldizdar.tr) • **License:** MIT",
+      "htmlUrl": "https://github.com/edizdar/DizdarTvBrowser/releases/tag/v1.1.0",
+      "defaultBranch": "main",
+      "apkAssets": [
+        {
+          "name": "DizdarTvBrowser-v1.1.0.apk",
+          "url": "https://github.com/edizdar/DizdarTvBrowser/releases/download/v1.1.0/DizdarTvBrowser-v1.1.0.apk",
+          "size": 14710343
+        }
+      ],
+      "primaryApk": {
+        "name": "DizdarTvBrowser-v1.1.0.apk",
+        "url": "https://github.com/edizdar/DizdarTvBrowser/releases/download/v1.1.0/DizdarTvBrowser-v1.1.0.apk",
+        "size": 14710343
+      }
+    },
+    {
+      "repoName": "Dizdar-DNS",
+      "displayName": "Dizdar DNS",
+      "description": "Android TV, Google TV ve Android 9+ cihazlar için kumanda (D-pad) odaklı, ultra hafif Özel DNS (DNS-over-TLS) yöneticisi / Private DNS manager for Android TV",
+      "versionTag": "v1.0.0",
+      "publishedAt": "2026-12-06T18:17:25Z",
+      "releaseNotes": "## 🇹🇷 Dizdar DNS v1.0.0 — İlk Sürüm\n\nAndroid TV, Google TV, Android Box ve Android (9+) cihazlar için kumanda (D-pad) odaklı, ultra hafif **Özel DNS (DNS-over-TLS)** yöneticisi.\n\n### Öne Çıkan Özellikler\n- **Tek Tıkla Özel DNS (DoT):** Cloudflare (`one.one.one.one`), AdGuard DNS (`dns.adguard-dns.com`), Google Public DNS (`dns.google`), Quad9 (`dns.quad9.net`), Cloudflare Security ve Mullvad AdBlock DNS.\n- **Özel DoT Sunucusu:** NextDNS veya kendi özel DNS-over-TLS sunucu adresinizi tanımlama.\n- **Anlık TCP 853 Hız Testi:** Tüm sunucuların gerçek DNS-over-TLS gecikme süresini (`ms`) ölçme.\n- **Canlı Ağ Doğrulaması:** Android `ConnectivityManager` üzerinden aktif bağlantıda Özel DNS doğrulama durumu.\n- **Duyarlı Arayüz & Çift Dil (TR / EN):** TV (16:9 2 sütun) ve mobil/tablet uyumlu tasarım, dahili TR/EN dil değiştirici.\n- **Güncelleme Bildirimi:** GitHub Releases üzerinden otomatik ve manuel yeni sürüm kontrolü.\n\n### Kurulum (Tek Seferlik ADB İzni — Root Gerekmez)\n`DizdarDns-v1.0.0.apk` dosyasını kurduktan sonra tek seferlik şu komutu çalıştırın:\n```bash\nadb shell pm grant com.eroldizdar.dizdardns android.permission.WRITE_SECURE_SETTINGS\n```\n\n---\n\n## 🇬🇧 Dizdar DNS v1.0.0 — Initial Release\n\nUltra-lightweight, D-pad-first **Private DNS (DNS-over-TLS)** manager for Android TV, Google TV, Android Box, and Android (9+) devices.\n\n### Highlights\n- **One-Click Private DNS (DoT):** Cloudflare (`one.one.one.one`), AdGuard DNS (`dns.adguard-dns.com`), Google Public DNS (`dns.google`), Quad9 (`dns.quad9.net`), Cloudflare Security, and Mullvad AdBlock DNS.\n- **Custom DoT Hostname:** Support for NextDNS or any custom DNS-over-TLS endpoint.\n- **Live TCP Port 853 Speed Test:** Measures real DNS-over-TLS connection latency (`ms`).\n- **Live Network Verification:** Verifies Private DNS status directly on the active network via Android `ConnectivityManager`.\n- **Responsive UI & Bilingual (TR / EN):** TV 16:9 2-column D-pad layout and compact portrait layout with TR/EN switcher.\n- **Update Checker:** Non-blocking startup and manual update check via GitHub Releases.\n\n### Installation (One-Time ADB Permission — No Root Required)\nAfter installing `DizdarDns-v1.0.0.apk`, run once via ADB:\n```bash\nadb shell pm grant com.eroldizdar.dizdardns android.permission.WRITE_SECURE_SETTINGS\n```\n\n**Developer:** Erol Dizdar (https://www.eroldizdar.tr) | **License:** MIT",
+      "htmlUrl": "https://github.com/edizdar/Dizdar-DNS/releases/tag/v1.0.0",
+      "defaultBranch": "main",
+      "apkAssets": [
+        {
+          "name": "DizdarDns-v1.0.0.apk",
+          "url": "https://github.com/edizdar/Dizdar-DNS/releases/download/v1.0.0/DizdarDns-v1.0.0.apk",
+          "size": 28108964
+        }
+      ],
+      "primaryApk": {
+        "name": "DizdarDns-v1.0.0.apk",
+        "url": "https://github.com/edizdar/Dizdar-DNS/releases/download/v1.0.0/DizdarDns-v1.0.0.apk",
+        "size": 28108964
+      }
+    },
+    {
+      "repoName": "KeepNotes",
+      "displayName": "KeepNotes",
+      "description": "Google Drive senkronizasyonlu güvenli not alma uygulaması — Notlarınız Google Drive'da güvende, her cihazdan erişin / Secure Google Drive Notes App",
+      "versionTag": "2.2",
+      "publishedAt": "2026-03-15T11:22:20Z",
+      "releaseNotes": "Notlarınız Google Drive'da güvende. Her cihazdan erişin, hiçbir şeyi kaybetmeyin.\r\n\r\nDetaylar [https://www.eroldizdar.tr/p/keepnotes.html](https://www.eroldizdar.tr/p/keepnotes.html)\r\n\r\n📱 KeepNotes ile Neler Yapabilirsiniz?\r\nNotlarınızı İstediğiniz Gibi Yazın ve Biçimlendirin:\r\n\r\nGünlük notlarınızı, ders veya iş kayıtlarınızı başlık ekleyerek yazabilirsiniz.\r\nÖnemli kısımları kalın, italik yapabilir, altını çizebilir veya farklı renklerle vurgulayabilirsiniz.\r\nAlışveriş ve Yapılacaklar Listesi Oluşturun (Checklist):\r\n\r\nNotlarınızı tek bir dokunuşla onay kutulu bir listeye dönüştürebilirsiniz.\r\nTamamladığınız maddelerin yanındaki kutucuğu işaretlediğinizde, maddenin üzeri otomatik olarak çizilir ve listenin altında soluklaşır.\r\nSes Kaydedip Nota Ekleyin (Sesli Notlar):\r\n\r\nYazmak istemediğiniz anlarda mikrofona basarak sesinizi kaydedip nota ekleyebilirsiniz.\r\nEklediğiniz sesleri notun içindeki oynatıcıyla dinleyebilir, ilerleme çubuğunu sürükleyerek ileri-geri sarabilirsiniz.\r\nNotlarınızı Google Drive ile Güvenle Yedekleyin:\r\n\r\nTüm notlarınız ve ses kayıtlarınız, kişisel Google Drive hesabınıza otomatik olarak yedeklenir.\r\nTelefonunuz kaybolsa, bozulsa veya yeni bir telefona geçseniz dahi Google hesabınızla giriş yaptığınız an tüm notlarınız ve sesleriniz geri gelir.\r\nNotlarınızı Renklendirin ve Sabitleyin:\r\n\r\nNot kartlarınıza 12 farklı renkten birini vererek görsel olarak gruplandırabilirsiniz.\r\nÇok önemli notları listenin en üstünde sabit kalacak (iğnelenecek) şekilde ayarlayabilirsiniz.\r\nEtiketler (Kategoriler) ile Düzenleyin:\r\n\r\nNotlarınıza \"İş\", \"Kişisel\", \"Okul\" veya \"Alışveriş\" gibi etiketler ekleyebilirsiniz.\r\nYan menüden bir etikete tıklayarak sadece o kategoriye ait notları hızlıca görebilirsiniz.\r\nÖzel Notlarınızı Şifreleyin ve Kilitleyin:\r\n\r\nBaşkalarının görmesini istemediğiniz özel notları PIN kodu belirleyerek kilitleyebilirsiniz. Kilitli notlar şifresiz açılmaz.\r\nUygulamanın genel açılışına da giriş şifresi (uygulama kilidi) koyabilirsiniz.\r\nFarklı Formatlarda Kaydedin ve Paylaşın:\r\n\r\nYazdığınız notları tek bir tuşla arkadaşlarınızla paylaşabilirsiniz.\r\nDilerseniz notlarınızı telefonunuza PDF, Word (DOCX), HTML veya düz metin (TXT) belgesi olarak indirip saklayabilirsiniz.",
+      "htmlUrl": "https://github.com/edizdar/KeepNotes/releases/tag/2.2",
+      "defaultBranch": "main",
+      "apkAssets": [
+        {
+          "name": "KeepNotes-v2.0.apk",
+          "url": "https://github.com/edizdar/KeepNotes/releases/download/2.2/KeepNotes-v2.0.apk",
+          "size": 10055325
+        },
+        {
+          "name": "KeepNotes-v2.2.apk",
+          "url": "https://github.com/edizdar/KeepNotes/releases/download/2.2/KeepNotes-v2.2.apk",
+          "size": 8786318
+        }
+      ],
+      "primaryApk": {
+        "name": "KeepNotes-v2.0.apk",
+        "url": "https://github.com/edizdar/KeepNotes/releases/download/2.2/KeepNotes-v2.0.apk",
+        "size": 10055325
+      }
+    },
+    {
+      "repoName": "sismo-radar",
+      "displayName": "sismo radar",
+      "description": "Anlık deprem bildirimi, sesli uyarı ve filtreleme özellikli canlı masaüstü deprem takip programı / Real-time desktop earthquake monitoring & alert app (AFAD, Kandilli, USGS, EMSC)",
+      "versionTag": "android",
+      "publishedAt": "2026-03-10T02:53:19Z",
+      "releaseNotes": "## 🇹🇷 Türkçe\r\n\r\nSismo Radar'ın Android sürümü.\r\n\r\nSismo Radar, Türkiye ve dünya genelindeki depremleri gerçek zamanlı olarak takip etmeyi kolaylaştırmak amacıyla geliştirilmiş hafif ve kullanımı kolay bir uygulamadır. Uygulama deprem verilerini çeşitli sismoloji kaynaklarından alarak kullanıcıya hızlı ve pratik bir şekilde sunmayı amaçlar.\r\n\r\n### Özellikler\r\n\r\n• Anlık deprem takibi  \r\n• Bildirim sistemi  \r\n• Minimum büyüklük filtresi  \r\n• Türkiye ve dünya deprem verilerini izleme  \r\n• YouTube üzerinden yayınlanan canlı deprem haritasına hızlı erişim  \r\n\r\nAndroid cihazınıza kurmak için aşağıdaki APK dosyasını indirebilirsiniz.\r\n\r\nNot: Kurulum için cihazınızda \"Bilinmeyen kaynaklardan yükleme\" iznini aktif etmeniz gerekebilir.\r\n\r\n---\r\n\r\n## 🇬🇧 English\r\n\r\nAndroid version of Sismo Radar.\r\n\r\nSismo Radar is a lightweight application designed to help users monitor earthquakes in real time. The application provides quick access to earthquake data collected from seismic monitoring services.\r\n\r\n### Features\r\n\r\n• Real-time earthquake monitoring  \r\n• Notification alerts  \r\n• Minimum magnitude filtering  \r\n• Tracking earthquakes in Turkey and worldwide  \r\n• Quick access to a live earthquake monitoring stream on YouTube  \r\n\r\nDownload the APK file below to install the application on your Android device.\r\n\r\nNote: You may need to enable installation from unknown sources on your device.\r\n\r\n[https://www.youtube.com/watch?v=d-Wn5UReeJ4](https://www.youtube.com/watch?v=d-Wn5UReeJ4)",
+      "htmlUrl": "https://github.com/edizdar/sismo-radar/releases/tag/android",
+      "defaultBranch": "main",
+      "apkAssets": [
+        {
+          "name": "sismoradar.apk",
+          "url": "https://github.com/edizdar/sismo-radar/releases/download/android/sismoradar.apk",
+          "size": 4079885
+        },
+        {
+          "name": "sismoradar_V1.5.apk",
+          "url": "https://github.com/edizdar/sismo-radar/releases/download/android/sismoradar_V1.5.apk",
+          "size": 4610827
+        },
+        {
+          "name": "sismoradar_V2.0.apk",
+          "url": "https://github.com/edizdar/sismo-radar/releases/download/android/sismoradar_V2.0.apk",
+          "size": 4734882
+        }
+      ],
+      "primaryApk": {
+        "name": "sismoradar.apk",
+        "url": "https://github.com/edizdar/sismo-radar/releases/download/android/sismoradar.apk",
+        "size": 4079885
+      }
+    }
+  ]
 }
