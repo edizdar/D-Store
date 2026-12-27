@@ -76,7 +76,7 @@ class StoreViewModel(application: Application) : AndroidViewModel(application) {
             cacheSizeBytes = cacheSize
         )
 
-        refreshCatalog()
+        refreshCatalog(preferLiveApi = false)
     }
 
     fun toggleLanguage() {
@@ -104,7 +104,7 @@ class StoreViewModel(application: Application) : AndroidViewModel(application) {
         _uiState.update { it.copy(statusMessage = null) }
     }
 
-    fun refreshCatalog() {
+    fun refreshCatalog(preferLiveApi: Boolean = true) {
         refreshJob?.cancel()
         val isEnglish = _uiState.value.isEnglish
         _uiState.update { it.copy(isLoading = true, errorMessage = null) }
@@ -112,7 +112,8 @@ class StoreViewModel(application: Application) : AndroidViewModel(application) {
         refreshJob = viewModelScope.launch {
             val result = GitHubStoreClient.fetchStoreApps(
                 owner = GitHubStoreClient.DEFAULT_OWNER,
-                isEnglish = isEnglish
+                isEnglish = isEnglish,
+                preferLiveApi = preferLiveApi
             )
             result.fold(
                 onSuccess = { apps ->

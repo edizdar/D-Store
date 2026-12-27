@@ -31,24 +31,29 @@ object GitHubStoreClient {
 
     suspend fun fetchStoreApps(
         owner: String = DEFAULT_OWNER,
-        isEnglish: Boolean
+        isEnglish: Boolean,
+        preferLiveApi: Boolean = false
     ): Result<List<StoreApp>> = withContext(Dispatchers.IO) {
-        // 1. Primary: Static CDN catalog.json (zero GitHub REST API rate limit, instant load)
-        if (owner.equals(DEFAULT_OWNER, ignoreCase = true)) {
-            fetchCatalogFromCdn()?.let { apps ->
-                if (apps.isNotEmpty()) {
-                    return@withContext Result.success(apps)
-                }
-            }
+        val cdnApps = if (owner.equals(DEFAULT_OWNER, ignoreCase = true)) {
+            fetchCatalogFromCdn()
+        } else {
+            null
         }
 
-        // 2. Fallback: Direct GitHub REST API scan (only if catalog.json is unreachable)
+        // 1. Default startup: Static CDN catalog.json (zero GitHub REST API rate limit, instant load)
+        if (!preferLiveApi && !cdnApps.isNullOrEmpty()) {
+            return@withContext Result.success(cdnApps)
+        }
+
+        // 2. Manual Refresh (or CDN unreachable): Try live GitHub REST API so brand-new releases appear immediately.
+        //    If rate-limited (HTTP 403) or offline, fall back silently to CDN catalog.json.
         var listConn: HttpURLConnection? = null
         try {
             val reposUrl = "https://api.github.com/users/$owner/repos?per_page=100&sort=updated"
             listConn = openGetConnection(reposUrl, connectTimeoutMs = 8000, readTimeoutMs = 10000)
             val code = listConn.responseCode
             if (code != HttpURLConnection.HTTP_OK) {
+                if (!cdnApps.isNullOrEmpty()) return@withContext Result.success(cdnApps)
                 return@withContext Result.failure(IllegalStateException(httpErrorMessage(code, isEnglish)))
             }
             val body = listConn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
@@ -68,6 +73,7 @@ object GitHubStoreClient {
             }.sortedWith(compareByDescending<StoreApp> { it.publishedAt }.thenBy { it.displayName.lowercase(Locale.ROOT) })
 
             if (rateLimited.get()) {
+                if (!cdnApps.isNullOrEmpty()) return@withContext Result.success(cdnApps)
                 return@withContext Result.failure(
                     IllegalStateException(httpErrorMessage(HttpURLConnection.HTTP_FORBIDDEN, isEnglish))
                 )
@@ -76,6 +82,7 @@ object GitHubStoreClient {
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Exception) {
+            if (!cdnApps.isNullOrEmpty()) return@withContext Result.success(cdnApps)
             val msg = if (isEnglish) "Offline or GitHub unreachable." else "İnternet yok veya GitHub'a erişilemiyor."
             Result.failure(IllegalStateException(msg, e))
         } finally {
@@ -86,7 +93,8 @@ object GitHubStoreClient {
     private fun fetchCatalogFromCdn(): List<StoreApp>? {
         var conn: HttpURLConnection? = null
         return try {
-            conn = (URL(CATALOG_URL).openConnection() as HttpURLConnection).apply {
+            val cacheBustUrl = "$CATALOG_URL?t=${System.currentTimeMillis()}"
+            conn = (URL(cacheBustUrl).openConnection() as HttpURLConnection).apply {
                 requestMethod = "GET"
                 connectTimeout = 6000
                 readTimeout = 8000

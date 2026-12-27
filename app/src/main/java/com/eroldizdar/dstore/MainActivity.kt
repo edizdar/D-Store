@@ -24,7 +24,7 @@ class MainActivity : ComponentActivity() {
                     state = state,
                     onSelectLanguage = viewModel::setLanguage,
                     onSearchQueryChange = viewModel::setSearchQuery,
-                    onRefresh = viewModel::refreshCatalog,
+                    onRefresh = { viewModel.refreshCatalog(preferLiveApi = true) },
                     onAppPrimaryAction = viewModel::onAppPrimaryAction,
                     onAppDetail = viewModel::openDetailDialog,
                     onDismissDetail = viewModel::closeDetailDialog,
