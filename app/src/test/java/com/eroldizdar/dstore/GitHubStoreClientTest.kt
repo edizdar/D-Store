@@ -1,0 +1,92 @@
+package com.eroldizdar.dstore
+
+import com.eroldizdar.dstore.data.ApkAsset
+import com.eroldizdar.dstore.data.GitHubStoreClient
+import com.eroldizdar.dstore.data.RepoCandidate
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class GitHubStoreClientTest {
+
+    @Test
+    fun parseReposJson_skipsForksAndArchived() {
+        val json = """
+            [
+              {"name":"Dizdar-Launcher","description":"TV Launcher","fork":false,"archived":false,"html_url":"https://github.com/edizdar/Dizdar-Launcher"},
+              {"name":"forked-repo","description":"Skip","fork":true,"archived":false,"html_url":"https://github.com/edizdar/forked-repo"},
+              {"name":"old-repo","description":"Skip","fork":false,"archived":true,"html_url":"https://github.com/edizdar/old-repo"},
+              {"name":"Media_Viewer","description":null,"fork":false,"archived":false,"html_url":"https://github.com/edizdar/Media_Viewer"}
+            ]
+        """.trimIndent()
+
+        val result = GitHubStoreClient.parseReposJson(json)
+        assertEquals(2, result.size)
+        assertEquals("Dizdar Launcher", result[0].displayName)
+        assertEquals("Media Viewer", result[1].displayName)
+        assertEquals("", result[1].description)
+    }
+
+    @Test
+    fun parseReleaseJson_prefersNonDebugApkAndIgnoresNonApkOrHttp() {
+        val candidate = RepoCandidate("DemoApp", "DemoApp", "Demo", "https://github.com/edizdar/DemoApp")
+        val json = """
+            {
+              "tag_name": "v1.2.3",
+              "published_at": "2026-12-20T10:15:00Z",
+              "body": "Bug fixes",
+              "html_url": "https://github.com/edizdar/DemoApp/releases/tag/v1.2.3",
+              "assets": [
+                {"name":"readme.txt","browser_download_url":"https://github.com/a/readme.txt","size":100},
+                {"name":"DemoApp-debug.apk","browser_download_url":"https://github.com/a/DemoApp-debug.apk","size":1000},
+                {"name":"DemoApp-release.apk","browser_download_url":"https://github.com/a/DemoApp-release.apk","size":2048},
+                {"name":"insecure.apk","browser_download_url":"http://example.com/insecure.apk","size":500}
+              ]
+            }
+        """.trimIndent()
+
+        val app = GitHubStoreClient.parseReleaseJson(json, candidate)
+        assertNotNull(app)
+        assertEquals(2, app!!.apkAssets.size)
+        assertEquals("DemoApp-release.apk", app.primaryApk.name)
+        assertEquals("v1.2.3", app.versionTag)
+        assertEquals("Bug fixes", app.releaseNotes)
+    }
+
+    @Test
+    fun parseReleaseJson_returnsNullWhenNoApk() {
+        val candidate = RepoCandidate("NoApk", "NoApk", "", "https://github.com/edizdar/NoApk")
+        val json = """{"tag_name":"v1.0.0","assets":[{"name":"source.zip","browser_download_url":"https://github.com/a/source.zip","size":100}]}"""
+        assertNull(GitHubStoreClient.parseReleaseJson(json, candidate))
+    }
+
+    @Test
+    fun selectPrimaryApk_fallsBackToDebugWhenOnlyDebugExists() {
+        val assets = listOf(ApkAsset("app-debug.apk", "https://example.com/app-debug.apk", 1234))
+        assertEquals("app-debug.apk", GitHubStoreClient.selectPrimaryApk(assets)?.name)
+    }
+
+    @Test
+    fun extractSemver_and_compareVersions() {
+        assertEquals("2.5.1", GitHubStoreClient.extractSemver("v2.5.1-beta"))
+        assertEquals("1.0", GitHubStoreClient.extractSemver("Release 1.0"))
+        assertEquals("", GitHubStoreClient.extractSemver("latest"))
+
+        assertTrue(GitHubStoreClient.compareVersions("1.0.1", "1.0.0") > 0)
+        assertTrue(GitHubStoreClient.compareVersions("1.10.0", "1.2.9") > 0)
+        assertEquals(0, GitHubStoreClient.compareVersions("1.2", "1.2.0"))
+        assertTrue(GitHubStoreClient.compareVersions("1.0.0", "2.0.0") < 0)
+    }
+
+    @Test
+    fun formatBytes_and_formatIsoDate() {
+        assertEquals("0 B", GitHubStoreClient.formatBytes(0))
+        assertEquals("512 B", GitHubStoreClient.formatBytes(512))
+        assertEquals("2 KB", GitHubStoreClient.formatBytes(2048))
+        assertEquals("1.5 MB", GitHubStoreClient.formatBytes((1.5 * 1024 * 1024).toLong()))
+        assertEquals("20.12.2026", GitHubStoreClient.formatIsoDate("2026-12-20T10:15:00Z"))
+        assertEquals("", GitHubStoreClient.formatIsoDate("bad"))
+    }
+}
