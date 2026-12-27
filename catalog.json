@@ -1,8 +1,57 @@
 {
   "schemaVersion": 1,
   "owner": "edizdar",
-  "generatedAt": "2026-12-27T00:20:22Z",
+  "generatedAt": "2026-12-27T01:20:31Z",
   "apps": [
+    {
+      "repoName": "Dizdar-Launcher",
+      "displayName": "Dizdar Launcher",
+      "description": "Android TV, Google TV ve Android Box için ultra hafif, reklamsız, hızlı ve modern başlatıcı (Launcher) + TV Tarayıcı & Dosya Yöneticisi / Ad-free Android TV Launcher",
+      "versionTag": "v2.5.10",
+      "publishedAt": "2026-12-27T01:04:14Z",
+      "releaseNotes": "## Türkçe (TR) — Yenilikler (`v2.5.10` / `versionCode 57`)\n\n- **Dizdar Browser Video Oynatma & Yayın Yakalama Geri Yüklendi (`v2.5.10`):**\n  - `MIXED_CONTENT_COMPATIBILITY_MODE` ve üçüncü parti çerezler (`setAcceptThirdPartyCookies(true)`) tekrar açıldı; `mediaPlaybackRequiresUserGesture = false` eklendi.\n  - `shouldOverrideUrlLoading` yalnızca `file:`, `content:`, `intent:` şemalarını engeller (`http://`, `https://`, `about:`, `blob:`, `data:` gömülü oynatıcılara açık).\n  - `onReceivedSslError` oturum içi **\"Devam Et\"** seçeneği (`allowedSslHosts`) geri getirildi.\n  - `StreamSniffer`: yayın URL'lerini reddeden katı `java.net.URI` kontrolü kaldırıldı; `master.m3u8`, `playlist.m3u8`, `.m3u8`, `.m3u`, `type=m3u`, `.mpd`, `.mp4`, `.mkv`, `.webm` yakalama kuralları geri yüklendi.\n  - `StreamPlayerOverlay`: `setAllowCrossProtocolRedirects(true)` ve `referer` çerez yedeği geri açıldı.\n- **Doğrudan LAN Dosya Transferi (`v2.5.9`):**\n  - FTP kullanıcı adı/şifre ve Web Transfer PIN zorunluluğu kaldırıldı (LAN IP bağlama, path traversal, gizli klasör ve özyinelemeli `DELE` korumaları korundu).\n\n---\n\n## English (EN) — What's New (`v2.5.10` / `versionCode 57`)\n\n- **Dizdar Browser Streaming & Sniffer Restored (`v2.5.10`):**\n  - Re-enabled `MIXED_CONTENT_COMPATIBILITY_MODE`, third-party cookies (`setAcceptThirdPartyCookies(true)`), and `mediaPlaybackRequiresUserGesture = false`.\n  - `shouldOverrideUrlLoading` now only blocks `file:`, `content:`, and `intent:` schemes (allowing `http://`, `https://`, `about:`, `blob:`, and `data:` for embedded players).\n  - Restored the per-session **\"Continue\"** option on `onReceivedSslError` (`allowedSslHosts`).\n  - `StreamSniffer`: replaced strict `java.net.URI` rejection with tolerant streaming URL validation and restored `master.m3u8`, `playlist.m3u8`, `.m3u8`, `.m3u`, `type=m3u`, `.mpd`, `.mp4`, `.mkv`, and `.webm` detection.\n  - `StreamPlayerOverlay`: re-enabled `setAllowCrossProtocolRedirects(true)` and `referer` cookie fallback for subdomain video CDNs.\n- **Direct LAN File Transfer (`v2.5.9`):**\n  - Removed FTP username/password and Web Transfer PIN requirements (retaining LAN-only binding, path traversal, hidden dot-dir, and non-recursive `DELE` protections).\n\n---\n\n**Geliştirici / Developer:** Erol Dizdar ([eroldizdar.tr](https://www.eroldizdar.tr)) • **Lisans / License:** MIT",
+      "htmlUrl": "https://github.com/edizdar/Dizdar-Launcher/releases/tag/v2.5.10",
+      "defaultBranch": "main",
+      "apkAssets": [
+        {
+          "name": "DizdarLauncher-v2.5.10.apk",
+          "url": "https://github.com/edizdar/Dizdar-Launcher/releases/download/v2.5.10/DizdarLauncher-v2.5.10.apk",
+          "size": 18706189
+        }
+      ],
+      "primaryApk": {
+        "name": "DizdarLauncher-v2.5.10.apk",
+        "url": "https://github.com/edizdar/Dizdar-Launcher/releases/download/v2.5.10/DizdarLauncher-v2.5.10.apk",
+        "size": 18706189
+      }
+    },
+    {
+      "repoName": "SS-IPTV",
+      "displayName": "SS IPTV",
+      "description": "SS IPTV (https://ss-iptv.com) orijinal Android TV uygulamasinin guncellenmis, iyilestirilmis ve ek ozellikli modern surumu (Hybrid & Lite — Android 5-16+)",
+      "versionTag": "v1.3.8",
+      "publishedAt": "2026-12-27T00:27:37Z",
+      "releaseNotes": "## Türkçe (TR) — v1.3.8 Yenilikleri (v1.3.0 → v1.3.8)\n- **3 Katmanlı Reklam Engelleme:** Uzak `app.ss-iptv.com/tv.js` paketindeki açılış video reklamları (`getAd`, `VAST`, `AdFox`, `Google IMA`), takip istekleri (`api.ss-iptv.com/log/`) ve banner iframe öğeleri engellendi; doğrudan reklamsız Ana Ekran açılır.\n- **Yenilenen 3'lü Ana Ekran & Tek Odaklı Kumanda:** `TV'yi Aç` karosu ve alttaki kısayol kodu (`UVBTJIxRUFs`) kaldırıldı; `Oynatma Listem` karosuna SS IPTV logosu konuldu. **Oynatma Listem | Yerel Liste | Canlı TV** 3 eşit karo tek satıra, **Menü** sağ üst araç çubuğuna taşındı ve tek odaklı D-pad geçişi sağlandı.\n- **4 Sütunlu Izgara Görünüm & M3U Seçici:** Canlı TV (**Ülkeler → Kanallar**) ve **Yerel Liste** tam ızgara (`GridView`) oldu. `Yerel Liste` önce `Aktif Liste` düğmeli M3U seçici penceresini açar.\n- **Yarı Saydam Sol Yan Kanal Listesi & Kaynak Seçici:** Yayın sırasında **Kanallar** düğmesi sağdaki yayını karartmadan solda tek satırlı sıkı liste (~14 kanal) açar; **Geri** tuşu doğrudan yayına döndürür. Alt menü sırası **`Kanallar` | `Kaynaklar` | `‹ Önceki` | `Sonraki ›` | `Duraklat` | `Kapat`** olarak düzenlendi; çoklu kaynak için küçük seçim penceresi ve OK bırakma kanal atlama düzeltmesi eklendi.\n- **Tema & Kararlılık:** Mat koyu gri + SS IPTV turkuazı (`TvUiTheme`) tüm pencerelere uygulandı; atomik `.tmp` APK indirme, 30 dk `ED Uygulamaları` önbelleği ve oynatıcı/köprü sertleştirmeleri yapıldı.\n\n## English (EN) — What's New in v1.3.8 (Since v1.3.0)\n- **3-Layer Ad Blocking:** Blocks startup video ads (`getAd`, `VAST`, `AdFox`, `Google IMA`), telemetry (`api.ss-iptv.com/log/`), and banner iframes from remote `app.ss-iptv.com/tv.js`, opening straight to the Home Screen.\n- **Clean 3-Tile Home Row & Deterministic D-pad:** Removed `Open TV` and the bottom shortcut code; added the SS IPTV logo to `My Playlist`; aligned **My Playlist | Local List | Live TV** in one row with a top-right **Menu** button and single-element focus clarity.\n- **4-Column Grid Browsers & M3U Hub:** Live TV (**Countries → Channels**) and **Local List** upgraded to 4-column `GridView` layouts; **Local List** opens the M3U picker hub first with a top **Active List** button.\n- **Translucent Left Side Drawer & Source Picker:** Pressing **Channels** during playback opens a compact single-line left side drawer (~14 visible channels) without dimming the stream; **Back** returns safely to playback. Reordered OSD (**`Channels` | `Sources` | `‹ Prev` | `Next ›` | `Pause` | `Close`**) with a compact source picker popup and OK-release channel-skip fix.\n- **Theme & Reliability:** Unified matte charcoal + teal theme (`TvUiTheme`), atomic `.tmp` APK downloads, 30-min persistent `ED Apps` cache, and player/bridge hardening.\n\n### APK Dosyaları / Assets\n- `SS-IPTV-Hybrid-v1.3.8-debug.apk` — Media3 ExoPlayer 1.5.1 + LibVLC 3.6.0 (`arm64-v8a`, `armeabi-v7a`, ~47 MB)\n- `SS-IPTV-Lite-v1.3.8-debug.apk` — Media3 ExoPlayer 1.5.1 (~7 MB)",
+      "htmlUrl": "https://github.com/edizdar/SS-IPTV/releases/tag/v1.3.8",
+      "defaultBranch": "main",
+      "apkAssets": [
+        {
+          "name": "SS-IPTV-Hybrid-v1.3.8-debug.apk",
+          "url": "https://github.com/edizdar/SS-IPTV/releases/download/v1.3.8/SS-IPTV-Hybrid-v1.3.8-debug.apk",
+          "size": 49395464
+        },
+        {
+          "name": "SS-IPTV-Lite-v1.3.8-debug.apk",
+          "url": "https://github.com/edizdar/SS-IPTV/releases/download/v1.3.8/SS-IPTV-Lite-v1.3.8-debug.apk",
+          "size": 7486057
+        }
+      ],
+      "primaryApk": {
+        "name": "SS-IPTV-Hybrid-v1.3.8-debug.apk",
+        "url": "https://github.com/edizdar/SS-IPTV/releases/download/v1.3.8/SS-IPTV-Hybrid-v1.3.8-debug.apk",
+        "size": 49395464
+      }
+    },
     {
       "repoName": "D-Store",
       "displayName": "D Store",
@@ -48,28 +97,6 @@
       }
     },
     {
-      "repoName": "Dizdar-Launcher",
-      "displayName": "Dizdar Launcher",
-      "description": "Android TV, Google TV ve Android Box için ultra hafif, reklamsız, hızlı ve modern başlatıcı (Launcher) + TV Tarayıcı & Dosya Yöneticisi / Ad-free Android TV Launcher",
-      "versionTag": "v2.5.7",
-      "publishedAt": "2026-12-26T22:48:01Z",
-      "releaseNotes": "## Türkçe (TR) — Yenilikler (`v2.5.7` / `versionCode 54`)\n\nDizdar Dosya Yöneticisi (TV File Manager) kumanda (D-pad) odak ve gezinme düzeltmeleri:\n\n- **Odak Kaybı ve Resim Önizleme `Back` Düzeltmesi (`v2.5.5`):**\n  - Kök `Column` üzerindeki `focusProperties { canFocus = !anyOverlayOpen }` kaldırıldı (önizleme/diyalog kapandıktan sonra kumanda odağının tamamen kaybolması giderildi).\n  - Resim önizleme tam ekran `Dialog` içine alındı; `Back` tuşu artık ana ekrana değil, resmi açtığınız klasöre/kategoriye döner ve odak doğrudan aynı dosyaya geri verilir (`lastInteractedFilePath` + `restoreFocusNonce`).\n  - Sol yan menü tekrar `LazyColumn` olarak düzenlendi; geniş TV ekranlarında üst araç çubuğundaki `horizontalScroll` kaldırıldı.\n- **Sol Menü Aktif Kategori Odağı & Temiz Grid Görünümü (`v2.5.6`):**\n  - `Ana Sayfa` üzerindeki sabit aktiflik vurgusu kaldırıldı; `İndirilenler` ve `Dahili Depolama` aktiflik çakışması giderildi.\n  - İçerikten `SOL` ile sol menüye geçildiğinde odak doğrudan **o an açık olan kategoriye** gider (`focusGroup` + `focusProperties { onEnter }`).\n  - Grid görünümündeki kartların altında yer alan `\"Seçenekler ⋮\"` düğmesi kaldırıldı (`OK` uzun basma ve `MENU` tuşu ile açılır; Liste görünümündeki `⋮` korundu).\n- **Uzun Basma Menüsü Kendiliğinden Tetiklenme Düzeltmesi (`v2.5.7`):**\n  - `FileContextMenuDialog` ve `FileConfirmDialog` üzerine `hasSeenFreshConfirmDown` `onPreviewKeyEvent` koruması eklendi. Uzun basmayla menü açıldığında tutma tekrarı (`repeatCount > 0`) ve bırakma (`ACTION_UP`) olayı yutulur; işlem yalnızca tuşu bırakıp yeniden bastığınızda çalışır.\n\n---\n\n## English (EN) — What's New (`v2.5.7` / `versionCode 54`)\n\nDizdar File Manager TV remote (D-pad) focus and navigation fixes:\n\n- **Focus Loss & Image Preview `Back` Fix (`v2.5.5`):**\n  - Removed `focusProperties { canFocus = !anyOverlayOpen }` from the root `Column`, fixing dead/lost D-pad focus after closing overlays.\n  - Wrapped Image Preview in a full-screen `Dialog`; pressing `Back` returns directly to the originating folder/category and restores focus to the same item (`lastInteractedFilePath` + `restoreFocusNonce`).\n  - Restored `LazyColumn` for the left sidebar and disabled `horizontalScroll` on the wide TV browser toolbar.\n- **Sidebar Active Category Focus & Clean Grid (`v2.5.6`):**\n  - Removed hardcoded highlight on `Home` and resolved `Downloads` vs. `Internal Storage` active-state collision.\n  - Pressing `LEFT` into the sidebar now focuses the **currently active category** (`focusGroup` + `focusProperties { onEnter }`).\n  - Removed the extra `\"Options ⋮\"` button underneath Grid View cards (context menu remains via long-press `OK` / `MENU`; List View keeps its sibling `⋮`).\n- **Context Menu Auto-Trigger Fix (`v2.5.7`):**\n  - Added `hasSeenFreshConfirmDown` `onPreviewKeyEvent` guard to `FileContextMenuDialog` and `FileConfirmDialog`, ignoring held `repeatCount > 0` and orphan `ACTION_UP` events so actions only run on a fresh press after releasing.\n\n---\n\n**Geliştirici / Developer:** Erol Dizdar ([eroldizdar.tr](https://www.eroldizdar.tr)) • **Lisans / License:** MIT",
-      "htmlUrl": "https://github.com/edizdar/Dizdar-Launcher/releases/tag/v2.5.7",
-      "defaultBranch": "main",
-      "apkAssets": [
-        {
-          "name": "DizdarLauncher-v2.5.7.apk",
-          "url": "https://github.com/edizdar/Dizdar-Launcher/releases/download/v2.5.7/DizdarLauncher-v2.5.7.apk",
-          "size": 18706189
-        }
-      ],
-      "primaryApk": {
-        "name": "DizdarLauncher-v2.5.7.apk",
-        "url": "https://github.com/edizdar/Dizdar-Launcher/releases/download/v2.5.7/DizdarLauncher-v2.5.7.apk",
-        "size": 18706189
-      }
-    },
-    {
       "repoName": "MediaViewer",
       "displayName": "MediaViewer",
       "description": "Windows ve Android için hızlı, sade, açık kaynak Fotoğraf ve Video Görüntüleyici / Fast, lightweight, cross-platform Photo & Video Viewer for Windows & Android",
@@ -111,33 +138,6 @@
         "name": "SahteHesapAvcisi-v1.0.2.apk",
         "url": "https://github.com/edizdar/sahte-hesap-avcisi/releases/download/v1.0.2/SahteHesapAvcisi-v1.0.2.apk",
         "size": 7104465
-      }
-    },
-    {
-      "repoName": "SS-IPTV",
-      "displayName": "SS IPTV",
-      "description": "SS IPTV (https://ss-iptv.com) orijinal Android TV uygulamasinin guncellenmis, iyilestirilmis ve ek ozellikli modern surumu (Hybrid & Lite — Android 5-16+)",
-      "versionTag": "v1.3.0",
-      "publishedAt": "2026-12-15T21:22:58Z",
-      "releaseNotes": "## Türkçe (TR) — v1.3.0 Sürüm Notları\n\nBu uygulama, **[SS IPTV](https://ss-iptv.com)** (`https://ss-iptv.com`) için hazırlanmış orijinal Android TV uygulamasının (`SS_IPTV_v1.0.apk`) arayüzü, eşleştirme kodu ve köprü protokolü korunarak **güncellenmiş, iyileştirilmiş ve ek özelliklerle geliştirilmiş** halidir. `v1.3.0` sürümü, uygulama içi güncelleme kurulumunu, **ED Uygulamaları** mağazasını ve Yardım (`?`) ekranı düzeltmesini getirir:\n\n### Yenilikler ve Düzeltmeler\n- **Ayarlar Altında Uygulama İçi Güncelleme (`UpdateDialog`):**\n  - SS IPTV **Ayarlar (`⚙`)** sol menüsünün en altında (`Bilgi` altında) ve **Oynatıcı & Bilgi** menüsünde ayrı **Güncelleme (Sürüm Kontrolü)** bölümü eklendi.\n  - Yeni sürüm bulunduğunda tarayıcı açmadan `%` ilerleme ile APK dosyasını uygulama içinden indirir ve `FileProvider` üzerinden Android kurulum ekranını başlatır.\n- **ED Uygulamaları Mağazası (`EdAppsDialog`):**\n  - SS IPTV **Ayarlar (`⚙`)** sol menüsünde **Güncelleme** altında ve **Oynatıcı & Bilgi** menüsünde **ED Uygulamaları (Mağaza)** eklendi.\n  - `github.com/edizdar` altındaki tüm `.apk` sürümlerini otomatik tarar; sürüm, boyut ve açıklama ile listeleyip tek tıkla indirip kurmanızı sağlar.\n- **Yardım (`?`) Ekranı Düzeltmesi:**\n  - Yardım ekranındaki sol başlıkların (`Nasıl Başlamalı?`, `Sıkça Sorulan Sorular`, `Ana Ekran`, `Oynatma Listeleri`, `Görüntüleme Yöneticisi`, `Ayarlar`, `İletişim`), sayfa oklarının ve kaydırma oklarının tümünün kendi özgün `tv.js` içeriğiyle sorunsuz çalışması sağlandı (`support@ss-iptv.com` yalnızca yaprak metin düğümünden güncellendi).\n  - Zarf (`✉` — `Son Haberler`) yaması yalnızca haber ekranıyla sınırlandırıldı.\n\n### İndirilecek Dosyalar\n- **`SS-IPTV-Hybrid-v1.3.0-debug.apk`** (`tr.dizdar.ssiptv`): Media3 ExoPlayer 1.5.1 + LibVLC 3.6.0 (`arm64-v8a` & `armeabi-v7a`) — tüm modern ve eski kodekler için.\n- **`SS-IPTV-Lite-v1.3.0-debug.apk`** (`tr.dizdar.ssiptv.lite`): Yalnızca Media3 ExoPlayer 1.5.1 — hafif sürüm.\n\n---\n\n## English (EN) — v1.3.0 Release Notes\n\nThis is an **updated, improved, and feature-enhanced** Android & Android TV build of the original **[SS IPTV](https://ss-iptv.com)** (`https://ss-iptv.com`) app (`SS_IPTV_v1.0.apk`), preserving its official interface, pairing code, and bridge protocol. `v1.3.0` adds in-app APK updating, the **ED Apps** GitHub store in Settings, and restores native Help (`?`) navigation:\n\n### What's New & Fixed\n- **In-App Updater in Settings (`UpdateDialog`):**\n  - Added a dedicated **Update (Check & Install)** section below `Information` in SS IPTV's **Settings (`⚙`)** sidebar and in **Player & Info**.\n  - Downloads `.apk` releases directly inside the app with live `%` progress and launches the Android installer via `FileProvider`.\n- **ED Apps GitHub Store (`EdAppsDialog`):**\n  - Added **ED Apps (GitHub Store)** right below **Update** in Settings (`⚙`) and in **Player & Info**.\n  - Automatically fetches all `.apk` releases from `github.com/edizdar` and lets you download and install them in one click.\n- **Help (`?`) Screen Restored:**\n  - Removed destructive DOM patching so all native `tv.js` Help topics, pagination arrows, and scroll controls work cleanly, updating only the `support@ss-iptv.com` leaf text node.\n  - Scoped the News (`Latest News`) patch strictly to the Envelope (`✉`) screen.\n\n### Downloads\n- **`SS-IPTV-Hybrid-v1.3.0-debug.apk`** (`tr.dizdar.ssiptv`): Media3 ExoPlayer 1.5.1 + LibVLC 3.6.0 (`arm64-v8a` & `armeabi-v7a`) — full legacy + modern codec support.\n- **`SS-IPTV-Lite-v1.3.0-debug.apk`** (`tr.dizdar.ssiptv.lite`): Media3 ExoPlayer 1.5.1 only — lightweight build.\n\n---\n**Geliştirici / Developer:** Erol Dizdar (https://www.eroldizdar.tr) • **Lisans / License:** MIT",
-      "htmlUrl": "https://github.com/edizdar/SS-IPTV/releases/tag/v1.3.0",
-      "defaultBranch": "main",
-      "apkAssets": [
-        {
-          "name": "SS-IPTV-Hybrid-v1.3.0-debug.apk",
-          "url": "https://github.com/edizdar/SS-IPTV/releases/download/v1.3.0/SS-IPTV-Hybrid-v1.3.0-debug.apk",
-          "size": 49350739
-        },
-        {
-          "name": "SS-IPTV-Lite-v1.3.0-debug.apk",
-          "url": "https://github.com/edizdar/SS-IPTV/releases/download/v1.3.0/SS-IPTV-Lite-v1.3.0-debug.apk",
-          "size": 7441426
-        }
-      ],
-      "primaryApk": {
-        "name": "SS-IPTV-Hybrid-v1.3.0-debug.apk",
-        "url": "https://github.com/edizdar/SS-IPTV/releases/download/v1.3.0/SS-IPTV-Hybrid-v1.3.0-debug.apk",
-        "size": 49350739
       }
     },
     {
