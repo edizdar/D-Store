@@ -1,28 +1,50 @@
 {
   "schemaVersion": 1,
   "owner": "edizdar",
-  "generatedAt": "2026-12-28T18:48:53Z",
+  "generatedAt": "2026-12-28T18:55:52Z",
   "apps": [
+    {
+      "repoName": "D-Store",
+      "displayName": "D Store",
+      "description": "Modern standalone Android & Android TV APK store for Erol Dizdar's GitHub releases (TR/EN)",
+      "versionTag": "v1.0.8",
+      "publishedAt": "2026-12-28T18:55:19Z",
+      "releaseNotes": "## Türkçe (TR)\n\n### Yeni Özellikler\n- **Kota dostu canlı uygulama keşfi:** `catalog.json` CDN yüklemesine koşullu ETag (`If-None-Match`) destekli `/users/edizdar/events/public?per_page=100` delta taraması eklendi (`304 Not Modified` yanıtında **0 kota**, yeni yayında yalnızca **1 istek**).\n- **Yeni uygulama metadata tamamlama:** `ReleaseEvent` ile yeni tespit edilen ve henüz `catalog.json`'da olmayan repolar için (yenileme başına en fazla 3 repo) açıklama ve varsayılan dal bilgisi çekilir.\n- **Uygulamaya dönüşte otomatik yenileme:** Son başarılı yenilemenin üzerinden 2 dakika geçtiyse `onAppResumed()` listeyi otomatik günceller.\n- **Yeni açıklamalar ve metinler:** `d-soy-agaci` ve `agpaylas` için TR/EN açıklamalar; `rateLimitCatalogFallback` ve `searchDone` anahtarları eklendi.\n\n### Hata Düzeltmeleri\n- **Kart üzerindeki \"İndir ve Kur\" butonu düzeltildi:** Dış kart `Surface`'indeki `onClick = onDetailClick` kaldırıldı; artık **İndir ve Kur** / **APK Seç** doğrudan uygulama içi indirmeyi başlatır, detay penceresine gitmez.\n- **Detay penceresinde GitHub yönlendirmesi düzeltildi:** Sağ alttaki ana onay butonu `GitHub'da Aç` yerine uygulama içi **İndir ve Kur** / **APK Seç** oldu; **APK Dosyaları** listesi **Sürüm Notları** üstüne taşındı ve **GitHub'da Aç** kaydırılan içeriğin altına ikincil buton olarak alındı.\n- **Arama kutucuğunun açılışta klavye açması düzeltildi:** `MainActivity`'ye `windowSoftInputMode=\"stateAlwaysHidden|adjustResize\"` eklendi ve arama çubuğu iki modlu `SearchBarControl` oldu; klavye yalnızca dokununca veya **OK** tuşuna basınca açılır, **Geri** / **Aşağı ok** / **Ara** / **✓ Ara** ile kapanır.\n- **Eski/yanlış `primaryApk` seçimi düzeltildi:** Hem Android istemcisinde hem katalog workflow'unda sürüm öncelikli APK sıralaması eklendi (`KeepNotes-v2.2.apk`, `sismoradar_V2.0.apk`, `MediaViewer_v1.6.3.apk` gibi en yüksek sürüm ve debug olmayan APK seçilir).\n- **Masaüstü-only son yayınların arkasındaki APK'lar düzeltildi:** Katalog workflow'u, fallback tarama ve self-update kontrolü `/releases/latest` yerine son yayınları tarayarak `.apk` içeren en yeni yayını bulur (`AgPaylas v1.0.2`, `MediaViewer android-v1.6.3`).\n- **Self-update indirme durumu ve simge yenileme:** `D-Store` kartı self-update sırasında indiriliyor durumunu gösterir; manuel yenilemede simge eksik önbelleği sıfırlanır.\n\n### İyileştirmeler\n- GitHub API `403`/`429` sınırına takılındığında manuel yenilemede `rateLimitCatalogFallback` bilgi mesajı gösterilir.\n- `selectPrimaryApk`, `parseReleaseEventsJson`, `mergeCatalogWithEvents` ve yeni dil anahtarları için birim testler eklendi.\n\n---\n\n## English (EN)\n\n### New Features\n- **Quota-friendly live app discovery:** Added conditional ETag (`If-None-Match`) delta syncing against `/users/edizdar/events/public?per_page=100` on top of CDN `catalog.json` (**0 quota** on `304 Not Modified`, **1 request** on new releases).\n- **Metadata enrichment for new repos:** Fetches `description` and `default_branch` for brand-new repos discovered via `ReleaseEvent` not yet in `catalog.json` (up to 3 lookups per refresh).\n- **Auto-refresh on resume:** `onAppResumed()` automatically refreshes the catalog when at least 2 minutes have passed since the last successful refresh.\n- **New descriptions & strings:** Added curated TR/EN descriptions for `d-soy-agaci` and `agpaylas`, plus `rateLimitCatalogFallback` and `searchDone` keys.\n\n### Bug Fixes\n- **Fixed card Download button opening Details:** Removed `onClick = onDetailClick` from the outer card `Surface` so **Download & Install** / **Choose APK** starts in-app download immediately.\n- **Fixed Detail dialog GitHub redirect:** Replaced the primary confirm button with in-app **Download & Install** / **Choose APK**, moved **APK Files** above **Release Notes**, and moved **Open on GitHub** to a secondary button inside the scrolled body.\n- **Fixed search bar auto-opening keyboard on launch:** Added `windowSoftInputMode=\"stateAlwaysHidden|adjustResize\"` to `MainActivity` and switched to a two-state `SearchBarControl` so the keyboard opens only on tap or **OK**, and closes on **Back** / **Down** / **Search** / **✓ Search**.\n- **Fixed outdated `primaryApk` selection:** Added version-aware APK sorting in both the Android client and catalog workflow (prefers non-debug and highest numeric version such as `KeepNotes-v2.2.apk`, `sismoradar_V2.0.apk`, `MediaViewer_v1.6.3.apk`).\n- **Fixed hidden APK releases behind desktop-only latest releases:** Catalog workflow, fallback scan, and self-update check now scan recent releases instead of only `/releases/latest` (`AgPaylas v1.0.2`, `MediaViewer android-v1.6.3`).\n- **Self-update indicator & icon retry:** Shows downloading state on the `D-Store` card during self-update and clears `AppIconLoader.missingCache` on manual refresh.\n\n### Improvements\n- Displays a non-blocking `rateLimitCatalogFallback` notice on manual refresh when GitHub returns `403`/`429`.\n- Added unit tests for `selectPrimaryApk`, `parseReleaseEventsJson`, `mergeCatalogWithEvents`, and new string keys.\n\n---\n\n**APK:** `DStore-v1.0.8.apk`  \n**Geliştirici / Developer:** Erol Dizdar ([eroldizdar.tr](https://www.eroldizdar.tr)) • **Lisans / License:** MIT",
+      "htmlUrl": "https://github.com/edizdar/D-Store/releases/tag/v1.0.8",
+      "defaultBranch": "main",
+      "apkAssets": [
+        {
+          "name": "DStore-v1.0.8.apk",
+          "url": "https://github.com/edizdar/D-Store/releases/download/v1.0.8/DStore-v1.0.8.apk",
+          "size": 12084855
+        }
+      ],
+      "primaryApk": {
+        "name": "DStore-v1.0.8.apk",
+        "url": "https://github.com/edizdar/D-Store/releases/download/v1.0.8/DStore-v1.0.8.apk",
+        "size": 12084855
+      }
+    },
     {
       "repoName": "AgPaylas",
       "displayName": "AgPaylas",
       "description": "Zero-config, PIN-free LAN folder sharing for Windows, Linux, macOS, Android, Android TV, iOS, and Web.",
-      "versionTag": "v1.0.2",
-      "publishedAt": "2026-12-28T18:19:58Z",
-      "releaseNotes": "## AğPaylaş (LanShare) v1.0.2 — İlk GitHub Yayını / Initial GitHub Release\n\n### Yeni Özellikler / New Features\n- **TR:** PIN gerektirmeyen, UDP `45454` üzerinden otomatik cihaz tanıma ve kalıcı `deviceId` eşleştirme.\n- **EN:** Zero-config, PIN-free UDP `45454` device discovery and persistent `deviceId` auto-pairing.\n- **TR:** Windows (`amd64`), Linux (`amd64`/`arm64`), macOS (`amd64`/`arm64`), Android ve Android TV (evrensel APK) için tam çift yönlü klasör paylaşımı, dosya yükleme/indirme, klasör `.zip`, `Range` video akışı ve çakışma kontrollü (`409`) metin editörü.\n- **EN:** Bidirectional LAN folder sharing across Windows (`amd64`), Linux (`amd64`/`arm64`), macOS (`amd64`/`arm64`), Android, and Android TV (universal APK), with upload/download, streaming `.zip`, `Range` video streaming, and conflict-safe (`409`) text editing.\n- **TR:** iOS için Xcode'a hazır SwiftUI istemci kaynak kodu (`apps/ios/`) ve Safari PWA desteği.\n- **EN:** Xcode-ready SwiftUI iOS client (`apps/ios/`) and instant Safari PWA support.\n- **TR:** `TR`/`EN` çift dil, koyu/açık tema, özel logo/simgeler, MIT lisansı ve çevrimdışında sessiz güncelleme kontrolü.\n- **EN:** Bilingual `TR`/`EN` UI, light/dark themes, custom branding assets, MIT license, and non-blocking offline-safe update checks.\n\n### Hata Düzeltmeleri / Bug Fixes\n- **TR:** Android `ShareForegroundService` ile `MainActivity` arasındaki UDP `45454` port çakışması giderildi.\n- **EN:** Fixed UDP `45454` port collision between `ShareForegroundService` and `MainActivity`.\n- **TR:** Android dosya yüklemesinde Türkçe dosya adlarının bozulması UTF-8 yazımıyla düzeltildi.\n- **EN:** Fixed corrupted UTF-8 filenames in Android multipart uploads.\n- **TR:** Android `.zip` indirmede bağlantı kesilmesi kaynaklı yakalanmamış `IOException` giderildi.\n- **EN:** Caught disconnect stream errors safely in Android `.zip` export.\n- **TR:** Android durum sayfasına `escapeHtml` ve geçersiz `Range` isteklerine `416` yanıtı eklendi.\n- **EN:** Added HTML escaping and `416` bounds handling for invalid `Range` headers in Android server.\n- **TR:** Web arayüzünde güncelleme bandı güvenli DOM düğümleriyle oluşturuldu; aktif ayar alanlarının otomatik yenilemeyle ezilmesi engellendi.\n- **EN:** Hardened Web UI update banner against HTML injection and prevented polling from overwriting focused inputs.\n- **TR:** iOS SwiftUI istemcisinde `&`, `+`, `#` karakterli dosya adları için RFC 3986 sorgu kodlaması uygulandı.\n- **EN:** Applied strict RFC 3986 query value encoding in iOS SwiftUI client.\n\n### İyileştirmeler / Improvements\n- **TR:** `169.254.x.x` (APIPA) adresleri filtrelendi; güncelleme kontrolü `edizdar/AgPaylas` deposuna bağlandı.\n- **EN:** Filtered APIPA addresses from LAN URL listings and wired update checks to `edizdar/AgPaylas`.\n\n---\nGeliştirici / Developer: [Erol Dizdar](https://www.eroldizdar.tr) · MIT License",
-      "htmlUrl": "https://github.com/edizdar/AgPaylas/releases/tag/v1.0.2",
+      "versionTag": "v1.0.3",
+      "publishedAt": "2026-12-28T18:32:21Z",
+      "releaseNotes": "## AğPaylaş (LanShare) v1.0.3 — Masaüstü & Android/TV Güncellemesi\n\n### Yeni Özellikler / New Features\n- **TR:** Paylaşılan klasör ve alt klasörlerinde (2000 öğeye kadar) Windows Explorer / OS üzerinden kopyala-yapıştır, yeniden adlandırma ve silme işlemlerini **1.5 sn** içinde algılayıp SSE ile anlık yenileyen `StartFolderWatcher` eklendi.\n- **EN:** Added `StartFolderWatcher` to detect external OS changes inside the shared folder and subfolders within **1.5s** and push SSE refreshes automatically.\n- **TR:** Android / Android TV uygulamasına uygulama içi güncelleme kontrolü ve APK indirme/kurulum (`FileProvider` + `REQUEST_INSTALL_PACKAGES` + ilerleme çubuğu) eklendi.\n- **EN:** Added in-app Android / Android TV update checking and direct APK download/install (`FileProvider` + `REQUEST_INSTALL_PACKAGES` + progress bar).\n\n### Hata Düzeltmeleri / Bug Fixes\n- **TR:** Android güncelleme kontrolünün `.apk` içermeyen masaüstü sürümlerinde yanlış uyarı vermesi düzeltildi.\n- **EN:** Fixed Android update checker showing false updates for desktop-only releases.\n\n### İyileştirmeler / Improvements\n- **TR:** Masaüstü/Web arayüzü sadeleştirildi (tek **Paylaşım Çubuğu** + kompakt **Ağdaki Cihazlar** şeridi + 3 sn yedek canlı yenileme).\n- **EN:** Simplified desktop/web UI (single **Share Bar** + compact **Network Devices** strip + 3s fallback refresh).\n\n---\nGeliştirici / Developer: [Erol Dizdar](https://www.eroldizdar.tr) · MIT License",
+      "htmlUrl": "https://github.com/edizdar/AgPaylas/releases/tag/v1.0.3",
       "defaultBranch": "main",
       "apkAssets": [
         {
-          "name": "AgPaylas-v1.0.2.apk",
-          "url": "https://github.com/edizdar/AgPaylas/releases/download/v1.0.2/AgPaylas-v1.0.2.apk",
-          "size": 6011010
+          "name": "AgPaylas-v1.0.3.apk",
+          "url": "https://github.com/edizdar/AgPaylas/releases/download/v1.0.3/AgPaylas-v1.0.3.apk",
+          "size": 5963479
         }
       ],
       "primaryApk": {
-        "name": "AgPaylas-v1.0.2.apk",
-        "url": "https://github.com/edizdar/AgPaylas/releases/download/v1.0.2/AgPaylas-v1.0.2.apk",
-        "size": 6011010
+        "name": "AgPaylas-v1.0.3.apk",
+        "url": "https://github.com/edizdar/AgPaylas/releases/download/v1.0.3/AgPaylas-v1.0.3.apk",
+        "size": 5963479
       }
     },
     {
@@ -121,28 +143,6 @@
         "name": "SS-IPTV-Hybrid-v1.3.12-debug.apk",
         "url": "https://github.com/edizdar/SS-IPTV/releases/download/v1.3.12/SS-IPTV-Hybrid-v1.3.12-debug.apk",
         "size": 49397139
-      }
-    },
-    {
-      "repoName": "D-Store",
-      "displayName": "D Store",
-      "description": "Modern standalone Android & Android TV APK store for Erol Dizdar's GitHub releases (TR/EN)",
-      "versionTag": "v1.0.7",
-      "publishedAt": "2026-12-27T01:22:35Z",
-      "releaseNotes": "## Türkçe (TR)\n**D Store v1.0.7** yayınlandı.\n- Açılışta \\catalog.json?t=<timestamp>\\ kullanılarak CDN önbelleği atlanır (**hızlı açılış, saatlik sınır yok**).\n- **Yenile** butonuna basıldığında önce canlı GitHub REST API taranır (yeni sürümler anında görünür); limit (HTTP 403) veya ağ hatası durumunda sessizce güncel \\catalog.json\\'a düşülür.\n- \\update-catalog.yml\\ zamanlaması 15 dakikada bire indirildi.\n\n## English (EN)\n**D Store v1.0.7** is now available.\n- Startup fetches \\catalog.json?t=<timestamp>\\ to bypass CDN staleness (**fast load, no rate limit**).\n- Manual **Refresh** queries the live GitHub REST API first so brand-new releases appear immediately, falling back silently to \\catalog.json\\ on HTTP 403 or network errors.\n- Lowered \\update-catalog.yml\\ schedule interval to 15 minutes.\n\n**Developer:** Erol Dizdar — https://www.eroldizdar.tr | **License:** MIT",
-      "htmlUrl": "https://github.com/edizdar/D-Store/releases/tag/v1.0.7",
-      "defaultBranch": "main",
-      "apkAssets": [
-        {
-          "name": "DStore-v1.0.7.apk",
-          "url": "https://github.com/edizdar/D-Store/releases/download/v1.0.7/DStore-v1.0.7.apk",
-          "size": 12052075
-        }
-      ],
-      "primaryApk": {
-        "name": "DStore-v1.0.7.apk",
-        "url": "https://github.com/edizdar/D-Store/releases/download/v1.0.7/DStore-v1.0.7.apk",
-        "size": 12052075
       }
     },
     {
