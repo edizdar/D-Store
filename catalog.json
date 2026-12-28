@@ -1,8 +1,79 @@
 {
   "schemaVersion": 1,
   "owner": "edizdar",
-  "generatedAt": "2026-12-27T14:48:54Z",
+  "generatedAt": "2026-12-28T18:48:53Z",
   "apps": [
+    {
+      "repoName": "AgPaylas",
+      "displayName": "AgPaylas",
+      "description": "Zero-config, PIN-free LAN folder sharing for Windows, Linux, macOS, Android, Android TV, iOS, and Web.",
+      "versionTag": "v1.0.2",
+      "publishedAt": "2026-12-28T18:19:58Z",
+      "releaseNotes": "## AğPaylaş (LanShare) v1.0.2 — İlk GitHub Yayını / Initial GitHub Release\n\n### Yeni Özellikler / New Features\n- **TR:** PIN gerektirmeyen, UDP `45454` üzerinden otomatik cihaz tanıma ve kalıcı `deviceId` eşleştirme.\n- **EN:** Zero-config, PIN-free UDP `45454` device discovery and persistent `deviceId` auto-pairing.\n- **TR:** Windows (`amd64`), Linux (`amd64`/`arm64`), macOS (`amd64`/`arm64`), Android ve Android TV (evrensel APK) için tam çift yönlü klasör paylaşımı, dosya yükleme/indirme, klasör `.zip`, `Range` video akışı ve çakışma kontrollü (`409`) metin editörü.\n- **EN:** Bidirectional LAN folder sharing across Windows (`amd64`), Linux (`amd64`/`arm64`), macOS (`amd64`/`arm64`), Android, and Android TV (universal APK), with upload/download, streaming `.zip`, `Range` video streaming, and conflict-safe (`409`) text editing.\n- **TR:** iOS için Xcode'a hazır SwiftUI istemci kaynak kodu (`apps/ios/`) ve Safari PWA desteği.\n- **EN:** Xcode-ready SwiftUI iOS client (`apps/ios/`) and instant Safari PWA support.\n- **TR:** `TR`/`EN` çift dil, koyu/açık tema, özel logo/simgeler, MIT lisansı ve çevrimdışında sessiz güncelleme kontrolü.\n- **EN:** Bilingual `TR`/`EN` UI, light/dark themes, custom branding assets, MIT license, and non-blocking offline-safe update checks.\n\n### Hata Düzeltmeleri / Bug Fixes\n- **TR:** Android `ShareForegroundService` ile `MainActivity` arasındaki UDP `45454` port çakışması giderildi.\n- **EN:** Fixed UDP `45454` port collision between `ShareForegroundService` and `MainActivity`.\n- **TR:** Android dosya yüklemesinde Türkçe dosya adlarının bozulması UTF-8 yazımıyla düzeltildi.\n- **EN:** Fixed corrupted UTF-8 filenames in Android multipart uploads.\n- **TR:** Android `.zip` indirmede bağlantı kesilmesi kaynaklı yakalanmamış `IOException` giderildi.\n- **EN:** Caught disconnect stream errors safely in Android `.zip` export.\n- **TR:** Android durum sayfasına `escapeHtml` ve geçersiz `Range` isteklerine `416` yanıtı eklendi.\n- **EN:** Added HTML escaping and `416` bounds handling for invalid `Range` headers in Android server.\n- **TR:** Web arayüzünde güncelleme bandı güvenli DOM düğümleriyle oluşturuldu; aktif ayar alanlarının otomatik yenilemeyle ezilmesi engellendi.\n- **EN:** Hardened Web UI update banner against HTML injection and prevented polling from overwriting focused inputs.\n- **TR:** iOS SwiftUI istemcisinde `&`, `+`, `#` karakterli dosya adları için RFC 3986 sorgu kodlaması uygulandı.\n- **EN:** Applied strict RFC 3986 query value encoding in iOS SwiftUI client.\n\n### İyileştirmeler / Improvements\n- **TR:** `169.254.x.x` (APIPA) adresleri filtrelendi; güncelleme kontrolü `edizdar/AgPaylas` deposuna bağlandı.\n- **EN:** Filtered APIPA addresses from LAN URL listings and wired update checks to `edizdar/AgPaylas`.\n\n---\nGeliştirici / Developer: [Erol Dizdar](https://www.eroldizdar.tr) · MIT License",
+      "htmlUrl": "https://github.com/edizdar/AgPaylas/releases/tag/v1.0.2",
+      "defaultBranch": "main",
+      "apkAssets": [
+        {
+          "name": "AgPaylas-v1.0.2.apk",
+          "url": "https://github.com/edizdar/AgPaylas/releases/download/v1.0.2/AgPaylas-v1.0.2.apk",
+          "size": 6011010
+        }
+      ],
+      "primaryApk": {
+        "name": "AgPaylas-v1.0.2.apk",
+        "url": "https://github.com/edizdar/AgPaylas/releases/download/v1.0.2/AgPaylas-v1.0.2.apk",
+        "size": 6011010
+      }
+    },
+    {
+      "repoName": "D-Soy-Agaci",
+      "displayName": "D Soy Agaci",
+      "description": "D Soy Ağacı — Çevrimdışı, çok platformlu interaktif aile soy ağacı, yelpaze şeması, akrabalık hesaplayıcı ve GEDCOM 5.5.1 portalı (Windows, Linux, Android, Web)",
+      "versionTag": "v1.0.2",
+      "publishedAt": "2026-12-28T17:50:21Z",
+      "releaseNotes": "# D Soy Ağacı v1.0.2 (İlk Sürüm / Initial Release)\n\n| Platform | Sürüm / Version | Dosya / Asset |\n| :--- | :--- | :--- |\n| **Windows** | `v1.0.2` | `D-Soy-Agaci-Windows.exe` |\n| **Linux** | `v1.0.2` | `D-Soy-Agaci-Linux.tar.gz` |\n| **Android** | `v1.0.2` | `D-Soy-Agaci-Android.apk` |\n| **Web (Tek HTML / PWA)** | `v1.0.2` | `D-Soy-Agaci-Web.html` |\n\n---\n\n## Yeni Özellikler / New Features\n- **TR:** Tek dosyalık çevrimdışı Web sürümü (`D-Soy-Agaci-Web.html`), Windows (`.exe`), Linux (`.tar.gz`) ve Android (`.apk`) paketleri.\n- **TR:** 5 görünüm modu: Tüm Sülale, Genişletilmiş, Çekirdek Soy, Yatay Şecere ve Yelpaze Şeması (Fan Chart).\n- **TR:** Kişi ekleme/düzenleme/silme, fotoğraf, telefon ve adres desteği; `data/` dizininde otomatik 10 yedekli yerel kayıt.\n- **TR:** Akrabalık hesaplayıcı, GEDCOM 5.5.1 (UTF-8) içe/dışa aktarım, zaman çizelgesi, takvim ve veri denetçisi.\n- **TR:** 9 kişilik örnek başlangıç ailesi (4 kuşak), açılır/kapanır sol menü, koyu tema ve `TR`/`EN` çift dil desteği.\n- **TR:** Sağ üst `⋮` destek menüsünde detaylı 6 bölümlü Yardım & Kullanım Rehberi, Diğer Uygulamalarım (`edizdar` mağazası) ve Güncelleme Kontrolü.\n- **EN:** Offline-first Web (single HTML), Windows (`.exe`), Linux (`.tar.gz`), and Android (`.apk`) builds.\n- **EN:** 5 visualization modes: Full Clan, Extended, Core Lineage, Pedigree Chart, and interactive Fan Chart.\n- **EN:** Full person CRUD with photo upload, phone, and address fields; local `data/` storage with 10 rotating backups.\n- **EN:** Relationship calculator, GEDCOM 5.5.1 (UTF-8) import/export, timeline, calendar, and data auditor.\n- **EN:** 9-person sample family (4 generations), collapsible left drawer, dark mode, and bilingual `TR`/`EN` UI.\n- **EN:** Top-right `⋮` support menu with 6-section Help & User Guide, developer app store (`edizdar`), and update checker.\n\n## İyileştirmeler / Improvements\n- **TR:** `D Soy Ağacı` markalama, `100dvh` dikey taşmasız tam ekran yerleşim ve görev çubuğu duyarlı pencere boyutlandırma.\n- **TR:** Geliştirici mağazasında 12 gerçek `edizdar` uygulaması (çevrimiçi ve çevrimdışı uyumlu).\n- **EN:** `D Soy Ağacı` branding, zero-overflow `100dvh` flex desktop layout, and taskbar-aware window sizing.\n- **EN:** 12 curated `edizdar` apps in the store modal with offline fallback.\n\n## Hata Düzeltmeleri / Bug Fixes\n- **TR:** Masaüstü sürümlerde `data/data.js` yerel veri enjeksiyonu düzeltildi.\n- **TR:** Mağaza ve güncelleme kontrolü GitHub kullanıcı adı `edizdar` olarak düzeltildi.\n- **TR:** Türkçe büyük harf dönüşümü (`tr-TR`) ve boş istatistik korumaları eklendi.\n- **EN:** Fixed local `data/data.js` injection in desktop shells.\n- **EN:** Corrected GitHub username to `edizdar` in store and update checker.\n- **EN:** Fixed Turkish locale uppercasing and empty `STATS_DATA` guards.\n\n---\n\n**Geliştirici / Developer:** Erol Dizdar ([eroldizdar.tr](https://www.eroldizdar.tr)) • **Lisans / License:** MIT  \n**Wiki:** [Kullanım Rehberi / User Guide](https://github.com/edizdar/D-Soy-Agaci/wiki)",
+      "htmlUrl": "https://github.com/edizdar/D-Soy-Agaci/releases/tag/v1.0.2",
+      "defaultBranch": "main",
+      "apkAssets": [
+        {
+          "name": "D-Soy-Agaci-Android.apk",
+          "url": "https://github.com/edizdar/D-Soy-Agaci/releases/download/v1.0.2/D-Soy-Agaci-Android.apk",
+          "size": 3845187
+        }
+      ],
+      "primaryApk": {
+        "name": "D-Soy-Agaci-Android.apk",
+        "url": "https://github.com/edizdar/D-Soy-Agaci/releases/download/v1.0.2/D-Soy-Agaci-Android.apk",
+        "size": 3845187
+      }
+    },
+    {
+      "repoName": "MediaViewer",
+      "displayName": "MediaViewer",
+      "description": "Windows ve Android için hızlı, sade, açık kaynak Fotoğraf ve Video Görüntüleyici / Fast, lightweight, cross-platform Photo & Video Viewer for Windows & Android",
+      "versionTag": "android-v1.6.3",
+      "publishedAt": "2026-12-28T15:12:27Z",
+      "releaseNotes": "## 🇹🇷 Türkçe\n- Android galeri ekranında parmakla sağa ve sola kaydırarak sekme menüleri (**Tümü**, **Fotoğraflar**, **Videolar**, **Sesler**, **IPTV**) arasında geçiş desteği eklendi (HorizontalPager).\n- Kaydırma hareketi ile üst sekme çubuğu (FilterTabBar) çift yönlü senkronize edildi (settledPage ile gereksiz ara yükleme önlendi; aktif sekme otomatik görünür alana kaydırılır).\n- Çoklu seçim modunda yanlışlıkla sekme değişmesini önlemek için yatay kaydırma devre dışı bırakılıyor.\n- **Not:** Yalnızca Android sürümü \u000b1.6.3 (\u000bersionCode 29) olarak güncellendi. Windows/Linux masaüstü uygulaması \u000b1.6.2 olarak bırakıldı.\n\n## 🇬🇧 English\n- Added left/right finger swipe navigation between Android gallery tabs (**All**, **Photos**, **Videos**, **Audio**, **IPTV**) using HorizontalPager.\n- Synchronized pager swiping and the top FilterTabBar two-way (using settledPage to avoid redundant intermediate reloads; active tab auto-scrolls into view).\n- Disabled horizontal swipe while multi-selection mode is active to prevent accidental tab switches.\n- **Note:** Only the Android app was bumped to \u000b1.6.3 (\u000bersionCode 29). Desktop (Windows/Linux) remains at \u000b1.6.2.",
+      "htmlUrl": "https://github.com/edizdar/MediaViewer/releases/tag/android-v1.6.3",
+      "defaultBranch": "main",
+      "apkAssets": [
+        {
+          "name": "MediaViewer_v1.6.3.apk",
+          "url": "https://github.com/edizdar/MediaViewer/releases/download/android-v1.6.3/MediaViewer_v1.6.3.apk",
+          "size": 25748488
+        },
+        {
+          "name": "MediaViewer.apk",
+          "url": "https://github.com/edizdar/MediaViewer/releases/download/android-v1.6.3/MediaViewer.apk",
+          "size": 25748488
+        }
+      ],
+      "primaryApk": {
+        "name": "MediaViewer_v1.6.3.apk",
+        "url": "https://github.com/edizdar/MediaViewer/releases/download/android-v1.6.3/MediaViewer_v1.6.3.apk",
+        "size": 25748488
+      }
+    },
     {
       "repoName": "Dizdar-Launcher",
       "displayName": "Dizdar Launcher",
@@ -97,28 +168,6 @@
       }
     },
     {
-      "repoName": "MediaViewer",
-      "displayName": "MediaViewer",
-      "description": "Windows ve Android için hızlı, sade, açık kaynak Fotoğraf ve Video Görüntüleyici / Fast, lightweight, cross-platform Photo & Video Viewer for Windows & Android",
-      "versionTag": "v1.6.2",
-      "publishedAt": "2026-12-26T22:14:06Z",
-      "releaseNotes": "### Türkçe (TR)\n- **Android Dahili Dosya Gezgini & Alternatif Dosya Yöneticisi Seçici (FileBrowserDialog):**\n  - Sağ üstteki **Dosya Aç** simgesi artık harici uygulamaya ihtiyaç duymadan doğrudan uygulama içinde dahili/SD/USB depolamayı açar (**Medya / Tümü** filtresi, üst klasöre çıkış, doğrudan dosya/M3U açma).\n  - **Diğer Uygulama** butonu ile **Dizdar Dosya Yöneticisi** dahil ACTION_OPEN_DOCUMENT / ACTION_GET_CONTENT destekleyen yüklü tüm dosya yöneticilerini seçebilirsiniz (<queries> ve ActivityNotFoundException koruması eklendi).\n- **Boş Siyah Galeri Görselleri Düzeltildi:**\n  - MediaRepository: Tüm MediaStore sorgularına SIZE > 0, IS_PENDING = 0 (API 29+), IS_TRASHED = 0 (API 30+), .trashed/.thumbnails/.cache/Android/data filtresi, silinmiş/boş dosya kontrolü ve MediaStore.Files için AssetFileDescriptor okunabilirlik doğrulaması eklendi.\n  - GalleryScreen: Coil önizlemelerine size(360) boyutlandırma ve animasyonlarda crossfade kapatma eklendi; okunamayan/bozuk görsellerde boş siyah kutu yerine BrokenImage ikonu, uzantı rozeti ve dosya adı gösteriliyor.\n- **Doğrulama:** Android \testDebugUnitTest assembleDebug (**0 hata, 0 Kotlin uyarısı**), 189/189 TR/EN strings.xml eşitliği.\n\n### English (EN)\n- **Android In-App File Browser & External File Manager Chooser (FileBrowserDialog):**\n  - The top-right **Open File** button now opens a built-in browser for internal/SD/USB storage without requiring an external app (**Media / All** filter, parent navigation, direct file/M3U opening).\n  - **Other App** lists all installed file managers supporting ACTION_OPEN_DOCUMENT / ACTION_GET_CONTENT (with Android 11+ <queries> visibility and ActivityNotFoundException safety).\n- **Fixed Blank Black Gallery Thumbnails:**\n  - MediaRepository: Added SIZE > 0, IS_PENDING = 0 (API 29+), IS_TRASHED = 0 (API 30+), .trashed/.thumbnails/.cache/Android/data exclusion, stale-file checks, and AssetFileDescriptor readability validation for MediaStore.Files rows.\n  - GalleryScreen: Added Coil size(360) thumbnails, disabled crossfade for animated formats, and replaced blank black failure tiles with a BrokenImage icon, extension badge, and filename.\n- **Verification:** Android \testDebugUnitTest assembleDebug (**0 errors, 0 Kotlin warnings**), 189/189 TR/EN strings.xml parity.",
-      "htmlUrl": "https://github.com/edizdar/MediaViewer/releases/tag/v1.6.2",
-      "defaultBranch": "main",
-      "apkAssets": [
-        {
-          "name": "MediaViewer.apk",
-          "url": "https://github.com/edizdar/MediaViewer/releases/download/v1.6.2/MediaViewer.apk",
-          "size": 25732104
-        }
-      ],
-      "primaryApk": {
-        "name": "MediaViewer.apk",
-        "url": "https://github.com/edizdar/MediaViewer/releases/download/v1.6.2/MediaViewer.apk",
-        "size": 25732104
-      }
-    },
-    {
       "repoName": "sahte-hesap-avcisi",
       "displayName": "sahte hesap avcisi",
       "description": "Sosyal medyada taklit/sahte hesap tespit aracı (Windows, Linux, Android) | Cross-platform impersonation & typosquatting account hunter",
@@ -195,20 +244,20 @@
       "defaultBranch": "main",
       "apkAssets": [
         {
-          "name": "KeepNotes-v2.0.apk",
-          "url": "https://github.com/edizdar/KeepNotes/releases/download/2.2/KeepNotes-v2.0.apk",
-          "size": 10055325
-        },
-        {
           "name": "KeepNotes-v2.2.apk",
           "url": "https://github.com/edizdar/KeepNotes/releases/download/2.2/KeepNotes-v2.2.apk",
           "size": 8786318
+        },
+        {
+          "name": "KeepNotes-v2.0.apk",
+          "url": "https://github.com/edizdar/KeepNotes/releases/download/2.2/KeepNotes-v2.0.apk",
+          "size": 10055325
         }
       ],
       "primaryApk": {
-        "name": "KeepNotes-v2.0.apk",
-        "url": "https://github.com/edizdar/KeepNotes/releases/download/2.2/KeepNotes-v2.0.apk",
-        "size": 10055325
+        "name": "KeepNotes-v2.2.apk",
+        "url": "https://github.com/edizdar/KeepNotes/releases/download/2.2/KeepNotes-v2.2.apk",
+        "size": 8786318
       }
     },
     {
@@ -222,9 +271,9 @@
       "defaultBranch": "main",
       "apkAssets": [
         {
-          "name": "sismoradar.apk",
-          "url": "https://github.com/edizdar/sismo-radar/releases/download/android/sismoradar.apk",
-          "size": 4079885
+          "name": "sismoradar_V2.0.apk",
+          "url": "https://github.com/edizdar/sismo-radar/releases/download/android/sismoradar_V2.0.apk",
+          "size": 4734882
         },
         {
           "name": "sismoradar_V1.5.apk",
@@ -232,15 +281,15 @@
           "size": 4610827
         },
         {
-          "name": "sismoradar_V2.0.apk",
-          "url": "https://github.com/edizdar/sismo-radar/releases/download/android/sismoradar_V2.0.apk",
-          "size": 4734882
+          "name": "sismoradar.apk",
+          "url": "https://github.com/edizdar/sismo-radar/releases/download/android/sismoradar.apk",
+          "size": 4079885
         }
       ],
       "primaryApk": {
-        "name": "sismoradar.apk",
-        "url": "https://github.com/edizdar/sismo-radar/releases/download/android/sismoradar.apk",
-        "size": 4079885
+        "name": "sismoradar_V2.0.apk",
+        "url": "https://github.com/edizdar/sismo-radar/releases/download/android/sismoradar_V2.0.apk",
+        "size": 4734882
       }
     }
   ]
