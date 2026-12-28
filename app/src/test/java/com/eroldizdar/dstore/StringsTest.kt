@@ -54,7 +54,9 @@ class StringsTest {
         strings.openLinkFailed,
         strings.apkVersionLabel,
         strings.releasedOnLabel,
-        strings.dismiss
+        strings.dismiss,
+        strings.rateLimitCatalogFallback,
+        strings.searchDone
     )
 
     @Test

@@ -3,6 +3,7 @@ package com.eroldizdar.dstore
 import com.eroldizdar.dstore.data.ApkAsset
 import com.eroldizdar.dstore.data.GitHubStoreClient
 import com.eroldizdar.dstore.data.RepoCandidate
+import com.eroldizdar.dstore.data.StoreApp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -142,5 +143,187 @@ class GitHubStoreClientTest {
         assertNotNull(update)
         assertTrue(update!!.isUpdateAvailable)
         assertEquals("1.2.0", update.versionName)
+    }
+
+    @Test
+    fun selectPrimaryApk_prefersHighestVersionAndNonDebug() {
+        val keepNotesAssets = listOf(
+            ApkAsset("KeepNotes-v2.0.apk", "https://example.com/KeepNotes-v2.0.apk", 10055325),
+            ApkAsset("KeepNotes-v2.2.apk", "https://example.com/KeepNotes-v2.2.apk", 8786318)
+        )
+        assertEquals("KeepNotes-v2.2.apk", GitHubStoreClient.selectPrimaryApk(keepNotesAssets)?.name)
+
+        val sismoAssets = listOf(
+            ApkAsset("sismoradar.apk", "https://example.com/sismoradar.apk", 4079885),
+            ApkAsset("sismoradar_V1.5.apk", "https://example.com/sismoradar_V1.5.apk", 4610827),
+            ApkAsset("sismoradar_V2.0.apk", "https://example.com/sismoradar_V2.0.apk", 4734882)
+        )
+        assertEquals("sismoradar_V2.0.apk", GitHubStoreClient.selectPrimaryApk(sismoAssets)?.name)
+
+        val mediaViewerAssets = listOf(
+            ApkAsset("MediaViewer.apk", "https://example.com/MediaViewer.apk", 25000000),
+            ApkAsset("MediaViewer_v1.6.3.apk", "https://example.com/MediaViewer_v1.6.3.apk", 25000000),
+            ApkAsset("MediaViewer_v9.9.9-debug.apk", "https://example.com/debug.apk", 30000000)
+        )
+        assertEquals("MediaViewer_v1.6.3.apk", GitHubStoreClient.selectPrimaryApk(mediaViewerAssets)?.name)
+    }
+
+    @Test
+    fun parseReleaseEventsJson_extractsLatestApkAndSkipsDraftOrNonApk() {
+        val eventsJson = """
+            [
+              {
+                "type": "PushEvent",
+                "repo": {"name": "edizdar/IgnoreMe"},
+                "payload": {}
+              },
+              {
+                "type": "ReleaseEvent",
+                "repo": {"name": "edizdar/OtherDesktop"},
+                "payload": {
+                  "release": {
+                    "draft": false,
+                    "tag_name": "v1.0.0",
+                    "published_at": "2026-12-28T18:00:00Z",
+                    "assets": [
+                      {"name": "app.exe", "browser_download_url": "https://github.com/edizdar/OtherDesktop/releases/download/v1.0.0/app.exe", "size": 500}
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "ReleaseEvent",
+                "repo": {"name": "edizdar/DraftApp"},
+                "payload": {
+                  "release": {
+                    "draft": true,
+                    "tag_name": "v1.0.0",
+                    "published_at": "2026-12-28T19:00:00Z",
+                    "assets": [
+                      {"name": "DraftApp.apk", "browser_download_url": "https://github.com/edizdar/DraftApp/releases/download/v1.0.0/DraftApp.apk", "size": 500}
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "ReleaseEvent",
+                "repo": {"name": "edizdar/NewApp"},
+                "payload": {
+                  "release": {
+                    "draft": false,
+                    "tag_name": "v1.0.1",
+                    "published_at": "2026-12-28T17:00:00Z",
+                    "body": "Initial",
+                    "html_url": "https://github.com/edizdar/NewApp/releases/tag/v1.0.1",
+                    "assets": [
+                      {"name": "NewApp-v1.0.1.apk", "browser_download_url": "https://github.com/edizdar/NewApp/releases/download/v1.0.1/NewApp-v1.0.1.apk", "size": 1000}
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "ReleaseEvent",
+                "repo": {"name": "edizdar/NewApp"},
+                "payload": {
+                  "release": {
+                    "draft": false,
+                    "tag_name": "v1.0.2",
+                    "published_at": "2026-12-28T18:30:00Z",
+                    "body": "Latest",
+                    "html_url": "https://github.com/edizdar/NewApp/releases/tag/v1.0.2",
+                    "assets": [
+                      {"name": "NewApp-v1.0.2.apk", "browser_download_url": "https://github.com/edizdar/NewApp/releases/download/v1.0.2/NewApp-v1.0.2.apk", "size": 2000}
+                    ]
+                  }
+                }
+              }
+            ]
+        """.trimIndent()
+
+        val parsed = GitHubStoreClient.parseReleaseEventsJson(eventsJson, "edizdar")
+        assertEquals(1, parsed.size)
+        assertEquals("NewApp", parsed[0].repoName)
+        assertEquals("v1.0.2", parsed[0].versionTag)
+        assertEquals("NewApp-v1.0.2.apk", parsed[0].primaryApk.name)
+    }
+
+    @Test
+    fun mergeCatalogWithEvents_addsNewUpgradesNewerAndIgnoresOlder() {
+        val oldApk = ApkAsset("App-v1.0.0.apk", "https://example.com/1.apk", 100)
+        val newApk = ApkAsset("App-v2.0.0.apk", "https://example.com/2.apk", 200)
+        val catalogApps = listOf(
+            StoreApp(
+                repoName = "ExistingNewer",
+                displayName = "ExistingNewer",
+                description = "Catalog desc",
+                versionTag = "v2.0.0",
+                publishedAt = "2026-12-28T18:00:00Z",
+                releaseNotes = "",
+                htmlUrl = "https://github.com/edizdar/ExistingNewer",
+                apkAssets = listOf(newApk),
+                primaryApk = newApk,
+                defaultBranch = "master"
+            ),
+            StoreApp(
+                repoName = "ExistingOlder",
+                displayName = "ExistingOlder",
+                description = "Keep this desc",
+                versionTag = "v1.0.0",
+                publishedAt = "2026-12-27T12:00:00Z",
+                releaseNotes = "",
+                htmlUrl = "https://github.com/edizdar/ExistingOlder",
+                apkAssets = listOf(oldApk),
+                primaryApk = oldApk,
+                defaultBranch = "develop"
+            )
+        )
+        val eventApps = listOf(
+            StoreApp(
+                repoName = "ExistingNewer",
+                displayName = "ExistingNewer",
+                description = "",
+                versionTag = "v1.0.0",
+                publishedAt = "2026-12-27T01:00:00Z",
+                releaseNotes = "",
+                htmlUrl = "https://github.com/edizdar/ExistingNewer",
+                apkAssets = listOf(oldApk),
+                primaryApk = oldApk,
+                defaultBranch = "main"
+            ),
+            StoreApp(
+                repoName = "ExistingOlder",
+                displayName = "ExistingOlder",
+                description = "",
+                versionTag = "v2.0.0",
+                publishedAt = "2026-12-28T19:00:00Z",
+                releaseNotes = "Updated",
+                htmlUrl = "https://github.com/edizdar/ExistingOlder",
+                apkAssets = listOf(newApk),
+                primaryApk = newApk,
+                defaultBranch = "main"
+            ),
+            StoreApp(
+                repoName = "BrandNew",
+                displayName = "BrandNew",
+                description = "Fresh",
+                versionTag = "v1.0.0",
+                publishedAt = "2026-12-28T20:00:00Z",
+                releaseNotes = "",
+                htmlUrl = "https://github.com/edizdar/BrandNew",
+                apkAssets = listOf(oldApk),
+                primaryApk = oldApk,
+                defaultBranch = "main"
+            )
+        )
+
+        val merged = GitHubStoreClient.mergeCatalogWithEvents(catalogApps, eventApps)
+        assertEquals(3, merged.size)
+        assertEquals("BrandNew", merged[0].repoName)
+        assertEquals("ExistingOlder", merged[1].repoName)
+        assertEquals("v2.0.0", merged[1].versionTag)
+        assertEquals("Keep this desc", merged[1].description)
+        assertEquals("develop", merged[1].defaultBranch)
+        assertEquals("ExistingNewer", merged[2].repoName)
+        assertEquals("v2.0.0", merged[2].versionTag)
     }
 }

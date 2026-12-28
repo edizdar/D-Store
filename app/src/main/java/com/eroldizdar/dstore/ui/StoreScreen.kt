@@ -3,6 +3,7 @@ package com.eroldizdar.dstore.ui
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -29,6 +30,8 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
@@ -40,6 +43,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -49,15 +53,24 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -197,69 +210,16 @@ fun StoreScreen(
                     onOpenAbout = onOpenAbout
                 )
 
-                // Modern search bar + stats pill row
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    OutlinedTextField(
-                        value = state.searchQuery,
-                        onValueChange = onSearchQueryChange,
-                        placeholder = {
-                            Text(
-                                text = strings.searchPlaceholder,
-                                color = TextMuted,
-                                style = MaterialTheme.typography.bodyMedium
-                            )
-                        },
-                        trailingIcon = if (state.searchQuery.isNotEmpty()) {
-                            {
-                                TextButton(onClick = { onSearchQueryChange("") }) {
-                                    Text("✕", color = TextMuted, fontSize = 13.sp)
-                                }
-                            }
-                        } else null,
-                        singleLine = true,
-                        shape = RoundedCornerShape(14.dp),
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedTextColor = TextPrimary,
-                            unfocusedTextColor = TextPrimary,
-                            focusedBorderColor = AccentCyan,
-                            unfocusedBorderColor = OutlineSubtle,
-                            focusedContainerColor = Color(0xCC181130),
-                            unfocusedContainerColor = Color(0xAA151029),
-                            cursorColor = AccentCyan
-                        ),
-                        modifier = Modifier.weight(1f)
-                    )
-
-                    if (!isCompact) {
-                        Surface(
-                            shape = RoundedCornerShape(14.dp),
-                            color = Color(0xAA181130),
-                            border = BorderStroke(1.dp, OutlineSubtle)
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(8.dp)
-                                        .clip(CircleShape)
-                                        .background(if (state.isShowingCache) AccentAmber else AccentGreen)
-                                )
-                                Text(
-                                    text = "${state.filteredApps.size} ${strings.appCountSuffix}",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = TextPrimary
-                                )
-                            }
-                        }
-                    }
-                }
+                // Two-state search bar: browse mode never pops the soft keyboard on launch/D-pad focus
+                SearchBarControl(
+                    query = state.searchQuery,
+                    placeholder = strings.searchPlaceholder,
+                    doneLabel = strings.searchDone,
+                    isCompact = isCompact,
+                    isShowingCache = state.isShowingCache,
+                    appCountText = "${state.filteredApps.size} ${strings.appCountSuffix}",
+                    onQueryChange = onSearchQueryChange
+                )
 
                 if (hasUpdate) {
                     UpdateAvailableBanner(
@@ -372,7 +332,8 @@ fun StoreScreen(
                             contentPadding = PaddingValues(top = 4.dp, bottom = 12.dp)
                         ) {
                             items(state.filteredApps, key = { it.repoName }) { app ->
-                                val isDownloadingThis = state.activeDownload?.key == app.repoName
+                                val isDownloadingThis = state.activeDownload?.key == app.repoName ||
+                                    (app.repoName.equals("D-Store", ignoreCase = true) && state.activeDownload?.key == "__self_update__")
                                 StoreAppCard(
                                     app = app,
                                     strings = strings,
@@ -414,6 +375,10 @@ fun StoreScreen(
             strings = strings,
             isEnglish = state.isEnglish,
             onDismiss = onDismissDetail,
+            onPrimaryInstall = {
+                onDismissDetail()
+                onAppPrimaryAction(detailApp)
+            },
             onOpenGitHub = { openExternalUrl(detailApp.htmlUrl) },
             onInstallAsset = { asset ->
                 onDismissDetail()
@@ -653,6 +618,167 @@ private fun LanguageSegmentedToggle(
 }
 
 @Composable
+private fun SearchBarControl(
+    query: String,
+    placeholder: String,
+    doneLabel: String,
+    isCompact: Boolean,
+    isShowingCache: Boolean,
+    appCountText: String,
+    onQueryChange: (String) -> Unit
+) {
+    var isSearchEditing by remember { mutableStateOf(false) }
+    var isSearchFocused by remember { mutableStateOf(false) }
+    val focusRequester = remember { FocusRequester() }
+    val keyboardController = LocalSoftwareKeyboardController.current
+
+    fun exitEditMode() {
+        keyboardController?.hide()
+        isSearchEditing = false
+    }
+
+    BackHandler(enabled = isSearchEditing) {
+        exitEditMode()
+    }
+
+    LaunchedEffect(isSearchEditing) {
+        if (isSearchEditing) {
+            focusRequester.requestFocus()
+            keyboardController?.show()
+        }
+    }
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (!isSearchEditing) {
+            Surface(
+                onClick = { isSearchEditing = true },
+                shape = RoundedCornerShape(14.dp),
+                color = if (isSearchFocused) CardFocused else Color(0xAA151029),
+                border = BorderStroke(
+                    width = if (isSearchFocused) 2.dp else 1.dp,
+                    color = if (isSearchFocused) AccentCyan else OutlineSubtle
+                ),
+                modifier = Modifier
+                    .weight(1f)
+                    .onFocusChanged { isSearchFocused = it.isFocused }
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text(
+                        text = "\uD83D\uDD0D",
+                        fontSize = 14.sp
+                    )
+                    Text(
+                        text = query.ifBlank { placeholder },
+                        color = if (query.isBlank()) TextMuted else TextPrimary,
+                        style = MaterialTheme.typography.bodyMedium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+
+            if (query.isNotEmpty()) {
+                FocusablePillButton(
+                    text = "✕",
+                    highlight = false,
+                    onClick = { onQueryChange("") }
+                )
+            }
+        } else {
+            OutlinedTextField(
+                value = query,
+                onValueChange = onQueryChange,
+                placeholder = {
+                    Text(
+                        text = placeholder,
+                        color = TextMuted,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                },
+                trailingIcon = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (query.isNotEmpty()) {
+                            TextButton(onClick = { onQueryChange("") }) {
+                                Text("✕", color = TextMuted, fontSize = 13.sp)
+                            }
+                        }
+                        TextButton(onClick = { exitEditMode() }) {
+                            Text(
+                                text = "✓ $doneLabel",
+                                color = AccentCyan,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(onSearch = { exitEditMode() }),
+                shape = RoundedCornerShape(14.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = TextPrimary,
+                    unfocusedTextColor = TextPrimary,
+                    focusedBorderColor = AccentCyan,
+                    unfocusedBorderColor = OutlineSubtle,
+                    focusedContainerColor = Color(0xCC181130),
+                    unfocusedContainerColor = Color(0xAA151029),
+                    cursorColor = AccentCyan
+                ),
+                modifier = Modifier
+                    .weight(1f)
+                    .focusRequester(focusRequester)
+                    .onPreviewKeyEvent { keyEvent ->
+                        if (keyEvent.type == KeyEventType.KeyDown && keyEvent.key == Key.DirectionDown) {
+                            exitEditMode()
+                            true
+                        } else {
+                            false
+                        }
+                    }
+            )
+        }
+
+        if (!isCompact) {
+            Surface(
+                shape = RoundedCornerShape(14.dp),
+                color = Color(0xAA181130),
+                border = BorderStroke(1.dp, OutlineSubtle)
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(8.dp)
+                            .clip(CircleShape)
+                            .background(if (isShowingCache) AccentAmber else AccentGreen)
+                    )
+                    Text(
+                        text = appCountText,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = TextPrimary
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun StoreAppCard(
     app: StoreApp,
     strings: StoreStrings,
@@ -671,7 +797,6 @@ private fun StoreAppCard(
     val dateLabel = GitHubStoreClient.formatIsoDate(app.publishedAt)
 
     Surface(
-        onClick = onDetailClick,
         shape = RoundedCornerShape(18.dp),
         color = if (isFocused) CardFocused else Color(0xD9181130),
         border = BorderStroke(
@@ -682,7 +807,7 @@ private fun StoreAppCard(
         modifier = Modifier
             .fillMaxWidth()
             .scale(scale)
-            .onFocusChanged { isFocused = it.isFocused }
+            .onFocusChanged { isFocused = it.hasFocus }
     ) {
         Column(
             modifier = Modifier
@@ -1011,10 +1136,16 @@ private fun AppDetailDialog(
     strings: StoreStrings,
     isEnglish: Boolean,
     onDismiss: () -> Unit,
+    onPrimaryInstall: () -> Unit,
     onOpenGitHub: () -> Unit,
     onInstallAsset: (ApkAsset) -> Unit
 ) {
     val dateLabel = GitHubStoreClient.formatIsoDate(app.publishedAt)
+    val primaryLabel = if (app.apkAssets.size > 1) {
+        "⬇  ${strings.chooseApk} (${app.apkAssets.size})"
+    } else {
+        "⬇  ${strings.downloadAndInstall}"
+    }
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = CardDark,
@@ -1051,36 +1182,23 @@ private fun AppDetailDialog(
                     color = TextPrimary
                 )
                 Text(
-                    text = strings.releaseNotesTitle,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = AccentCyan
-                )
-                Surface(
-                    shape = RoundedCornerShape(10.dp),
-                    color = SurfaceDark,
-                    border = BorderStroke(1.dp, OutlineSubtle),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(
-                        text = GitHubStoreClient.localizeReleaseNotes(app.releaseNotes, isEnglish)
-                            .ifBlank { strings.noReleaseNotes },
-                        style = MaterialTheme.typography.bodySmall,
-                        color = TextMuted,
-                        modifier = Modifier.padding(12.dp)
-                    )
-                }
-                Text(
                     text = strings.apkFilesTitle,
                     style = MaterialTheme.typography.labelMedium,
                     color = AccentCyan
                 )
                 app.apkAssets.forEach { asset ->
+                    var assetFocused by remember { mutableStateOf(false) }
                     Surface(
                         onClick = { onInstallAsset(asset) },
                         shape = RoundedCornerShape(10.dp),
-                        color = SurfaceElevated,
-                        border = BorderStroke(1.dp, OutlineSubtle),
-                        modifier = Modifier.fillMaxWidth()
+                        color = if (assetFocused) CardFocused else SurfaceElevated,
+                        border = BorderStroke(
+                            width = if (assetFocused) 2.dp else 1.dp,
+                            color = if (assetFocused) AccentCyan else OutlineSubtle
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .onFocusChanged { assetFocused = it.isFocused }
                     ) {
                         Row(
                             modifier = Modifier
@@ -1103,6 +1221,7 @@ private fun AppDetailDialog(
                                     color = TextMuted
                                 )
                             }
+                            Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = "⬇ ${strings.downloadAndInstall}",
                                 style = MaterialTheme.typography.labelSmall,
@@ -1112,12 +1231,39 @@ private fun AppDetailDialog(
                         }
                     }
                 }
+                Text(
+                    text = strings.releaseNotesTitle,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = AccentCyan
+                )
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = SurfaceDark,
+                    border = BorderStroke(1.dp, OutlineSubtle),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = GitHubStoreClient.localizeReleaseNotes(app.releaseNotes, isEnglish)
+                            .ifBlank { strings.noReleaseNotes },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = TextMuted,
+                        modifier = Modifier.padding(12.dp)
+                    )
+                }
+                FocusablePillButton(
+                    text = strings.openOnGitHub,
+                    highlight = false,
+                    onClick = onOpenGitHub,
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         },
         confirmButton = {
-            TextButton(onClick = onOpenGitHub) {
-                Text(strings.openOnGitHub, color = AccentCyan, fontWeight = FontWeight.Bold)
-            }
+            FocusablePillButton(
+                text = primaryLabel,
+                highlight = true,
+                onClick = onPrimaryInstall
+            )
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {

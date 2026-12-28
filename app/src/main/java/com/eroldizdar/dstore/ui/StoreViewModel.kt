@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.eroldizdar.dstore.data.ApkAsset
 import com.eroldizdar.dstore.data.ApkInstaller
+import com.eroldizdar.dstore.data.AppIconLoader
 import com.eroldizdar.dstore.data.AppUpdateInfo
 import com.eroldizdar.dstore.data.DownloadProgress
 import com.eroldizdar.dstore.data.GitHubStoreClient
@@ -59,6 +60,11 @@ class StoreViewModel(application: Application) : AndroidViewModel(application) {
     private var refreshJob: Job? = null
     private var downloadJob: Job? = null
     private var pendingInstallFile: File? = null
+    private var lastRefreshSuccessMs: Long = 0L
+
+    companion object {
+        private const val AUTO_REFRESH_INTERVAL_MS = 2 * 60 * 1000L
+    }
 
     init {
         val savedLang = StorePrefs.getLanguage(appContext)
@@ -76,7 +82,7 @@ class StoreViewModel(application: Application) : AndroidViewModel(application) {
             cacheSizeBytes = cacheSize
         )
 
-        refreshCatalog(preferLiveApi = false)
+        refreshCatalog(isManual = false)
     }
 
     fun toggleLanguage() {
@@ -104,21 +110,31 @@ class StoreViewModel(application: Application) : AndroidViewModel(application) {
         _uiState.update { it.copy(statusMessage = null) }
     }
 
-    fun refreshCatalog(preferLiveApi: Boolean = true) {
+    fun refreshCatalog(isManual: Boolean = false) {
         refreshJob?.cancel()
         val isEnglish = _uiState.value.isEnglish
+        val strings = AppStrings.forLanguage(isEnglish)
+        if (isManual) {
+            AppIconLoader.clearMissingCache()
+        }
         _uiState.update { it.copy(isLoading = true, errorMessage = null) }
 
         refreshJob = viewModelScope.launch {
+            val cachedEtag = StorePrefs.getEventsEtag(appContext)
+            val cachedOverlay = StorePrefs.loadEventsOverlay(appContext)
             val result = GitHubStoreClient.fetchStoreApps(
                 owner = GitHubStoreClient.DEFAULT_OWNER,
                 isEnglish = isEnglish,
-                preferLiveApi = preferLiveApi
+                cachedEtag = cachedEtag,
+                cachedEventOverlay = cachedOverlay
             )
             result.fold(
-                onSuccess = { apps ->
+                onSuccess = { fetchResult ->
+                    val apps = fetchResult.apps
                     val now = System.currentTimeMillis()
+                    lastRefreshSuccessMs = now
                     StorePrefs.saveCachedApps(appContext, apps, now)
+                    StorePrefs.saveEventsOverlay(appContext, fetchResult.eventsEtag, fetchResult.eventsOverlay)
                     val selfUpdate = GitHubStoreClient.buildUpdateInfoFromCatalog(apps, _uiState.value.appVersion)
                     _uiState.update {
                         it.copy(
@@ -127,7 +143,12 @@ class StoreViewModel(application: Application) : AndroidViewModel(application) {
                             errorMessage = null,
                             isShowingCache = false,
                             cacheTimestampMs = now,
-                            updateInfo = selfUpdate ?: it.updateInfo
+                            updateInfo = selfUpdate ?: it.updateInfo,
+                            statusMessage = if (isManual && fetchResult.rateLimitedFallback) {
+                                strings.rateLimitCatalogFallback
+                            } else {
+                                it.statusMessage
+                            }
                         )
                     }
                 },
@@ -253,14 +274,18 @@ class StoreViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun onAppResumed() {
-        val pending = pendingInstallFile ?: return
-        if (ApkInstaller.canRequestPackageInstalls(appContext)) {
+        val pending = pendingInstallFile
+        if (pending != null && ApkInstaller.canRequestPackageInstalls(appContext)) {
             _uiState.update { it.copy(showPermissionDialog = false) }
             if (pending.exists()) {
                 attemptInstall(pending)
             } else {
                 pendingInstallFile = null
             }
+        }
+        val elapsed = System.currentTimeMillis() - lastRefreshSuccessMs
+        if (!_uiState.value.isLoading && elapsed >= AUTO_REFRESH_INTERVAL_MS) {
+            refreshCatalog(isManual = false)
         }
     }
 

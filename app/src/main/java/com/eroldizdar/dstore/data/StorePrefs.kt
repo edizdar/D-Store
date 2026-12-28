@@ -9,6 +9,8 @@ object StorePrefs {
     private const val KEY_LANGUAGE = "language"
     private const val KEY_CACHED_APPS = "cached_apps_json"
     private const val KEY_CACHE_TIME = "cached_apps_time"
+    private const val KEY_EVENTS_ETAG = "github_events_etag"
+    private const val KEY_EVENTS_OVERLAY_JSON = "github_events_overlay_json"
 
     fun getLanguage(context: Context): String {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -26,41 +28,10 @@ object StorePrefs {
 
     fun saveCachedApps(context: Context, apps: List<StoreApp>, timestampMs: Long = System.currentTimeMillis()) {
         try {
-            val array = JSONArray()
-            for (app in apps) {
-                val assetsArray = JSONArray()
-                for (asset in app.apkAssets) {
-                    assetsArray.put(
-                        JSONObject().apply {
-                            put("name", asset.name)
-                            put("url", asset.downloadUrl)
-                            put("size", asset.sizeBytes)
-                        }
-                    )
-                }
-                val primaryObj = JSONObject().apply {
-                    put("name", app.primaryApk.name)
-                    put("url", app.primaryApk.downloadUrl)
-                    put("size", app.primaryApk.sizeBytes)
-                }
-                array.put(
-                    JSONObject().apply {
-                        put("repoName", app.repoName)
-                        put("displayName", app.displayName)
-                        put("description", app.description)
-                        put("versionTag", app.versionTag)
-                        put("publishedAt", app.publishedAt)
-                        put("releaseNotes", app.releaseNotes)
-                        put("htmlUrl", app.htmlUrl)
-                        put("apkAssets", assetsArray)
-                        put("primaryApk", primaryObj)
-                        put("defaultBranch", app.defaultBranch)
-                    }
-                )
-            }
+            val serialized = serializeApps(apps)
             context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
                 .edit()
-                .putString(KEY_CACHED_APPS, array.toString())
+                .putString(KEY_CACHED_APPS, serialized)
                 .putLong(KEY_CACHE_TIME, timestampMs)
                 .apply()
         } catch (_: Exception) {
@@ -72,6 +43,73 @@ object StorePrefs {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val raw = prefs.getString(KEY_CACHED_APPS, null) ?: return emptyList<StoreApp>() to 0L
         val timestamp = prefs.getLong(KEY_CACHE_TIME, 0L)
+        return deserializeApps(raw) to timestamp
+    }
+
+    fun getEventsEtag(context: Context): String? {
+        return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .getString(KEY_EVENTS_ETAG, null)
+            ?.takeIf { it.isNotBlank() }
+    }
+
+    fun saveEventsOverlay(context: Context, etag: String?, apps: List<StoreApp>) {
+        try {
+            val editor = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit()
+            if (etag.isNullOrBlank()) {
+                editor.remove(KEY_EVENTS_ETAG)
+            } else {
+                editor.putString(KEY_EVENTS_ETAG, etag)
+            }
+            editor.putString(KEY_EVENTS_OVERLAY_JSON, serializeApps(apps))
+            editor.apply()
+        } catch (_: Exception) {
+            // Ignore overlay serialization errors gracefully
+        }
+    }
+
+    fun loadEventsOverlay(context: Context): List<StoreApp> {
+        val raw = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .getString(KEY_EVENTS_OVERLAY_JSON, null) ?: return emptyList()
+        return deserializeApps(raw)
+    }
+
+    private fun serializeApps(apps: List<StoreApp>): String {
+        val array = JSONArray()
+        for (app in apps) {
+            val assetsArray = JSONArray()
+            for (asset in app.apkAssets) {
+                assetsArray.put(
+                    JSONObject().apply {
+                        put("name", asset.name)
+                        put("url", asset.downloadUrl)
+                        put("size", asset.sizeBytes)
+                    }
+                )
+            }
+            val primaryObj = JSONObject().apply {
+                put("name", app.primaryApk.name)
+                put("url", app.primaryApk.downloadUrl)
+                put("size", app.primaryApk.sizeBytes)
+            }
+            array.put(
+                JSONObject().apply {
+                    put("repoName", app.repoName)
+                    put("displayName", app.displayName)
+                    put("description", app.description)
+                    put("versionTag", app.versionTag)
+                    put("publishedAt", app.publishedAt)
+                    put("releaseNotes", app.releaseNotes)
+                    put("htmlUrl", app.htmlUrl)
+                    put("apkAssets", assetsArray)
+                    put("primaryApk", primaryObj)
+                    put("defaultBranch", app.defaultBranch)
+                }
+            )
+        }
+        return array.toString()
+    }
+
+    private fun deserializeApps(raw: String): List<StoreApp> {
         return try {
             val array = JSONArray(raw)
             val result = mutableListOf<StoreApp>()
@@ -116,9 +154,9 @@ object StorePrefs {
                     )
                 )
             }
-            result to timestamp
+            result
         } catch (_: Exception) {
-            emptyList<StoreApp>() to 0L
+            emptyList()
         }
     }
 }

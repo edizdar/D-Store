@@ -22,38 +22,60 @@ internal data class RepoCandidate(
     val defaultBranch: String = "main"
 )
 
+data class CatalogFetchResult(
+    val apps: List<StoreApp>,
+    val eventsEtag: String?,
+    val eventsOverlay: List<StoreApp>,
+    val rateLimitedFallback: Boolean = false
+)
+
 object GitHubStoreClient {
     const val DEFAULT_OWNER = "edizdar"
     const val SELF_UPDATE_REPO = "edizdar/D-Store"
     const val CATALOG_URL = "https://raw.githubusercontent.com/edizdar/D-Store/main/catalog.json"
     private const val USER_AGENT = "DStore-Android"
     private const val MAX_PARALLEL_REQUESTS = 6
+    private const val MAX_NEW_REPO_METADATA_LOOKUPS = 3
+    private val APK_VERSION_REGEX = Regex("""(?i)(?:^|[^0-9])v?(\d+(?:\.\d+)+)""")
 
     suspend fun fetchStoreApps(
         owner: String = DEFAULT_OWNER,
         isEnglish: Boolean,
-        preferLiveApi: Boolean = false
-    ): Result<List<StoreApp>> = withContext(Dispatchers.IO) {
+        cachedEtag: String? = null,
+        cachedEventOverlay: List<StoreApp> = emptyList()
+    ): Result<CatalogFetchResult> = withContext(Dispatchers.IO) {
         val cdnApps = if (owner.equals(DEFAULT_OWNER, ignoreCase = true)) {
             fetchCatalogFromCdn()
         } else {
             null
         }
 
-        // 1. Default startup: Static CDN catalog.json (zero GitHub REST API rate limit, instant load)
-        if (!preferLiveApi && !cdnApps.isNullOrEmpty()) {
-            return@withContext Result.success(cdnApps)
+        // 1. Primary path: CDN catalog.json (0 API quota) + conditional ETag events/public overlay (0 quota on 304, 1 call on 200).
+        if (owner.equals(DEFAULT_OWNER, ignoreCase = true) && !cdnApps.isNullOrEmpty()) {
+            val delta = fetchReleaseEventsDelta(owner, cachedEtag, cachedEventOverlay)
+            val enrichedOverlay = if (delta.shouldEnrich) {
+                enrichNewEventApps(owner, cdnApps, delta.overlay)
+            } else {
+                delta.overlay
+            }
+            val merged = mergeCatalogWithEvents(cdnApps, enrichedOverlay)
+            return@withContext Result.success(
+                CatalogFetchResult(
+                    apps = merged,
+                    eventsEtag = delta.etag,
+                    eventsOverlay = enrichedOverlay,
+                    rateLimitedFallback = delta.rateLimited
+                )
+            )
         }
 
-        // 2. Manual Refresh (or CDN unreachable): Try live GitHub REST API so brand-new releases appear immediately.
-        //    If rate-limited (HTTP 403) or offline, fall back silently to CDN catalog.json.
+        // 2. Fallback only if catalog.json is unreachable (or non-default owner).
         var listConn: HttpURLConnection? = null
         try {
             val reposUrl = "https://api.github.com/users/$owner/repos?per_page=100&sort=updated"
             listConn = openGetConnection(reposUrl, connectTimeoutMs = 8000, readTimeoutMs = 10000)
             val code = listConn.responseCode
             if (code != HttpURLConnection.HTTP_OK) {
-                if (!cdnApps.isNullOrEmpty()) return@withContext Result.success(cdnApps)
                 return@withContext Result.failure(IllegalStateException(httpErrorMessage(code, isEnglish)))
             }
             val body = listConn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
@@ -66,28 +88,226 @@ object GitHubStoreClient {
                     async(Dispatchers.IO) {
                         semaphore.withPermit {
                             if (rateLimited.get()) return@withPermit null
-                            fetchLatestReleaseForCandidate(owner, candidate, rateLimited)
+                            fetchLatestApkReleaseForCandidate(owner, candidate, rateLimited)
                         }
                     }
                 }.awaitAll().filterNotNull()
             }.sortedWith(compareByDescending<StoreApp> { it.publishedAt }.thenBy { it.displayName.lowercase(Locale.ROOT) })
 
             if (rateLimited.get()) {
-                if (!cdnApps.isNullOrEmpty()) return@withContext Result.success(cdnApps)
                 return@withContext Result.failure(
                     IllegalStateException(httpErrorMessage(HttpURLConnection.HTTP_FORBIDDEN, isEnglish))
                 )
             }
-            Result.success(apps)
+            Result.success(
+                CatalogFetchResult(
+                    apps = apps,
+                    eventsEtag = cachedEtag,
+                    eventsOverlay = cachedEventOverlay,
+                    rateLimitedFallback = false
+                )
+            )
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Exception) {
-            if (!cdnApps.isNullOrEmpty()) return@withContext Result.success(cdnApps)
             val msg = if (isEnglish) "Offline or GitHub unreachable." else "İnternet yok veya GitHub'a erişilemiyor."
             Result.failure(IllegalStateException(msg, e))
         } finally {
             listConn?.disconnect()
         }
+    }
+
+    private data class EventsDeltaResult(
+        val etag: String?,
+        val overlay: List<StoreApp>,
+        val rateLimited: Boolean,
+        val shouldEnrich: Boolean
+    )
+
+    private fun fetchReleaseEventsDelta(
+        owner: String,
+        cachedEtag: String?,
+        cachedOverlay: List<StoreApp>
+    ): EventsDeltaResult {
+        var conn: HttpURLConnection? = null
+        return try {
+            val url = "https://api.github.com/users/$owner/events/public?per_page=100"
+            conn = openGetConnection(url, connectTimeoutMs = 6000, readTimeoutMs = 8000)
+            if (!cachedEtag.isNullOrBlank()) {
+                conn.setRequestProperty("If-None-Match", cachedEtag)
+            }
+            val code = conn.responseCode
+            when (code) {
+                HttpURLConnection.HTTP_NOT_MODIFIED -> EventsDeltaResult(
+                    etag = cachedEtag,
+                    overlay = cachedOverlay,
+                    rateLimited = false,
+                    shouldEnrich = false
+                )
+                HttpURLConnection.HTTP_OK -> {
+                    val body = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+                    val parsed = parseReleaseEventsJson(body, owner)
+                    val newEtag = conn.getHeaderField("ETag")?.takeIf { it.isNotBlank() } ?: cachedEtag
+                    EventsDeltaResult(
+                        etag = newEtag,
+                        overlay = parsed,
+                        rateLimited = false,
+                        shouldEnrich = true
+                    )
+                }
+                HttpURLConnection.HTTP_FORBIDDEN, 429 -> EventsDeltaResult(
+                    etag = cachedEtag,
+                    overlay = cachedOverlay,
+                    rateLimited = true,
+                    shouldEnrich = false
+                )
+                else -> EventsDeltaResult(
+                    etag = cachedEtag,
+                    overlay = cachedOverlay,
+                    rateLimited = false,
+                    shouldEnrich = false
+                )
+            }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            EventsDeltaResult(
+                etag = cachedEtag,
+                overlay = cachedOverlay,
+                rateLimited = false,
+                shouldEnrich = false
+            )
+        } finally {
+            conn?.disconnect()
+        }
+    }
+
+    private fun enrichNewEventApps(
+        owner: String,
+        catalogApps: List<StoreApp>,
+        eventApps: List<StoreApp>
+    ): List<StoreApp> {
+        if (eventApps.isEmpty()) return eventApps
+        val catalogKeys = catalogApps.map { it.repoName.lowercase(Locale.ROOT) }.toSet()
+        var lookups = 0
+        return eventApps.map { app ->
+            val key = app.repoName.lowercase(Locale.ROOT)
+            if (key !in catalogKeys && app.description.isBlank() && lookups < MAX_NEW_REPO_METADATA_LOOKUPS) {
+                lookups++
+                val meta = fetchRepoMetadata(owner, app.repoName)
+                if (meta != null) {
+                    app.copy(
+                        description = meta.first,
+                        defaultBranch = meta.second
+                    )
+                } else {
+                    app
+                }
+            } else {
+                app
+            }
+        }
+    }
+
+    private fun fetchRepoMetadata(owner: String, repoName: String): Pair<String, String>? {
+        var conn: HttpURLConnection? = null
+        return try {
+            val url = "https://api.github.com/repos/$owner/$repoName"
+            conn = openGetConnection(url, connectTimeoutMs = 5000, readTimeoutMs = 6000)
+            if (conn.responseCode != HttpURLConnection.HTTP_OK) return null
+            val body = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+            val json = JSONObject(body)
+            val desc = json.optString("description", "").let { if (it == "null") "" else it.trim() }
+            val branch = json.optString("default_branch", "main").let { if (it.isBlank() || it == "null") "main" else it.trim() }
+            desc to branch
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
+        } finally {
+            conn?.disconnect()
+        }
+    }
+
+    internal fun parseReleaseEventsJson(body: String, owner: String = DEFAULT_OWNER): List<StoreApp> {
+        val array = JSONArray(body.removePrefix("\uFEFF").trim())
+        val latestByRepo = mutableMapOf<String, StoreApp>()
+        val expectedPrefix = "${owner.lowercase(Locale.ROOT)}/"
+        for (i in 0 until array.length()) {
+            val event = array.optJSONObject(i) ?: continue
+            if (event.optString("type", "") != "ReleaseEvent") continue
+            val repoObj = event.optJSONObject("repo") ?: continue
+            val fullName = repoObj.optString("name", "").trim()
+            if (fullName.isBlank()) continue
+            val repoName = if (fullName.contains("/")) {
+                if (!fullName.lowercase(Locale.ROOT).startsWith(expectedPrefix)) continue
+                fullName.substringAfter("/")
+            } else {
+                fullName
+            }.trim()
+            if (repoName.isBlank()) continue
+
+            val payload = event.optJSONObject("payload") ?: continue
+            val release = payload.optJSONObject("release") ?: continue
+            if (release.optBoolean("draft", false)) continue
+
+            val apkAssets = sortApkAssets(extractApkAssets(release.optJSONArray("assets")))
+            val primaryApk = apkAssets.firstOrNull() ?: continue
+            val tag = release.optString("tag_name", "latest").let { if (it.isBlank() || it == "null") "latest" else it.trim() }
+            val publishedAt = release.optString("published_at", "")
+                .ifBlank { release.optString("created_at", "") }
+                .let { if (it == "null") "" else it.trim() }
+            val notes = release.optString("body", "").let { if (it == "null") "" else it.trim() }
+            val htmlUrl = release.optString("html_url", "").let {
+                if (it.isBlank() || it == "null") "https://github.com/$owner/$repoName" else it.trim()
+            }
+            val displayName = repoName.replace("-", " ").replace("_", " ").trim()
+            val candidateApp = StoreApp(
+                repoName = repoName,
+                displayName = displayName,
+                description = "",
+                versionTag = tag,
+                publishedAt = publishedAt,
+                releaseNotes = notes,
+                htmlUrl = htmlUrl,
+                apkAssets = apkAssets,
+                primaryApk = primaryApk,
+                defaultBranch = "main"
+            )
+            val key = repoName.lowercase(Locale.ROOT)
+            val existing = latestByRepo[key]
+            if (existing == null || candidateApp.publishedAt > existing.publishedAt) {
+                latestByRepo[key] = candidateApp
+            }
+        }
+        return latestByRepo.values.sortedWith(
+            compareByDescending<StoreApp> { it.publishedAt }.thenBy { it.displayName.lowercase(Locale.ROOT) }
+        )
+    }
+
+    internal fun mergeCatalogWithEvents(
+        catalogApps: List<StoreApp>,
+        eventApps: List<StoreApp>
+    ): List<StoreApp> {
+        val merged = linkedMapOf<String, StoreApp>()
+        for (app in catalogApps) {
+            merged[app.repoName.lowercase(Locale.ROOT)] = app
+        }
+        for (eventApp in eventApps) {
+            val key = eventApp.repoName.lowercase(Locale.ROOT)
+            val existing = merged[key]
+            if (existing == null) {
+                merged[key] = eventApp
+            } else if (eventApp.publishedAt > existing.publishedAt) {
+                merged[key] = eventApp.copy(
+                    description = eventApp.description.ifBlank { existing.description },
+                    defaultBranch = existing.defaultBranch.ifBlank { eventApp.defaultBranch }
+                )
+            }
+        }
+        return merged.values.sortedWith(
+            compareByDescending<StoreApp> { it.publishedAt }.thenBy { it.displayName.lowercase(Locale.ROOT) }
+        )
     }
 
     private fun fetchCatalogFromCdn(): List<StoreApp>? {
@@ -137,20 +357,9 @@ object GitHubStoreClient {
                     }
                 }
             }
-            val primaryObj = obj.optJSONObject("primaryApk")
-            val primaryApk = if (primaryObj != null) {
-                val pName = primaryObj.optString("name", "").trim()
-                val pUrl = primaryObj.optString("url", "").trim()
-                val pSize = primaryObj.optLong("size", 0L).coerceAtLeast(0L)
-                if (pName.endsWith(".apk", ignoreCase = true) && pUrl.startsWith("https://")) {
-                    ApkAsset(name = pName, downloadUrl = pUrl, sizeBytes = pSize)
-                } else {
-                    selectPrimaryApk(apkAssets)
-                }
-            } else {
-                selectPrimaryApk(apkAssets)
-            } ?: continue
-            if (apkAssets.isEmpty()) apkAssets.add(primaryApk)
+            val sortedAssets = sortApkAssets(apkAssets)
+            val primaryApk = selectPrimaryApk(sortedAssets) ?: continue
+            val finalAssets = if (sortedAssets.isEmpty()) listOf(primaryApk) else sortedAssets
 
             result.add(
                 StoreApp(
@@ -161,7 +370,7 @@ object GitHubStoreClient {
                     publishedAt = obj.optString("publishedAt", "").let { if (it == "null") "" else it.trim() },
                     releaseNotes = obj.optString("releaseNotes", "").let { if (it == "null") "" else it.trim() },
                     htmlUrl = obj.optString("htmlUrl", "https://github.com/$DEFAULT_OWNER/$repoName").trim(),
-                    apkAssets = apkAssets,
+                    apkAssets = finalAssets,
                     primaryApk = primaryApk,
                     defaultBranch = obj.optString("defaultBranch", "main").let { if (it.isBlank() || it == "null") "main" else it.trim() }
                 )
@@ -183,23 +392,33 @@ object GitHubStoreClient {
         )
     }
 
-    private fun fetchLatestReleaseForCandidate(
+    private fun fetchLatestApkReleaseForCandidate(
         owner: String,
         candidate: RepoCandidate,
         rateLimited: AtomicBoolean
     ): StoreApp? {
         var relConn: HttpURLConnection? = null
         return try {
-            val relUrl = "https://api.github.com/repos/$owner/${candidate.repoName}/releases/latest"
+            val relUrl = "https://api.github.com/repos/$owner/${candidate.repoName}/releases?per_page=10"
             relConn = openGetConnection(relUrl, connectTimeoutMs = 6000, readTimeoutMs = 8000)
             val code = relConn.responseCode
-            if (code == HttpURLConnection.HTTP_FORBIDDEN) {
+            if (code == HttpURLConnection.HTTP_FORBIDDEN || code == 429) {
                 rateLimited.set(true)
                 return null
             }
             if (code != HttpURLConnection.HTTP_OK) return null
             val relBody = relConn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
-            parseReleaseJson(relBody, candidate)
+            val array = JSONArray(relBody)
+            var bestApp: StoreApp? = null
+            for (i in 0 until array.length()) {
+                val relObj = array.optJSONObject(i) ?: continue
+                if (relObj.optBoolean("draft", false)) continue
+                val app = parseReleaseJson(relObj.toString(), candidate) ?: continue
+                if (bestApp == null || app.publishedAt > bestApp.publishedAt) {
+                    bestApp = app
+                }
+            }
+            bestApp
         } catch (_: Exception) {
             null
         } finally {
@@ -214,7 +433,7 @@ object GitHubStoreClient {
     ): Result<AppUpdateInfo> = withContext(Dispatchers.IO) {
         var conn: HttpURLConnection? = null
         try {
-            val apiUrl = "https://api.github.com/repos/$repo/releases/latest"
+            val apiUrl = "https://api.github.com/repos/$repo/releases?per_page=5"
             conn = openGetConnection(apiUrl, connectTimeoutMs = 8000, readTimeoutMs = 8000)
             val code = conn.responseCode
             if (code == HttpURLConnection.HTTP_NOT_FOUND) {
@@ -232,22 +451,46 @@ object GitHubStoreClient {
                 return@withContext Result.failure(IllegalStateException(httpErrorMessage(code, isEnglish)))
             }
             val body = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
-            val json = JSONObject(body)
+            val releases = JSONArray(body)
+            var selectedWithApk: JSONObject? = null
+            var selectedApk: ApkAsset? = null
+            var latestNonDraft: JSONObject? = null
+            for (i in 0 until releases.length()) {
+                val rel = releases.optJSONObject(i) ?: continue
+                if (rel.optBoolean("draft", false)) continue
+                val pub = rel.optString("published_at", "")
+                if (latestNonDraft == null || pub > latestNonDraft.optString("published_at", "")) {
+                    latestNonDraft = rel
+                }
+                val apks = sortApkAssets(extractApkAssets(rel.optJSONArray("assets")))
+                val primary = apks.firstOrNull() ?: continue
+                if (selectedWithApk == null || pub > selectedWithApk.optString("published_at", "")) {
+                    selectedWithApk = rel
+                    selectedApk = primary
+                }
+            }
+            val json = selectedWithApk ?: latestNonDraft ?: return@withContext Result.success(
+                AppUpdateInfo(
+                    versionName = currentVersion,
+                    releaseNotes = "",
+                    apkAsset = null,
+                    htmlUrl = "https://github.com/$repo/releases",
+                    isUpdateAvailable = false
+                )
+            )
             val rawTag = json.optString("tag_name", "")
             val rawName = json.optString("name", "")
             val extracted = extractSemver(rawTag).ifBlank { extractSemver(rawName) }
             val remoteVersion = extracted.ifBlank { currentVersion }
             val notes = json.optString("body", "").let { if (it == "null") "" else it }.trim()
             val htmlUrl = json.optString("html_url", "https://github.com/$repo/releases")
-            val apkAssets = extractApkAssets(json.optJSONArray("assets"))
-            val primaryApk = selectPrimaryApk(apkAssets)
             val isNewer = compareVersions(remoteVersion, currentVersion) > 0
 
             Result.success(
                 AppUpdateInfo(
                     versionName = remoteVersion,
                     releaseNotes = notes,
-                    apkAsset = primaryApk,
+                    apkAsset = selectedApk,
                     htmlUrl = htmlUrl,
                     isUpdateAvailable = isNewer
                 )
@@ -305,8 +548,8 @@ object GitHubStoreClient {
 
     internal fun parseReleaseJson(body: String, candidate: RepoCandidate): StoreApp? {
         val json = JSONObject(body)
-        val apkAssets = extractApkAssets(json.optJSONArray("assets"))
-        val primaryApk = selectPrimaryApk(apkAssets) ?: return null
+        val apkAssets = sortApkAssets(extractApkAssets(json.optJSONArray("assets")))
+        val primaryApk = apkAssets.firstOrNull() ?: return null
         val tag = json.optString("tag_name", "latest").let { if (it.isBlank() || it == "null") "latest" else it }
         val publishedAt = json.optString("published_at", "").let { if (it == "null") "" else it }
         val notes = json.optString("body", "").let { if (it == "null") "" else it }.trim()
@@ -342,10 +585,45 @@ object GitHubStoreClient {
         return list
     }
 
+    internal fun sortApkAssets(assets: List<ApkAsset>): List<ApkAsset> {
+        if (assets.size <= 1) return assets
+        return assets.sortedWith { a, b ->
+            val aNonDebug = if (a.name.contains("debug", ignoreCase = true)) 0 else 1
+            val bNonDebug = if (b.name.contains("debug", ignoreCase = true)) 0 else 1
+            if (aNonDebug != bNonDebug) return@sortedWith bNonDebug.compareTo(aNonDebug)
+
+            val aVer = extractApkVersionTuple(a.name)
+            val bVer = extractApkVersionTuple(b.name)
+            val verCmp = compareVersionTuples(bVer, aVer)
+            if (verCmp != 0) return@sortedWith verCmp
+
+            val sizeCmp = b.sizeBytes.compareTo(a.sizeBytes)
+            if (sizeCmp != 0) return@sortedWith sizeCmp
+
+            b.name.lowercase(Locale.ROOT).compareTo(a.name.lowercase(Locale.ROOT))
+        }
+    }
+
     internal fun selectPrimaryApk(assets: List<ApkAsset>): ApkAsset? {
-        if (assets.isEmpty()) return null
-        val nonDebug = assets.filterNot { it.name.contains("debug", ignoreCase = true) }
-        return nonDebug.firstOrNull() ?: assets.first()
+        return sortApkAssets(assets).firstOrNull()
+    }
+
+    private fun extractApkVersionTuple(fileName: String): List<Int> {
+        val match = APK_VERSION_REGEX.find(fileName) ?: return emptyList()
+        return match.groupValues[1].split(".").map { it.toIntOrNull() ?: 0 }
+    }
+
+    private fun compareVersionTuples(first: List<Int>, second: List<Int>): Int {
+        if (first.isEmpty() && second.isEmpty()) return 0
+        if (first.isEmpty()) return -1
+        if (second.isEmpty()) return 1
+        val maxLen = maxOf(first.size, second.size)
+        for (i in 0 until maxLen) {
+            val a = first.getOrElse(i) { 0 }
+            val b = second.getOrElse(i) { 0 }
+            if (a != b) return a.compareTo(b)
+        }
+        return 0
     }
 
     internal fun extractSemver(raw: String): String {

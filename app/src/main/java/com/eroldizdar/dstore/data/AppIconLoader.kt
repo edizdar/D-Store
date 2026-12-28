@@ -40,6 +40,12 @@ object AppIconLoader {
     private val memoryCache = LruCache<String, Bitmap>(48)
     private val missingCache = mutableSetOf<String>()
 
+    fun clearMissingCache() {
+        synchronized(missingCache) {
+            missingCache.clear()
+        }
+    }
+
     suspend fun loadIcon(
         context: Context,
         owner: String = GitHubStoreClient.DEFAULT_OWNER,

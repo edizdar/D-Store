@@ -45,7 +45,9 @@ data class StoreStrings(
     val openLinkFailed: String,
     val apkVersionLabel: String,
     val releasedOnLabel: String,
-    val dismiss: String
+    val dismiss: String,
+    val rateLimitCatalogFallback: String,
+    val searchDone: String
 )
 
 object AppStrings {
@@ -94,7 +96,9 @@ object AppStrings {
         openLinkFailed = "Bağlantı açılamadı.",
         apkVersionLabel = "Sürüm",
         releasedOnLabel = "Yayın",
-        dismiss = "Kapat"
+        dismiss = "Kapat",
+        rateLimitCatalogFallback = "GitHub istek sınırına ulaşıldı; katalog listesi gösteriliyor.",
+        searchDone = "Ara"
     )
 
     val en = StoreStrings(
@@ -142,7 +146,9 @@ object AppStrings {
         openLinkFailed = "Could not open link.",
         apkVersionLabel = "Version",
         releasedOnLabel = "Released",
-        dismiss = "Dismiss"
+        dismiss = "Dismiss",
+        rateLimitCatalogFallback = "GitHub rate limit reached; showing catalog list.",
+        searchDone = "Search"
     )
 
     fun forLanguage(isEnglish: Boolean): StoreStrings = if (isEnglish) en else tr
@@ -153,7 +159,9 @@ object AppStrings {
         "ss-iptv" to "Updated and improved Android TV build of the original SS IPTV (https://ss-iptv.com) application.",
         "dizdartvbrowser" to "Ultra-lightweight D-pad-first Android TV web browser with built-in Private DNS (DoT) and M3U/HLS stream player.",
         "dizdar-dns" to "Ad-free Private DNS (DNS-over-TLS) manager and speed tester for Android TV, Google TV & Android devices.",
-        "d-store" to "Modern standalone Android & Android TV APK store for Erol Dizdar's GitHub releases."
+        "d-store" to "Modern standalone Android & Android TV APK store for Erol Dizdar's GitHub releases.",
+        "d-soy-agaci" to "Offline, cross-platform interactive family tree application.",
+        "agpaylas" to "Zero-config, PIN-free LAN folder sharing for Windows, Linux, macOS and Android."
     )
 
     private val localizedDescriptionsTr = mapOf(
@@ -162,7 +170,9 @@ object AppStrings {
         "ss-iptv" to "SS IPTV (https://ss-iptv.com) orijinal Android TV uygulamasının güncellenmiş ve iyileştirilmiş sürümü.",
         "dizdartvbrowser" to "Dahili Özel DNS (DoT) ve M3U/HLS yayın oynatıcılı, D-pad odaklı ultra hafif Android TV web tarayıcısı.",
         "dizdar-dns" to "Android TV, Google TV ve Android cihazlar için reklamsız Özel DNS (DNS-over-TLS) yöneticisi ve hız testi.",
-        "d-store" to "Erol Dizdar'ın GitHub yayınları için modern, bağımsız Android ve Android TV APK mağazası."
+        "d-store" to "Erol Dizdar'ın GitHub yayınları için modern, bağımsız Android ve Android TV APK mağazası.",
+        "d-soy-agaci" to "Çevrimdışı, çok platformlu interaktif aile soy ağacı uygulaması.",
+        "agpaylas" to "Windows, Linux, macOS ve Android için kurulumsuz, PIN gerektirmeyen yerel ağ klasör paylaşımı."
     )
 
     fun resolveAppDescription(repoName: String, rawDescription: String, isEnglish: Boolean): String {
