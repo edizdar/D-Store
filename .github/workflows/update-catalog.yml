@@ -27,11 +27,13 @@ jobs:
           import datetime
           import json
           import os
+          import re
           import urllib.error
           import urllib.request
 
           OWNER = "edizdar"
           TOKEN = os.environ.get("GITHUB_TOKEN", "")
+          VERSION_RE = re.compile(r"(?:^|[^0-9])v?(\d+(?:\.\d+)+)", re.IGNORECASE)
           HEADERS = {
               "Accept": "application/vnd.github+json",
               "User-Agent": "DStore-Catalog-Bot",
@@ -44,6 +46,22 @@ jobs:
               with urllib.request.urlopen(req, timeout=20) as resp:
                   return json.loads(resp.read().decode("utf-8"))
 
+          def extract_version_tuple(name):
+              match = VERSION_RE.search(name or "")
+              if not match:
+                  return ()
+              return tuple(int(part) for part in match.group(1).split("."))
+
+          def apk_sort_key(asset):
+              name = asset.get("name") or ""
+              is_non_debug = 0 if "debug" in name.lower() else 1
+              version = extract_version_tuple(name)
+              size = int(asset.get("size") or 0)
+              return (is_non_debug, version, size, name.lower())
+
+          def sort_apk_assets(apk_assets):
+              return sorted(apk_assets, key=apk_sort_key, reverse=True)
+
           repos = fetch_json(f"https://api.github.com/users/{OWNER}/repos?per_page=100&sort=updated")
           apps = []
           for repo in repos:
@@ -53,35 +71,46 @@ jobs:
               if not name:
                   continue
               try:
-                  rel = fetch_json(f"https://api.github.com/repos/{OWNER}/{name}/releases/latest")
+                  releases = fetch_json(f"https://api.github.com/repos/{OWNER}/{name}/releases?per_page=15")
               except urllib.error.HTTPError as exc:
                   if exc.code == 404:
                       continue
                   raise
-              apk_assets = []
-              for asset in rel.get("assets") or []:
-                  a_name = asset.get("name") or ""
-                  a_url = asset.get("browser_download_url") or ""
-                  if a_name.lower().endswith(".apk") and a_url.startswith("https://"):
-                      apk_assets.append({
-                          "name": a_name,
-                          "url": a_url,
-                          "size": int(asset.get("size") or 0),
-                      })
-              if not apk_assets:
+              if not isinstance(releases, list):
                   continue
-              non_debug = [a for a in apk_assets if "debug" not in a["name"].lower()]
-              primary = non_debug[0] if non_debug else apk_assets[0]
+              non_draft = [r for r in releases if not r.get("draft")]
+              non_draft.sort(key=lambda r: (r.get("published_at") or r.get("created_at") or ""), reverse=True)
+
+              selected_rel = None
+              selected_apks = []
+              for rel in non_draft:
+                  apk_assets = []
+                  for asset in rel.get("assets") or []:
+                      a_name = asset.get("name") or ""
+                      a_url = asset.get("browser_download_url") or ""
+                      if a_name.lower().endswith(".apk") and a_url.startswith("https://"):
+                          apk_assets.append({
+                              "name": a_name,
+                              "url": a_url,
+                              "size": int(asset.get("size") or 0),
+                          })
+                  if apk_assets:
+                      selected_rel = rel
+                      selected_apks = sort_apk_assets(apk_assets)
+                      break
+              if not selected_rel or not selected_apks:
+                  continue
+              primary = selected_apks[0]
               apps.append({
                   "repoName": name,
                   "displayName": name.replace("-", " ").replace("_", " ").strip(),
                   "description": (repo.get("description") or "").strip(),
-                  "versionTag": (rel.get("tag_name") or "latest").strip(),
-                  "publishedAt": (rel.get("published_at") or "").strip(),
-                  "releaseNotes": (rel.get("body") or "").strip(),
-                  "htmlUrl": (rel.get("html_url") or repo.get("html_url") or "").strip(),
+                  "versionTag": (selected_rel.get("tag_name") or "latest").strip(),
+                  "publishedAt": (selected_rel.get("published_at") or selected_rel.get("created_at") or "").strip(),
+                  "releaseNotes": (selected_rel.get("body") or "").strip(),
+                  "htmlUrl": (selected_rel.get("html_url") or repo.get("html_url") or "").strip(),
                   "defaultBranch": (repo.get("default_branch") or "main").strip(),
-                  "apkAssets": apk_assets,
+                  "apkAssets": selected_apks,
                   "primaryApk": primary,
               })
 
