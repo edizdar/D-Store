@@ -1,8 +1,30 @@
 {
   "schemaVersion": 1,
   "owner": "edizdar",
-  "generatedAt": "2026-12-28T18:55:52Z",
+  "generatedAt": "2026-12-30T22:19:39Z",
   "apps": [
+    {
+      "repoName": "KafeAdisyonFree",
+      "displayName": "KafeAdisyonFree",
+      "description": "Ücretsiz Windows (.exe) ve Android (.apk) kafe adisyon, kategori, sarf stok, gelir/gider ve maliyet/kâr uygulaması — gerçek zamanlı LAN senkronlu | Free Cafe POS with real-time Wi-Fi sync.",
+      "versionTag": "v1.0.10",
+      "publishedAt": "2026-12-30T20:20:59Z",
+      "releaseNotes": "## Kafe Adisyon Free v1.0.10 — İlk Sürüm / Initial Release\n\n> **Pro Sürümde Neler Olacak?**\n> Pro sürümünde QR kodla menü okutup doğrudan sipariş verme, sipariş uygulamalarından ve masalardan gelen siparişlerin anlık uyarısını verme gibi daha birçok gelişmiş özellik yer alacaktır.\n>\n> **Coming in Pro Edition:** QR code menu scanning & direct ordering, instant order alerts from delivery apps and tables, and many more advanced features.\n\n### Yeni Özellikler / New Features\n- **Windows (Portable `.exe`) ve Android (`.apk`, Telefon/Tablet/TV)** çift platform sürümü.\n- **Gerçek zamanlı LAN / Wi-Fi senkronizasyon:** Windows REST API (`8765`) + UDP keşif (`8766`), `X-Sync-Pin` ve 2 sn `revision` eşitleme.\n- **Masalar & Sipariş Yönetimi:** Sade masa kartları, kategori renk vurguları, `−`/`+`/`✕` satır butonları, masa taşıma/birleştirme, tam/parçalı ödeme (split check), `%`/`₺` indirim, Fiş/PDF yazdırma.\n- **Ürünler, Kategoriler, Gelir/Gider & Sarf Stok:** Kategori CRUD, toplu `%` fiyat güncelleme, kritik stok uyarısı ve stok girişinde otomatik gider kaydı.\n- **Maliyet & Kâr Merkezi + Raporlar:** 6'lı P&L özet kartları, ürün kârlılık ve gider dağılımı, grafikler, gece yarısı hizalı fatura raporlaması, 6 sayfalı Excel içe/dışa aktarma ve PDF Z-Raporu.\n- **Gelişmiş Hesap Makinesi (`F9`):** Virgül (`,`), parantez `(...)`, bellek (`MC`/`MR`/`M+`/`M−`), `x²`, `√x`, `1/x`, `±`, `CE`, `+10%`/`+20%`/`−10%` kısayolları ve kopyalama.\n- **Çevrimdışı RSA-2048 Lisans Altyapısı:** Free özellikler anahtarsız çalışır; aynı ağdaki bir cihaza girilen anahtar diğer cihaza otomatik eşitlenir.\n- **Uygulama İçi Araçlar:** `TR`/`EN`, Açık/Koyu/Sistem tema, Kullanım Rehberi, ZIP yedek/geri yükleme, uygulama içi güncelleyici ve platforma özel **Uygulamalarım** mağazası.\n\n### Hata Düzeltmeleri / Bug Fixes\n- `CheckoutDialog` açılış çökmesi (`cb_disc_type` sırası) düzeltildi.\n- `QPalette` + `Fusion` stili + `#transparentWrap` ile Açık/Koyu tema ve `QComboBox`/`QCalendarWidget`/`QSpinBox` ok/popup tutarlılığı sağlandı.\n- `&` sekme kısayol alt çizgileri, Ürünler/Kâr/Gelir başlık kırpılmaları, grafik ürün etiketleri ve İngilizce sol menü taşması düzeltildi.\n- Tarih filtresi butonlarına aktif seçim vurgusu (`chipBtn`) ve basılma efekti eklendi.\n\n### Lisans / License\n**Proprietary Freeware / EULA** © 2026 Erol Dizdar (https://www.eroldizdar.tr)",
+      "htmlUrl": "https://github.com/edizdar/KafeAdisyonFree/releases/tag/v1.0.10",
+      "defaultBranch": "main",
+      "apkAssets": [
+        {
+          "name": "KafeAdisyonFree-v1.0.10-android.apk",
+          "url": "https://github.com/edizdar/KafeAdisyonFree/releases/download/v1.0.10/KafeAdisyonFree-v1.0.10-android.apk",
+          "size": 3651409
+        }
+      ],
+      "primaryApk": {
+        "name": "KafeAdisyonFree-v1.0.10-android.apk",
+        "url": "https://github.com/edizdar/KafeAdisyonFree/releases/download/v1.0.10/KafeAdisyonFree-v1.0.10-android.apk",
+        "size": 3651409
+      }
+    },
     {
       "repoName": "D-Store",
       "displayName": "D Store",
