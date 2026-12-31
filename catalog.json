@@ -1,8 +1,30 @@
 {
   "schemaVersion": 1,
   "owner": "edizdar",
-  "generatedAt": "2026-12-30T22:19:39Z",
+  "generatedAt": "2026-12-31T02:55:17Z",
   "apps": [
+    {
+      "repoName": "KeepNotes",
+      "displayName": "KeepNotes",
+      "description": "KeepNotes — Çevrimdışı ve Google Drive senkronizasyonlu, şifreli, sesli/çizimli Android not uygulaması / Offline-first Android notes app with optional Google Drive sync, locks, voice & drawing",
+      "versionTag": "v2.7.3",
+      "publishedAt": "2026-12-30T23:38:50Z",
+      "releaseNotes": "### Yeni Özellikler / New Features\n- **TR:** Not içindeki fotoğraf ve çizimlere dokunarak boyutlandırma (`%15–%100` kaydırıcı ve `%25`/`%50`/`%75`/`%100` hızlı seçim), hizalama (`Sol`/`Orta`/`Sağ`) ve kaldırma özelliği eklendi (`KeepNotesImg` JS köprüsü).\n- **EN:** Added tap-to-resize (`15%–100%` slider and `25%`/`50%`/`75%`/`100%` presets), alignment (`Left`/`Center`/`Right`), and removal for embedded photos and drawings (`KeepNotesImg` JS bridge).\n\n### Hata Düzeltmeleri / Bug Fixes\n- **TR:** Başlıksız notların ana ekranda boş kart olarak görünmesi giderildi; başlık boşsa ilk cümleden en fazla 60 karakter gösterilir (`NoteTitleHelper`), kullanıcı başlığı girildiyse asla değiştirilmez.\n- **EN:** Fixed untitled notes appearing as blank cards; when no title is entered, up to 60 characters of the first sentence are shown (`NoteTitleHelper`) without ever modifying explicit user titles.\n- **TR:** Eklenen fotoğraflarda `ExifInterface` ile `90°`/`180°`/`270°` yön düzeltmesi eklendi; çizim eklendikten sonra geçici `draw_*.png` dosyaları temizleniyor.\n- **EN:** Added `ExifInterface` orientation rotation (`90°`/`180°`/`270°`) for inserted photos and cleaned up temporary `draw_*.png` files after embedding.\n- **TR:** `RichEditor`'ün bıraktığı `<br>`/`<div><br></div>` kaynaklı hayalet boş not kayıtları engellendi (yalnızca görsel içeren notlar korunur); `onPause()` sırasında bekleyen otomatik kayıt tamamlanır.\n- **EN:** Prevented ghost empty notes from leftover `<br>`/`<div><br></div>` HTML while preserving image-only notes; flushed pending auto-save in `onPause()`.\n- **TR:** Ana ekran araması ham HTML/Base64 yerine düz metinde yapılır; `A–Z` sıralaması görünen başlığı kullanır.\n- **EN:** Updated note search to match plain text instead of raw HTML/Base64 and updated `A–Z` sorting to use the resolved display title.\n- **TR:** `NoteExporter` (HTML/TXT/PDF/DOCX) ve `ReminderScheduler` içindeki sabit Türkçe metinler ve tarih dili TR/EN uyumlu hale getirildi; başlıksız notlarda görünen başlık kullanılır.\n- **EN:** Localized hardcoded Turkish strings and date formatting in `NoteExporter` (HTML/TXT/PDF/DOCX) and `ReminderScheduler` for TR/EN parity, using the resolved display title for untitled notes.\n\n### İyileştirmeler / Improvements\n- **TR:** `values/strings.xml` ve `values-tr/strings.xml` 260/260 tam anahtar eşleşmesine ulaştı; HTML dışa aktarmada `.content img` CSS'ine `height: auto;` eklendi; `.kotlin/` `.gitignore` içine alındı.\n- **EN:** Reached 260/260 TR/EN string key parity; added `height: auto;` to `.content img` in HTML exports; added `.kotlin/` to `.gitignore`.",
+      "htmlUrl": "https://github.com/edizdar/KeepNotes/releases/tag/v2.7.3",
+      "defaultBranch": "main",
+      "apkAssets": [
+        {
+          "name": "KeepNotes-v2.7.3-android.apk",
+          "url": "https://github.com/edizdar/KeepNotes/releases/download/v2.7.3/KeepNotes-v2.7.3-android.apk",
+          "size": 9637244
+        }
+      ],
+      "primaryApk": {
+        "name": "KeepNotes-v2.7.3-android.apk",
+        "url": "https://github.com/edizdar/KeepNotes/releases/download/v2.7.3/KeepNotes-v2.7.3-android.apk",
+        "size": 9637244
+      }
+    },
     {
       "repoName": "KafeAdisyonFree",
       "displayName": "KafeAdisyonFree",
@@ -253,33 +275,6 @@
         "name": "DizdarDns-v1.0.0.apk",
         "url": "https://github.com/edizdar/Dizdar-DNS/releases/download/v1.0.0/DizdarDns-v1.0.0.apk",
         "size": 28108964
-      }
-    },
-    {
-      "repoName": "KeepNotes",
-      "displayName": "KeepNotes",
-      "description": "Google Drive senkronizasyonlu güvenli not alma uygulaması — Notlarınız Google Drive'da güvende, her cihazdan erişin / Secure Google Drive Notes App",
-      "versionTag": "2.2",
-      "publishedAt": "2026-03-15T11:22:20Z",
-      "releaseNotes": "Notlarınız Google Drive'da güvende. Her cihazdan erişin, hiçbir şeyi kaybetmeyin.\r\n\r\nDetaylar [https://www.eroldizdar.tr/p/keepnotes.html](https://www.eroldizdar.tr/p/keepnotes.html)\r\n\r\n📱 KeepNotes ile Neler Yapabilirsiniz?\r\nNotlarınızı İstediğiniz Gibi Yazın ve Biçimlendirin:\r\n\r\nGünlük notlarınızı, ders veya iş kayıtlarınızı başlık ekleyerek yazabilirsiniz.\r\nÖnemli kısımları kalın, italik yapabilir, altını çizebilir veya farklı renklerle vurgulayabilirsiniz.\r\nAlışveriş ve Yapılacaklar Listesi Oluşturun (Checklist):\r\n\r\nNotlarınızı tek bir dokunuşla onay kutulu bir listeye dönüştürebilirsiniz.\r\nTamamladığınız maddelerin yanındaki kutucuğu işaretlediğinizde, maddenin üzeri otomatik olarak çizilir ve listenin altında soluklaşır.\r\nSes Kaydedip Nota Ekleyin (Sesli Notlar):\r\n\r\nYazmak istemediğiniz anlarda mikrofona basarak sesinizi kaydedip nota ekleyebilirsiniz.\r\nEklediğiniz sesleri notun içindeki oynatıcıyla dinleyebilir, ilerleme çubuğunu sürükleyerek ileri-geri sarabilirsiniz.\r\nNotlarınızı Google Drive ile Güvenle Yedekleyin:\r\n\r\nTüm notlarınız ve ses kayıtlarınız, kişisel Google Drive hesabınıza otomatik olarak yedeklenir.\r\nTelefonunuz kaybolsa, bozulsa veya yeni bir telefona geçseniz dahi Google hesabınızla giriş yaptığınız an tüm notlarınız ve sesleriniz geri gelir.\r\nNotlarınızı Renklendirin ve Sabitleyin:\r\n\r\nNot kartlarınıza 12 farklı renkten birini vererek görsel olarak gruplandırabilirsiniz.\r\nÇok önemli notları listenin en üstünde sabit kalacak (iğnelenecek) şekilde ayarlayabilirsiniz.\r\nEtiketler (Kategoriler) ile Düzenleyin:\r\n\r\nNotlarınıza \"İş\", \"Kişisel\", \"Okul\" veya \"Alışveriş\" gibi etiketler ekleyebilirsiniz.\r\nYan menüden bir etikete tıklayarak sadece o kategoriye ait notları hızlıca görebilirsiniz.\r\nÖzel Notlarınızı Şifreleyin ve Kilitleyin:\r\n\r\nBaşkalarının görmesini istemediğiniz özel notları PIN kodu belirleyerek kilitleyebilirsiniz. Kilitli notlar şifresiz açılmaz.\r\nUygulamanın genel açılışına da giriş şifresi (uygulama kilidi) koyabilirsiniz.\r\nFarklı Formatlarda Kaydedin ve Paylaşın:\r\n\r\nYazdığınız notları tek bir tuşla arkadaşlarınızla paylaşabilirsiniz.\r\nDilerseniz notlarınızı telefonunuza PDF, Word (DOCX), HTML veya düz metin (TXT) belgesi olarak indirip saklayabilirsiniz.",
-      "htmlUrl": "https://github.com/edizdar/KeepNotes/releases/tag/2.2",
-      "defaultBranch": "main",
-      "apkAssets": [
-        {
-          "name": "KeepNotes-v2.2.apk",
-          "url": "https://github.com/edizdar/KeepNotes/releases/download/2.2/KeepNotes-v2.2.apk",
-          "size": 8786318
-        },
-        {
-          "name": "KeepNotes-v2.0.apk",
-          "url": "https://github.com/edizdar/KeepNotes/releases/download/2.2/KeepNotes-v2.0.apk",
-          "size": 10055325
-        }
-      ],
-      "primaryApk": {
-        "name": "KeepNotes-v2.2.apk",
-        "url": "https://github.com/edizdar/KeepNotes/releases/download/2.2/KeepNotes-v2.2.apk",
-        "size": 8786318
       }
     },
     {
