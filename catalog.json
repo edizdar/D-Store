@@ -1,8 +1,35 @@
 {
   "schemaVersion": 1,
   "owner": "edizdar",
-  "generatedAt": "2026-12-31T02:55:17Z",
+  "generatedAt": "2026-12-31T23:18:01Z",
   "apps": [
+    {
+      "repoName": "SS-IPTV",
+      "displayName": "SS IPTV",
+      "description": "SS IPTV (https://ss-iptv.com) modern, ad-free Android TV, TV Box, phone & tablet edition (Hybrid ExoPlayer+LibVLC & Lite — Android 5-16+)",
+      "versionTag": "v1.3.21",
+      "publishedAt": "2026-12-31T22:49:54Z",
+      "releaseNotes": "## Yeni Özellikler / New Features\n- **TR:** Yerel Liste oynatımında OSD `Liste` düğmesi artık Canlı TV'deki gibi sol yanda yarı saydam, dikey ve tek satırlı kanal listesi açıyor (`LiveTvSideDrawer.showLocal`).\n- **TR:** Yayın sırasında OSD gizliyken tek tuş `DPAD_LEFT` ile sol yan şeffaf kanal listesi açılır (`DPAD_RIGHT` / `Geri` gizler).\n- **TR:** Canlı TV son seçilen ülkeyi hafızada tutarak doğrudan o ülkenin kanal ızgarasında açılır.\n- **TR:** Kayıtlı yerel liste varken `Yerel Liste` karosu doğrudan kanal ızgarasını açar (`M3U Ekle / Değiştir` sağ üstte).\n- **EN:** Translucent left side drawer for Local M3U playback (`DPAD_LEFT` shortcut when OSD is hidden), remembered Live TV country, and direct Local List grid opening when a playlist is saved.\n\n## Hata Düzeltmeleri / Bug Fixes\n- **TR:** Yeni cihazlarda boş `SSIPTV Listem` (`type 1`) kartının gizlenmesi ve bomboş ekran sorunu düzeltildi.\n- **TR:** Olay tabanlı `tv.js` kancalarıyla (`__dizdarOnTitle`, `__dizdarOnPreloader`, `__dizdarOnScreen`) açılışta erken overlay, geri dönüşte gecikme ve sağ üst araç çubuğu (`Zarf`/`Ayarlar`/`?`) geçişinde kartların kaybolması giderildi.\n- **TR:** `tv.js` uyarı/modal katmanının (`z-index: 11000`) kartların altında kalması, odak sırasında `Menü` çakışması ve `Yenile` tuşundaki sarı WebView focus çerçevesi düzeltildi.\n- **TR:** Alt OSD'de `‹ Önceki` / `Sonraki ›` tıklandığında odağın `Kanallar`/`Liste` düğmesine geri atlaması (`focusList = false`) düzeltildi.\n- **TR:** `Oynatma Listem` dönüşünde SS IPTV logosunun çubuk grafiğe dönmesi ve `minSdk = 21` (Android 5.0–7.1) uyumluluk sorunları (`TextViewCompat.setLineHeight`, `contentLengthLong`, `WebResourceError`) düzeltildi.\n- **EN:** Fixed empty `SSIPTV Playlist` visibility on new devices, blank relaunch screen, premature/laggy overlays, toolbar focus hiding overlays, modal z-index overlap, `Menu` overlap, yellow WebView focus ring on `Refresh`, OSD focus jumping back on `Prev`/`Next`, logo revert after `Back`, and API 21–27 checks.\n\n## İyileştirmeler / Improvements\n- **TR:** Soldaki mor kart başlığı **`SSIPTV Listem`** (`SSIPTV Playlist`) yapıldı ve inline SS IPTV SVG logosuyla güncellendi.\n- **TR:** `UpdateChecker` Android 8+ `canRequestPackageInstalls()` yönlendirmesi, `LocalHttpServer` socket kopma koruması, `LocalPlaylistStore` URL doğrulaması ve yeni `AdBlocker` birim testleri eklendi.\n- **EN:** Renamed first tile to **SSIPTV Listem** / **SSIPTV Playlist** with inline SVG logo, responsive `clamp(...)` icons, Android 8+ install permission check, `LocalHttpServer` and `LocalPlaylistStore` hardening, and unit tests.",
+      "htmlUrl": "https://github.com/edizdar/SS-IPTV/releases/tag/v1.3.21",
+      "defaultBranch": "main",
+      "apkAssets": [
+        {
+          "name": "SS-IPTV-Hybrid-v1.3.21-android-universal.apk",
+          "url": "https://github.com/edizdar/SS-IPTV/releases/download/v1.3.21/SS-IPTV-Hybrid-v1.3.21-android-universal.apk",
+          "size": 49408011
+        },
+        {
+          "name": "SS-IPTV-Lite-v1.3.21-android-universal.apk",
+          "url": "https://github.com/edizdar/SS-IPTV/releases/download/v1.3.21/SS-IPTV-Lite-v1.3.21-android-universal.apk",
+          "size": 7498808
+        }
+      ],
+      "primaryApk": {
+        "name": "SS-IPTV-Hybrid-v1.3.21-android-universal.apk",
+        "url": "https://github.com/edizdar/SS-IPTV/releases/download/v1.3.21/SS-IPTV-Hybrid-v1.3.21-android-universal.apk",
+        "size": 49408011
+      }
+    },
     {
       "repoName": "KeepNotes",
       "displayName": "KeepNotes",
@@ -160,33 +187,6 @@
         "name": "DizdarLauncher-v2.5.12.apk",
         "url": "https://github.com/edizdar/Dizdar-Launcher/releases/download/v2.5.12/DizdarLauncher-v2.5.12.apk",
         "size": 18809656
-      }
-    },
-    {
-      "repoName": "SS-IPTV",
-      "displayName": "SS IPTV",
-      "description": "SS IPTV (https://ss-iptv.com) orijinal Android TV uygulamasinin guncellenmis, iyilestirilmis ve ek ozellikli modern surumu (Hybrid & Lite — Android 5-16+)",
-      "versionTag": "v1.3.12",
-      "publishedAt": "2026-12-27T12:12:15Z",
-      "releaseNotes": "## Türkçe (TR)\n- **Ayarlar Sol Menü Erişimi (v1.3.12):** Dişli çark ile açılan Ayarlar sol menüsünde **Bilgi** öğesinden **Aşağı** tuşuyla **Güncelleme** ve **ED Uygulamaları** düğmelerine doğrudan iniş ve **Yukarı** ile geri dönüş düzeltildi.\n- **Canlı TV Kumanda Düzeltmeleri (v1.3.10):** Alt OSD açıkken ilk **Geri (Back)** yalnızca alt menüyü kapatır (ikinci **Geri** kanal ızgarasına döner). Alt OSD gizliyken **Yukarı/Aşağı** ok tuşları kanal değiştirmez; yalnızca alt menüyü açar (CH+/CH- ve PageUp/PageDown kanal değiştirir).\n- **Oynatma Listem İzolasyonu (v1.3.9):** **Oynatma Listem** içine girildiğinde **Yerel Liste**, **Canlı TV**, **Menü** ve SS IPTV logo katmanlarının görünmesi engellendi.\n\n## English (EN)\n- **Settings Left Menu Navigation (v1.3.12):** Fixed pressing **Down** from **Information** (Bilgi) in the Settings left menu so focus moves cleanly to **Update** (Güncelleme) and **ED Apps** (ED Uygulamaları), with **Up** returning to **Information**.\n- **Live TV Remote Fixes (v1.3.10):** First **Back** press while the bottom OSD is open now closes only the OSD (second **Back** returns to the channel grid). Pressing **Up/Down** while the OSD is hidden now opens the OSD without switching channels (CH+/CH- and PageUp/PageDown still zap channels).\n- **My Playlist Overlay Isolation (v1.3.9):** Fixed **Local List**, **Live TV**, **Menu**, and SS IPTV logo overlays appearing inside **My Playlist** sub-screens.\n\n### Downloads\n- **Hybrid** (\tr.dizdar.ssiptv): Media3 ExoPlayer 1.5.1 + LibVLC 3.6.0\n- **Lite** (\tr.dizdar.ssiptv.lite): Media3 ExoPlayer 1.5.1",
-      "htmlUrl": "https://github.com/edizdar/SS-IPTV/releases/tag/v1.3.12",
-      "defaultBranch": "main",
-      "apkAssets": [
-        {
-          "name": "SS-IPTV-Hybrid-v1.3.12-debug.apk",
-          "url": "https://github.com/edizdar/SS-IPTV/releases/download/v1.3.12/SS-IPTV-Hybrid-v1.3.12-debug.apk",
-          "size": 49397139
-        },
-        {
-          "name": "SS-IPTV-Lite-v1.3.12-debug.apk",
-          "url": "https://github.com/edizdar/SS-IPTV/releases/download/v1.3.12/SS-IPTV-Lite-v1.3.12-debug.apk",
-          "size": 7487779
-        }
-      ],
-      "primaryApk": {
-        "name": "SS-IPTV-Hybrid-v1.3.12-debug.apk",
-        "url": "https://github.com/edizdar/SS-IPTV/releases/download/v1.3.12/SS-IPTV-Hybrid-v1.3.12-debug.apk",
-        "size": 49397139
       }
     },
     {
