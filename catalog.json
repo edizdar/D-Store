@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
   "owner": "edizdar",
-  "generatedAt": "2027-01-02T01:10:05Z",
+  "generatedAt": "2027-01-02T07:45:15Z",
   "apps": [
     {
       "repoName": "ED-ScreenCast",
       "displayName": "ED ScreenCast",
       "description": "Lossless cross-platform screen mirroring for Windows, Linux, and Android/TV — H.264 60 FPS (FFmpeg), PNG 100%, Chromecast, DLNA, Miracast & QR Web Player.",
-      "versionTag": "v1.0.7",
-      "publishedAt": "2027-01-02T00:25:01Z",
-      "releaseNotes": "## İlk Sürüm / Initial Release\n\n**Platform Sürümleri / Platform Versions:**\n- **Windows (x64):** `v1.0.7` — `ED-ScreenCast-v1.0.7-windows-x64-portable.exe`\n- **Linux (x64):** `v1.0.1` — `ED-ScreenCast-v1.0.1-linux-x64`\n- **Android (API 24+):** `v1.0.1` (`versionCode 2`) — `ED-ScreenCast-v1.0.1-android.apk`\n\n---\n\n### Yeni Özellikler / New Features\n- **Windows (`v1.0.7`):** H.264 60 FPS (FFmpeg otomatik `h264_nvenc` / `h264_qsv` / `h264_amf` / `libx264`), Tam Kayıpsız PNG (%100), Orijinal JPEG %98 / %92, çoklu monitör ve açık pencere (`PrintWindow`) yakalama, Chromecast / Android TV CastV2 TLS (`:8009`) + yeniden bağlanma watchdog'u, DLNA/UPnP, Miracast (`Win+K`), çevrimdışı QR kod ve `?k=` korumalı yerel web oynatıcı, uyku engelleme (`SetThreadExecutionState`), çift dil (TR/EN), tema (Koyu/Açık/Sistem), taşınabilir `data/`, uygulama içi güncelleme ve Uygulamalarım mağazası.\n- **Linux (`v1.0.1`):** FFmpeg `x11grab` tabanlı H.264 fMP4 ve `/mjpeg` yayını, dinamik LAN IP algılama, `?k=` oturum güvenliği, web kontrol paneli ve `v.onerror` otomatik yeniden bağlanma.\n- **Android (`v1.0.1`):** `MediaProjection` ön plan servisi, telefon/tablet/Android TV (D-Pad) arayüzü, `/mjpeg` ve `/frame` HTTP sunucusu, kare hızı sınırlaması (`33ms` JPEG / `90ms` PNG) ve `FileProvider` destekli uygulama içi `.apk` indirme/kurulum.\n\n### Hata Düzeltmeleri / Bug Fixes\n- **Windows:** `CS0579` çakışmasını önlemek için `linux\\**` ve `android\\**` `.csproj` dışlamaları eklendi; `SetHighDpiMode(PerMonitorV2)` `Main()` başına taşınarak gerçek fiziksel `1920×1080` yakalama sağlandı; Chromecast zaman aşımı (`8s`/`12s`/`4.5s` + `2` yeniden deneme) ve `NetworkStream` yarış durumu (`StreamToAsync`) giderildi; `StorageService.NormalizeSettings`, yol geçişi korumaları ve aktif istemci sayısına dayalı watchdog (`ActiveClientCount > 0`) eklendi.\n- **Linux:** Cihaz tablosu XSS koruması (`esc()`), `/api/cast` öncesi `ffmpeg` kontrolü ve eşzamanlı `stderr` boşaltma eklendi.\n- **Android:** Çift `buildShell()` çağrısı, `onDestroy()` içinde `onStateChanged` temizliği ve `activeWebView` bellek sızıntısı giderildi.\n\n### SHA256\n```\n3ce8499d627971946625abef511675912187307bfb2e00eaee866b8c99e89c56  ED-ScreenCast-v1.0.7-windows-x64-portable.exe\n95ad1755f8b54e60372c614526218637bed861233f24e24ea634a1775d3bb73c  ED-ScreenCast-v1.0.1-linux-x64\n75c94def419a2ba8f8c6808341a5e28509f35521ecd1158100af2b46cb4392a7  ED-ScreenCast-v1.0.1-android.apk\n```\n\n> **Doğrulama Notu / Verification Note:** Windows `--self-test` (`sources=5, qr=87x87, ffmpeg=yes, enc=h264_nvenc`) ve GUI testi geçti. Linux `x11grab` ve fiziksel Android/Chromecast uçtan uca akış testleri hedef cihazlarda doğrulanmalıdır.",
-      "htmlUrl": "https://github.com/edizdar/ED-ScreenCast/releases/tag/v1.0.7",
+      "versionTag": "v1.0.24",
+      "publishedAt": "2027-01-02T01:43:38Z",
+      "releaseNotes": "## Hata Düzeltmeleri / Bug Fixes\n\n**Güncellenen Platformlar / Updated Platforms:**\n- **Windows (x64):** `v1.0.24` — `ED-ScreenCast-v1.0.24-windows-x64-portable.exe`\n- **Android / Android TV (API 24+):** `v1.0.8` (`versionCode 9`) — `ED-ScreenCast-v1.0.8-android.apk`\n- **Linux (x64):** Değişiklik yok — `v1.0.2` ([`v1.0.23` sürümünde](https://github.com/edizdar/ED-ScreenCast/releases/tag/v1.0.23))\n\n---\n\n### Hata Düzeltmeleri / Bug Fixes\n- **Windows (`v1.0.24`):**\n  - `UI/MainForm.cs` (`BuildFastConnectPage`): Rehber metnindeki Android alıcı sekme adı `'Alıcı' / 'Receiver'` olarak düzeltildi.\n  - `UI/MainForm.cs` (`copyHls`, `copyTs`): `HLS`/`TS` butonlarına UDP `:45917` beacon başlatma ve canlı durum / Durdur düğmesi güncellemesi eklendi.\n  - `UI/MainForm.cs` (`heroCard`, `guideCard`): Pencere boyutu küçültüldüğünde metinlerin kırpılmaması için `Resize` genişlik uyumu eklendi.\n- **Android / Android TV (`v1.0.8`, `versionCode 9`):**\n  - `TvCastHelper.kt` (`castToTv`, `castV2Load`): Chromecast `/mjpeg` akışında `LOAD_FAILED` riskini önlemek için `image/jpeg` / `image/png` + `streamType: \"NONE\"` + `metadataType: 4` kullanıldı; `startAndroidBeacon` UDP soketine `finally` kapanışı eklendi.\n  - `MainActivity.kt` (`renderWatchTab`, `onBackPressed`): **Tam Ekran Bağlan** gerçek tam ekran moduna alındı (kartlar gizlenir, keşif duraklatılır, **Kapat / Geri** ile liste geri yüklenir); `startDiscovery` UDP soketine `finally` kapanışı eklendi.\n\n### SHA256\n```\n9b9d3f6699fd78ff30a8585c36fe2cbada28851d91b5c35356231fccc80f64a5  ED-ScreenCast-v1.0.24-windows-x64-portable.exe\n1f6138e0fc106dd5dd9a52f96051127e96203d93576d974a974c7af1e91cadaa  ED-ScreenCast-v1.0.8-android.apk\n```\n\n> **Doğrulama Notu / Verification Note:** Windows `--self-test` (`0`) ve GUI açılış testi (`ERR_LOG=False`), Android `assembleDebug` (`0` hata) geçti. Fiziksel Chromecast / Android TV cihaz testleri hedef donanımda doğrulanmalıdır.",
+      "htmlUrl": "https://github.com/edizdar/ED-ScreenCast/releases/tag/v1.0.24",
       "defaultBranch": "main",
       "apkAssets": [
         {
-          "name": "ED-ScreenCast-v1.0.1-android.apk",
-          "url": "https://github.com/edizdar/ED-ScreenCast/releases/download/v1.0.7/ED-ScreenCast-v1.0.1-android.apk",
-          "size": 2411628
+          "name": "ED-ScreenCast-v1.0.8-android.apk",
+          "url": "https://github.com/edizdar/ED-ScreenCast/releases/download/v1.0.24/ED-ScreenCast-v1.0.8-android.apk",
+          "size": 2438444
         }
       ],
       "primaryApk": {
-        "name": "ED-ScreenCast-v1.0.1-android.apk",
-        "url": "https://github.com/edizdar/ED-ScreenCast/releases/download/v1.0.7/ED-ScreenCast-v1.0.1-android.apk",
-        "size": 2411628
+        "name": "ED-ScreenCast-v1.0.8-android.apk",
+        "url": "https://github.com/edizdar/ED-ScreenCast/releases/download/v1.0.24/ED-ScreenCast-v1.0.8-android.apk",
+        "size": 2438444
       }
     },
     {
